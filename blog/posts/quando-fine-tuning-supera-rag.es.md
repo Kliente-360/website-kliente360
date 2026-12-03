@@ -67,7 +67,7 @@ El fine-tuning transforma el conocimiento en comportamiento del modelo durante e
 
 ### Dominio estrecho de alta frecuencia
 
-RAG brilla cuando el corpus es grande y dinámico. Para dominios estrechos con conocimiento estable y alta frecuencia de uso — un agente de triaje que clasifica tickets según 15 categorías fijas, un modelo que extrae campos de facturas en formato estándar, un asistente de FAQ con 200 preguntas estables — el fine-tuning comprime el problema.
+RAG brilla cuando el corpus es grande y dinámico. Para dominios estrechos con conocimiento estable y alta frecuencia de uso — un agente de triaje que clasifica tickets según 15 categorías fijas, [un modelo que extrae campos de facturas](/blog/es/extracao-documentos-llm-acuracia.html) en formato estándar, un asistente de FAQ con 200 preguntas estables — el fine-tuning comprime el problema.
 
 El modelo aprende el espacio pequeño con alta precisión. No necesita pipeline de recuperación para responder "¿cuál es la categoría de este ticket?" — fue entrenado exactamente para eso. El costo de inferencia baja con prompts más cortos; la latencia baja sin overhead de recuperación; la tasa de error baja con comportamiento especializado.
 

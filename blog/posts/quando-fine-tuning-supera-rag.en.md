@@ -67,7 +67,7 @@ Fine-tuning transforms knowledge into model behavior during training — the sen
 
 ### Narrow High-Frequency Domain
 
-RAG shines when the corpus is large and dynamic. For narrow domains with stable knowledge and high frequency of use — a triage agent classifying tickets according to 15 fixed categories, a model extracting fields from invoices in a standard format, a FAQ assistant with 200 stable questions — fine-tuning compresses the problem.
+RAG shines when the corpus is large and dynamic. For narrow domains with stable knowledge and high frequency of use — a triage agent classifying tickets according to 15 fixed categories, [a model extracting fields from invoices](/blog/en/extracao-documentos-llm-acuracia.html) in a standard format, a FAQ assistant with 200 stable questions — fine-tuning compresses the problem.
 
 The model learns the small space with high precision. It doesn't need a retrieval pipeline to answer "which category is this ticket" — it was trained exactly for that. Inference cost drops with shorter prompts; latency drops without retrieval overhead; error rate drops with specialized behavior.
 

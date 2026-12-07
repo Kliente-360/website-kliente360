@@ -185,8 +185,12 @@ const STRINGS = {
 
 const PILLARS_DATA = { sf: {}, data: {}, ai: {} };
 
-// Cor secundária por pilar (usada no card de OG image e no breadcrumb).
+// Cor secundária por pilar (usada no breadcrumb). Nas OG images, usamos
+// sempre o verde canônico da marca (BRAND_GREEN), por decisão de identidade:
+// a miniatura compartilhada no LinkedIn/WhatsApp é fachada da Kliente 360,
+// não do pilar interno. Ver OG_BRAND_COLOR abaixo.
 const PILLAR_COLOR = { sf: '#0B5394', data: '#8a6f15', ai: '#6D28D9' };
+const OG_BRAND_COLOR = '#007A3D'; // --green-500 (verde UI canônico Kliente 360)
 const PILLAR_NAME_PT = { sf: 'Salesforce', data: 'Data & Analytics', ai: 'IA Aplicada' };
 const PILLAR_NAME_EN = { sf: 'Salesforce', data: 'Data & Analytics', ai: 'Applied AI' };
 const PILLAR_NAME_ES = { sf: 'Salesforce', data: 'Data & Analytics', ai: 'IA Aplicada' };
@@ -484,7 +488,7 @@ const generateOgImage = (post, lang) => {
   const svg = renderOgSvg({
     title: t.title,
     pillarLabel: S.pillars[post.pillar],
-    pillarColor: PILLAR_COLOR[post.pillar],
+    pillarColor: OG_BRAND_COLOR,
   });
   const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 }, font: { loadSystemFonts: true } });
   const pngData = resvg.render().asPng();

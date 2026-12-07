@@ -1734,3 +1734,276 @@ a.card:hover, .card.linked:hover {
   color: var(--ink-300);
 }
 @media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+
+/* ======================================================================
+ * Estudos — seção /estudos/*
+ * Template distinto do blog regular: paper/estudo denso com sumário
+ * lateral, abstract, seções numeradas, pull quotes, bibliografia.
+ * ====================================================================== */
+
+/* Header do estudo */
+.study-header {
+  padding: 96px 0 56px;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.study-header .container-narrow { max-width: 820px; margin: 0 auto; }
+
+.study-badges {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.study-number {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--ink-400); letter-spacing: 0.04em;
+}
+.study-title {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.15; letter-spacing: -0.02em;
+  font-weight: 600; color: var(--ink-900);
+  margin: 0 0 20px;
+}
+.study-meta {
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  font-size: 14px; color: var(--ink-400);
+  padding-top: 24px; border-top: 1px solid var(--line);
+}
+.study-meta .sep { color: var(--line-strong); }
+.study-meta time { font-family: var(--font-mono); }
+
+/* Pill "Estudo" grande (header da página de estudo) */
+.pill-estudo {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--ink-900); color: #fff;
+}
+.pill-estudo::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green-300);
+}
+
+/* Pill "Estudo" pequena (card do estudo no grid do blog) */
+.pill-estudo-sm {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--ink-900); color: #fff;
+  margin-right: 6px;
+}
+.pill-estudo-sm::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--green-300);
+}
+
+/* Card do estudo no grid de posts do blog */
+.post-card-estudo {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, #fff 60%);
+  border: 1px solid var(--line-strong);
+}
+.post-card-estudo:hover { border-color: var(--ink-900); }
+.post-card-estudo h3 { line-height: 1.35; }
+.post-card-estudo .post-meta { flex-wrap: wrap; gap: 6px; }
+
+/* Botão "Estudos" do filtro — bolinha verde antes do texto */
+.blog-filter button.filter-estudo { position: relative; }
+.blog-filter button.filter-estudo::before {
+  content: ""; display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green-500);
+  margin-right: 6px; vertical-align: middle;
+}
+.blog-filter button.filter-estudo[aria-pressed="true"]::before { background: #fff; }
+
+/* Layout principal: corpo + sumário lateral sticky */
+.study-body-wrap {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
+}
+@media (max-width: 960px) {
+  .study-body-wrap { grid-template-columns: 1fr; gap: 0; padding: 40px 20px; }
+  .study-toc { position: static !important; margin-bottom: 32px; }
+  .study-article { padding-bottom: 100px; } /* espaço p/ share bar fixo */
+}
+
+.study-toc {
+  position: sticky; top: 100px; align-self: start;
+  font-size: 13px; line-height: 1.5;
+}
+.study-toc .toc-label {
+  font-family: var(--font-mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-400); margin-bottom: 12px;
+}
+.study-toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+.study-toc li {
+  counter-increment: toc;
+  padding: 8px 0; border-top: 1px solid var(--line);
+}
+.study-toc li:first-child { border-top: none; }
+.study-toc a {
+  color: var(--ink-600); text-decoration: none;
+  display: grid; grid-template-columns: 24px 1fr; gap: 8px;
+}
+.study-toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--ink-300);
+}
+.study-toc a:hover { color: var(--c-ai); }
+
+/* Corpo do estudo */
+.study-body {
+  max-width: 680px;
+  font-size: 17px; line-height: 1.7; color: var(--ink-800);
+}
+.study-body p { margin: 0 0 20px; }
+.study-body a { color: var(--c-ai); text-decoration: underline; text-underline-offset: 2px; }
+.study-body a:hover { color: var(--c-ai-deep); }
+
+.study-abstract {
+  background: var(--bg-alt);
+  border-left: 3px solid var(--c-ai);
+  padding: 24px 28px;
+  margin: 0 0 40px;
+  border-radius: 4px;
+}
+.study-abstract .label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--c-ai); margin-bottom: 10px;
+}
+.study-abstract p { margin: 0; font-size: 16px; color: var(--ink-800); }
+
+.study-section-head {
+  margin: 56px 0 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.study-section-head .num {
+  display: block;
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--c-ai); letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.study-section-head h2 {
+  font-size: 26px; line-height: 1.3;
+  font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink-900); margin: 0;
+}
+
+.study-pullquote {
+  font-size: 22px; line-height: 1.45;
+  color: var(--ink-900); font-weight: 500;
+  padding: 28px 0 28px 24px;
+  margin: 32px 0;
+  border-left: 3px solid var(--c-ai);
+  font-style: italic;
+}
+
+.study-body ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 24px 0; }
+.study-body ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 20px 0 20px 56px;
+  border-top: 1px solid var(--line);
+}
+.study-body ol.steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute; left: 0; top: 22px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+  color: var(--c-ai);
+}
+.study-body ol.steps > li:last-child { border-bottom: 1px solid var(--line); }
+.study-body ol.steps strong { color: var(--ink-900); }
+
+/* Referências numeradas */
+.study-references {
+  margin-top: 72px; padding-top: 32px;
+  border-top: 2px solid var(--ink-900);
+}
+.study-references h2 {
+  font-size: 20px; margin: 0 0 20px;
+  font-family: var(--font-mono); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.study-references ol {
+  font-size: 14px; line-height: 1.6;
+  color: var(--ink-600); padding-left: 20px;
+}
+.study-references li { margin-bottom: 10px; }
+.study-references a { color: var(--c-ai); word-break: break-word; }
+
+/* Bio do autor */
+.study-author-bio {
+  margin-top: 56px; padding: 28px;
+  background: var(--bg-alt); border-radius: 8px;
+  display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start;
+}
+.study-author-bio .avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--ink-900); color: #fff;
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-weight: 600;
+}
+.study-author-bio .name { font-weight: 600; color: var(--ink-900); margin-bottom: 4px; }
+.study-author-bio p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-600); }
+
+/* ======================================================================
+ * Share bar flutuante (usada na página de estudo; pode ser aplicada
+ * em posts regulares adicionando o markup).
+ * ====================================================================== */
+.share-bar {
+  position: fixed;
+  left: 24px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 50;
+}
+.share-bar button, .share-bar a {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff;
+  display: grid; place-items: center;
+  cursor: pointer; color: var(--ink-600);
+  transition: all 0.15s ease; text-decoration: none;
+}
+.share-bar button:hover, .share-bar a:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink-900); color: var(--ink-900);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.share-bar svg { width: 18px; height: 18px; }
+.share-bar .share-label {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--ink-400); text-align: center;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.share-bar .copied-toast {
+  position: absolute; left: 52px; top: 50%; transform: translateY(-50%);
+  background: var(--ink-900); color: #fff;
+  padding: 6px 10px; border-radius: 4px;
+  font-size: 12px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.share-bar .copied-toast.show { opacity: 1; }
+@media (max-width: 960px) {
+  .share-bar {
+    left: 0; right: 0; bottom: 0; top: auto; transform: none;
+    flex-direction: row; justify-content: center;
+    padding: 10px; gap: 10px;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+  }
+  .share-bar .share-label { display: none; }
+}

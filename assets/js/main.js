@@ -32,16 +32,41 @@
   }
 
   // -------- Blog filter (listagens /blog/, /blog/en/, /blog/es/) --------
+  // Pilar (sf/data/ai) = exclusivo entre si. "Estudos" = toggle ortogonal
+  // que combina com qualquer pilar. "Todos" = limpa tudo.
   const filterButtons = document.querySelectorAll('.blog-filter button');
   if (filterButtons.length) {
+    const PILLARS = ['sf', 'data', 'ai'];
+    let selPillar = null;
+    let selEstudo = false;
+
+    const apply = () => {
+      filterButtons.forEach(b => {
+        const f = b.dataset.filter;
+        let pressed;
+        if (f === 'all')         pressed = !selPillar && !selEstudo;
+        else if (f === 'estudo') pressed = selEstudo;
+        else                     pressed = selPillar === f;
+        b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      });
+      document.querySelectorAll('.post-card').forEach(card => {
+        const pilarOk  = !selPillar || card.dataset.pillar === selPillar;
+        const estudoOk = !selEstudo || card.dataset.type === 'estudo';
+        card.dataset.hidden = (pilarOk && estudoOk) ? 'false' : 'true';
+      });
+    };
+
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        document.querySelectorAll('.post-card').forEach(card => {
-          const show = filter === 'all' || card.dataset.pillar === filter;
-          card.dataset.hidden = show ? 'false' : 'true';
-        });
+        const f = btn.dataset.filter;
+        if (f === 'all') {
+          selPillar = null; selEstudo = false;
+        } else if (f === 'estudo') {
+          selEstudo = !selEstudo;
+        } else if (PILLARS.includes(f)) {
+          selPillar = (selPillar === f) ? null : f;
+        }
+        apply();
       });
     });
   }

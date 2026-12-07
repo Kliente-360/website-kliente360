@@ -1,5 +1,18 @@
 [
   {
+    "slug": "ia-valor-trabalho-execucao-julgamento",
+    "pillar": "ai",
+    "type": "estudo",
+    "date": "2026-12-01",
+    "translations": {
+      "pt": {
+        "title": "O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar",
+        "url": "/estudos/ia-valor-trabalho-execucao-julgamento.html",
+        "date": "1 dez 2026"
+      }
+    }
+  },
+  {
     "slug": "agentforce-commerce-vender-sem-humano",
     "pillar": "sf",
     "date": "2026-07-14",

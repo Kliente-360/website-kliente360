@@ -2006,4 +2006,6 @@ a.card:hover, .card.linked:hover {
     border-top: 1px solid var(--line);
   }
   .share-bar .share-label { display: none; }
+  /* Espaço no fundo pra share bar fixa não cobrir o CTA final */
+  .post-article, .study-article { padding-bottom: 80px; }
 }

@@ -71,6 +71,37 @@
     });
   }
 
+  // -------- Share bar (posts do blog + estudos) --------
+  // Wire-up declarativo: o HTML só traz os elementos com data-share;
+  // JS preenche hrefs e trata copy-to-clipboard. URL e título vêm sempre
+  // da página corrente, então a mesma lógica serve a qualquer post.
+  const shareBar = document.querySelector('.share-bar');
+  if (shareBar) {
+    const url   = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent(document.title);
+    const wa = shareBar.querySelector('[data-share="whatsapp"]');
+    const li = shareBar.querySelector('[data-share="linkedin"]');
+    const cp = shareBar.querySelector('[data-share="copy"]');
+    if (wa) {
+      wa.href = `https://wa.me/?text=${title}%20${url}`;
+      wa.target = '_blank'; wa.rel = 'noopener';
+    }
+    if (li) {
+      li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+      li.target = '_blank'; li.rel = 'noopener';
+    }
+    if (cp) {
+      cp.addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.location.href).then(() => {
+          const toast = cp.querySelector('.copied-toast');
+          if (!toast) return;
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 1800);
+        }).catch(() => {});
+      });
+    }
+  }
+
   // -------- Form (POST pra /.netlify/functions/contact) --------
   const form = document.querySelector('form.form');
   if (form) {

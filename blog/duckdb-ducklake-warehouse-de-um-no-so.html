@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DuckDB e DuckLake: quando um warehouse de um nó só resolve | Kliente 360</title>
+  <meta name="description" content="DuckLake 1.0 deixou o DuckDB com cara de lakehouse. Cinco checagens para saber se um nó só basta ou se o warehouse gerenciado ainda é a escolha certa." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/duckdb-ducklake-warehouse-de-um-no-so.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/duckdb-ducklake-warehouse-de-um-no-so.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/duckdb-ducklake-warehouse-de-um-no-so.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/duckdb-ducklake-warehouse-de-um-no-so.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="DuckDB e DuckLake: quando um warehouse de um nó só resolve | Kliente 360" />
+  <meta property="og:description" content="DuckLake 1.0 deixou o DuckDB com cara de lakehouse. Cinco checagens para saber se um nó só basta ou se o warehouse gerenciado ainda é a escolha certa." />
+  <meta property="og:url" content="https://kliente360.com/blog/duckdb-ducklake-warehouse-de-um-no-so.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/duckdb-ducklake-warehouse-de-um-no-so-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-10" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DuckDB e DuckLake: quando um warehouse de um nó só resolve | Kliente 360" />
+  <meta name="twitter:description" content="DuckLake 1.0 deixou o DuckDB com cara de lakehouse. Cinco checagens para saber se um nó só basta ou se o warehouse gerenciado ainda é a escolha certa." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DuckDB e DuckLake: quando um warehouse de um nó só resolve",
+  "description": "DuckLake 1.0 deixou o DuckDB com cara de lakehouse. Cinco checagens para saber se um nó só basta ou se o warehouse gerenciado ainda é a escolha certa.",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-12-03",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/duckdb-ducklake-warehouse-de-um-no-so-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/duckdb-ducklake-warehouse-de-um-no-so.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "DuckDB",
+    "DuckLake",
+    "data warehouse",
+    "lakehouse",
+    "custo de warehouse",
+    "Parquet"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "DuckDB e DuckLake: quando um warehouse de um nó só resolve",
+      "item": "https://kliente360.com/blog/duckdb-ducklake-warehouse-de-um-no-so.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é DuckLake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DuckLake é um formato de tabela aberto, lançado em versão 1.0 em abril de 2026 pela equipe do DuckDB, que guarda os dados em arquivos Parquet no object storage e os metadados em um banco SQL como PostgreSQL ou SQLite. A implementação de referência é uma extensão do DuckDB. Seus arquivos são compatíveis com Apache Iceberg, o que permite migrar apenas trocando o catálogo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DuckDB substitui Snowflake ou BigQuery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Só em um perfil estreito: volume de até algumas centenas de GB, dezenas de usuários, pouca escrita contínua e governança resolvida fora do motor. Fora desse perfil, o warehouse gerenciado continua mais seguro. Para a maioria das empresas de médio porte, a resposta útil é híbrida: o warehouse como sistema de registro e o DuckDB atendendo o tráfego quente e os ambientes de teste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual o tamanho máximo de dado que o DuckDB aguenta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não há um teto único, porque o limite depende de memória, partição e forma das consultas. Como ordem de grandeza, abaixo de 100 GB comprimidos costuma ser tranquilo, e entre 100 GB e poucos TB exige particionamento cuidadoso. Acima disso, a combinação de junções grandes e crescimento contínuo favorece um motor distribuído."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">DuckDB e DuckLake: quando um warehouse de um nó só resolve</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-10">10 nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Atualizado em <time datetime="2026-12-03">3 dez 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>DuckDB é um motor analítico embutido que roda no próprio processo, sem servidor, e o DuckLake 1.0 (abril de 2026) adicionou a ele um formato de tabela com catálogo em banco SQL e dados em Parquet no object storage. Para volumes de até algumas centenas de GB e dezenas de usuários, esse conjunto cobre o que muita empresa de médio porte paga como warehouse gerenciado. Concorrência alta, governança nativa e escrita pesada continuam favorecendo o warehouse em nuvem, e o desenho híbrido costuma ser o ponto de partida mais seguro.</p>
+          </aside>
+
+          <p class="post-intro"><strong>DuckDB</strong> é o motor analítico que a maioria dos times de dados já usa no notebook e quase nenhum considera como backend de produção. A pergunta mudou em abril de 2026, quando a equipe do DuckDB declarou o DuckLake 1.0 pronto para produção. Com um formato de tabela transacional e catálogo próprio, o motor de um nó só passou a competir, para volumes moderados, com o warehouse que a empresa assina por crédito.</p>
+<p>Este texto não defende trocar o Snowflake por um servidor. Ele propõe cinco checagens para decidir quando um nó só basta, e onde o warehouse gerenciado continua sendo a resposta certa. Onde há número de fornecedor, dizemos que é de fornecedor; onde há opinião, dizemos que é nossa.</p>
+<h2>O que o DuckLake 1.0 muda no DuckDB</h2>
+<p>DuckDB sozinho lê e escreve arquivos, mas não oferece o que um warehouse oferece: tabelas versionadas, transações entre várias tabelas e visão de snapshot. O DuckLake preenche essa lacuna com uma ideia simples: os dados ficam em arquivos Parquet no object storage, e os metadados (esquema, snapshots, lista de arquivos, estatísticas) ficam em um banco SQL comum, como PostgreSQL, MySQL, SQLite ou o próprio DuckDB, segundo a <a href="https://book.st-hakky.com/en/data-platform/ducklake-1-0-iceberg-difference">documentação do DuckLake</a>.</p>
+<p>Isso elimina o servidor de catálogo dedicado, que é uma das partes mais incômodas de operar em um lakehouse. A versão 1.0 trouxe também tabelas ordenadas, particionamento por bucket e <em>data inlining</em> (escritas pequenas guardadas direto no catálogo, sem gerar arquivos minúsculos).</p>
+<p>Há um ponto de saída importante: os arquivos de dados e de deleção são compatíveis com Apache Iceberg, o que permite migrar para Iceberg trocando apenas o catálogo, sem reescrever dado. Quem leu nossa análise sobre <a href="/blog/apache-iceberg-table-format-lakehouse.html">o Apache Iceberg como padrão de table format</a> reconhece o ganho: a escolha do motor deixa de prender a escolha do formato.</p>
+<blockquote>
+<p>Para volumes moderados, o catálogo em banco SQL e o dado em Parquet entregam o essencial do lakehouse sem a operação de um cluster.</p>
+</blockquote>
+<h2>Quando um nó só basta: cinco checagens</h2>
+<p>A regra que usamos é conservadora: o DuckDB só é o backend certo quando as cinco checagens abaixo apontam para ele. Se uma delas aponta para o warehouse, o desenho híbrido costuma ser melhor.</p>
+<ol>
+<li><strong>Volume.</strong> Abaixo de cerca de 100 GB comprimidos, o DuckDB quase certamente dá conta. Entre 100 GB e poucos TB, funciona com particionamento cuidadoso, mas o warehouse pode ser mais simples. Acima disso, e crescendo, vá de warehouse. As faixas são da <a href="https://www.basedash.com/blog/duckdb-for-bi-when-single-node-analytics-beats-a-cloud-warehouse">análise da Basedash</a>, um fornecedor de BI, e batem com nossa experiência como ordem de grandeza.</li>
+<li><strong>Concorrência.</strong> Até algumas dezenas de usuários de BI, o modelo de um processo por consulta aguenta. Centenas de usuários simultâneos pedem warehouse ou um serviço hospedado como o MotherDuck. Um único processo atendendo 500 dashboards ao mesmo tempo vai formar fila.</li>
+<li><strong>Multi-tenancy e governança.</strong> O DuckDB não traz controle de acesso por linha, papéis, mascaramento de coluna nem trilha de auditoria nativos. Se a LGPD exige isso no motor, o warehouse já entrega pronto.</li>
+<li><strong>Frescor e escrita.</strong> O DuckDB é otimizado para consulta analítica em lote e interativa, não para ingestão contínua de alto volume nem captura de mudanças (CDC) — o que só pesa se a decisão de fato exigir <a href="/blog/dado-em-tempo-real-streaming-ou-batch.html">dado em tempo real em vez de batch</a>. No DuckLake, atualizações passam por <code>MERGE INTO</code>, e sem chave primária a deduplicação não é garantida.</li>
+<li><strong>Forma da carga.</strong> Junções entre tabelas de fatos muito grandes tendem a favorecer um motor distribuído, que divide o trabalho entre nós. Em um nó só, memória e tempo crescem juntos.</li>
+</ol>
+<p>Há ainda limites de maturidade do próprio DuckLake: o suporte de motores ainda é majoritariamente DuckDB (Spark, Trino e DataFusion estão em desenvolvimento) e não há índices, chaves primárias ou estrangeiras. Um catálogo em DuckDB serve a um único cliente; para leitura e escrita compartilhadas, use PostgreSQL ou SQLite.</p>
+<h2>E o custo? Um número de fornecedor, tratado como tal</h2>
+<p>A comparação que circula é tentadora: um warehouse pequeno em Snowflake custaria entre US$ 1.500 e US$ 5.000 por mês no mesmo trabalho, contra cerca de US$ 200 de um servidor dedicado. É estimativa de um fornecedor de BI, não medição independente, e omite o custo mais real da conta: o tempo de quem opera.</p>
+<p>O que sustentamos é mais estreito. Um servidor próprio custa menos em infraestrutura, mas move o custo para pessoas: backup, atualização, monitoramento, controle de memória e um plano para quando o nó cair. Para uma empresa sem engenheiro de dados dedicado, esse custo pode superar a economia da fatura. A conta só fecha a favor do nó único quando já existe alguém com tempo e gosto por operar, ou quando o serviço hospedado cobre essa parte.</p>
+<p>Se o problema que você tem é a fatura do warehouse, comece antes pelas medidas descritas em <a href="/blog/custo-data-warehouse-finops-de-dados.html">FinOps de dados no modelo, não na fatura</a>. Trocar de motor para fugir de um modelo mal desenhado só muda o endereço do desperdício.</p>
+<h2>O padrão híbrido: warehouse para o todo, DuckDB para o quente</h2>
+<p>Na prática, o melhor uso que vemos não é substituição, é divisão de trabalho. O warehouse segue como sistema de registro, com governança e concorrência. O DuckDB entra onde o custo por consulta pesa e o dado é estável:</p>
+<ol>
+<li><strong>Exporte para Parquet</strong> os conjuntos que alimentam dashboards de alto tráfego, em um diretório particionado.</li>
+<li><strong>Sirva essas consultas pelo DuckDB</strong>, no próprio BI ou em um serviço pequeno, em vez de acordar o warehouse a cada clique.</li>
+<li><strong>Defina o limite de memória e de threads</strong> de cada processo. Sem isso, um único usuário pode derrubar um servidor compartilhado.</li>
+<li><strong>Mantenha o warehouse como fonte única</strong> e trate o Parquet como cópia descartável, reconstruível em minutos.</li>
+</ol>
+<p>O relato de mercado é de que esse arranjo corta de 60% a 80% do gasto de warehouse atribuído a tráfego de dashboard. O número vem da mesma análise de fornecedor e deve ser verificado contra o seu padrão de consulta antes de virar meta. O risco que o arranjo traz é o de qualquer cópia: dois lugares com o mesmo dado, e a pergunta de qual deles é o certo. É um bom motivo para tratar o Parquet exportado com <a href="/blog/data-contracts.html">contratos de dados</a> desde o início.</p>
+<h2>Quando manter o warehouse gerenciado</h2>
+<p>Há casos em que a resposta honesta é não mexer. Se a empresa já tem <a href="/blog/lakehouse-vs-warehouse.html">um warehouse bem modelado e governado</a>, com dezenas de times consumindo e requisitos de auditoria, a economia de trocar o motor raramente compensa o risco. O mesmo vale quando o volume passa de poucos TB e cresce, ou quando a carga é de ingestão contínua.</p>
+<p>O DuckDB faz mais sentido em três cenários: produtos de dados internos de médio volume, ambientes de desenvolvimento e teste que hoje queimam crédito do warehouse, e análises exploratórias que não deveriam disputar recurso com a produção. Nesses três, o custo de errar é baixo e o ganho de aprender o motor é real.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Três dúvidas aparecem em quase toda conversa sobre o tema.</p>
+<h2>O que é DuckLake?</h2>
+<p>DuckLake é um formato de tabela aberto, lançado em versão 1.0 em abril de 2026 pela equipe do DuckDB, que guarda os dados em arquivos Parquet no object storage e os metadados em um banco SQL como PostgreSQL ou SQLite. A implementação de referência é uma extensão do DuckDB. Seus arquivos são compatíveis com Apache Iceberg, o que permite migrar apenas trocando o catálogo.</p>
+<h2>DuckDB substitui Snowflake ou BigQuery?</h2>
+<p>Só em um perfil estreito: volume de até algumas centenas de GB, dezenas de usuários, pouca escrita contínua e governança resolvida fora do motor. Fora desse perfil, o warehouse gerenciado continua mais seguro. Para a maioria das empresas de médio porte, a resposta útil é híbrida: o warehouse como sistema de registro e o DuckDB atendendo o tráfego quente e os ambientes de teste.</p>
+<h2>Qual o tamanho máximo de dado que o DuckDB aguenta?</h2>
+<p>Não há um teto único, porque o limite depende de memória, partição e forma das consultas. Como ordem de grandeza, abaixo de 100 GB comprimidos costuma ser tranquilo, e entre 100 GB e poucos TB exige particionamento cuidadoso. Acima disso, a combinação de junções grandes e crescimento contínuo favorece um motor distribuído.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">1 dez 2026</span>
+              </div>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">28 out 2026</span>
+              </div>
+              <h3>Data mesh em 2026: o que sobrou do hype e o que virou produto de dados</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

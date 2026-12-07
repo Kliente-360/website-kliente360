@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Customer Data Platform se volvió commodity — qué queda",
   "description": "En 2026 la categoría CDP fue absorbida por los grandes players. No murió — se volvió feature de plataforma. Qué cambia para quien evalúa datos de cliente.",
   "datePublished": "2026-06-24",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-11-05",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/customer-data-platform-commodity-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-11-05">5 nov 2026</time></span>
           </div>
         </div>
       </header>
@@ -233,7 +233,7 @@
 <ol>
 <li><p><strong>Recolección de datos first-party</strong> (eventos web, mobile, backend). Fue a Segment, RudderStack, e ingest directo en warehouses. Snowflake, BigQuery y Databricks aceptan streams de eventos de forma nativa. En 2026, no se necesita CDP para recolectar datos — se necesita decidir dónde aterriza ese dato.</p>
 </li>
-<li><p><strong>Resolución de identidad</strong> (unificar a la misma persona en múltiplos sistemas). Fue a Data Cloud (ecosistema Salesforce), Snowflake Horizon y Unity Catalog de Databricks. Un problema técnico antiguo, ahora resuelto como capa del warehouse o de la plataforma — no como producto separado.</p>
+<li><p><strong>Resolución de identidad</strong> (unificar a la misma persona en múltiplos sistemas). Fue a Data Cloud (ecosistema Salesforce), Snowflake Horizon y Unity Catalog de Databricks. Un problema técnico antiguo, ahora resuelto como capa del warehouse o de la plataforma — no como producto separado. <a href="/blog/es/informatica-mdm-salesforce-data-cloud.html">La identidad en Data Cloud no sustituye al MDM ni al golden record</a>, que sigue siendo una decisión de organización.</p>
 </li>
 <li><p><strong>Segmentación comportamental</strong> (segmentar por comportamiento en tiempo real). Fue a Data Cloud, Adobe Real-Time CDP, y a cualquier warehouse moderno con SQL suficientemente rápido. dbt + Snowflake ejecuta segmentación bajo demanda sin CDP dedicado. El criterio hoy no es la herramienta — es la latencia aceptable.</p>
 </li>
@@ -254,7 +254,7 @@
 </li>
 <li><p><strong>¿El caso de uso principal es activación de marketing o contexto para agente?</strong> Activación de marketing para canales: CDP independiente lo resuelve bien. Contexto para agente en tiempo real: requiere una arquitectura que el CDP clásico no entrega por diseño. Data Cloud o equivalente.</p>
 </li>
-<li><p><strong>¿Cuál es el horizonte de dependencia aceptable?</strong> Comprar Data Cloud significa apostar por el ecosistema Salesforce durante al menos 3–5 años. Comprar Tealium significa apostar que la categoría independiente sobrevive la consolidación. Ambas apuestas tienen riesgos diferentes. La empresa que no piensa en ese horizonte cambia de plataforma de datos de cliente cada dos años y paga integration tax en cada ciclo — un costo que raramente aparece en el presupuesto de tecnología, pero siempre aparece en el calendario del equipo de datos.</p>
+<li><p><strong>¿Cuál es el horizonte de dependencia aceptable?</strong> Comprar Data Cloud significa apostar por el ecosistema Salesforce durante al menos 3–5 años. Comprar Tealium significa apostar que la categoría independiente sobrevive la consolidación. Ambas apuestas tienen riesgos diferentes. La empresa que no piensa en ese horizonte cambia de plataforma de datos de cliente cada dos años y paga integration tax en cada ciclo — un costo que raramente aparece en el presupuesto de tecnología, pero siempre aparece en el calendario del equipo de datos. Esa cuenta de horizonte quedó más concreta después de la reforma de pricing de marzo de 2026 — el <a href="/blog/es/data-cloud-pricing-creditos-2026.html">modelo de créditos y SKU por perfil</a> del Data Cloud da números reales para comparar contra el costo de integración de un CDP independiente, en vez de decidir solo por la apuesta de ecosistema.</p>
 </li>
 </ol>
 <h2>La commoditización es una buena noticia</h2>
@@ -314,28 +314,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/es/lakehouse-vs-warehouse.html">
+            <a class="card post-card" data-pillar="data" href="/blog/es/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">1 jul 2026</span>
+                <span class="post-date">1 dic 2026</span>
               </div>
-              <h3>Lakehouse no es la bala de plata: cuándo el warehouse sencillo sigue ganando</h3>
+              <h3>Datos en tiempo real: cuándo el streaming compensa y cuándo basta el batch</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/es/observabilidade-de-dados.html">
+            <a class="card post-card" data-pillar="data" href="/blog/es/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">30 jun 2026</span>
+                <span class="post-date">18 nov 2026</span>
               </div>
-              <h3>Observabilidad de datos: detectar fallos antes que el stakeholder</h3>
+              <h3>Postgres en la plataforma de datos: cuándo la base de la app se muda</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/es/multi-cloud-mito-ou-estrategia.html">
+            <a class="card post-card" data-pillar="data" href="/blog/es/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">16 jun 2026</span>
+                <span class="post-date">10 nov 2026</span>
               </div>
-              <h3>Multi-cloud: mito o estrategia — criterio honesto para decidir</h3>
+              <h3>DuckDB y DuckLake: cuándo alcanza un warehouse de un solo nodo</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -394,7 +394,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

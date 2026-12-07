@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing? | Kliente 360</title>
+  <meta name="description" content="Zero-ETL promises to kill the pipeline between database and warehouse. It removes the custom connector — not the modeling, nor the lock-in." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/zero-etl-mito-ou-realidade.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/zero-etl-mito-ou-realidade.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/zero-etl-mito-ou-realidade.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/zero-etl-mito-ou-realidade.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/zero-etl-mito-ou-realidade.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing? | Kliente 360" />
+  <meta property="og:description" content="Zero-ETL promises to kill the pipeline between database and warehouse. It removes the custom connector — not the modeling, nor the lock-in." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/zero-etl-mito-ou-realidade.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/zero-etl-mito-ou-realidade-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-07-28" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing? | Kliente 360" />
+  <meta name="twitter:description" content="Zero-ETL promises to kill the pipeline between database and warehouse. It removes the custom connector — not the modeling, nor the lock-in." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing?",
+  "description": "Zero-ETL promises to kill the pipeline between database and warehouse. It removes the custom connector — not the modeling, nor the lock-in.",
+  "datePublished": "2026-07-28",
+  "dateModified": "2026-11-19",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/zero-etl-mito-ou-realidade-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/zero-etl-mito-ou-realidade.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "zero-ETL",
+    "AWS zero-ETL",
+    "Databricks Lakeflow",
+    "Snowflake Openflow",
+    "data lock-in",
+    "CDC"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing?",
+      "item": "https://kliente360.com/blog/en/zero-etl-mito-ou-realidade.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does zero-ETL eliminate lock-in or deepen it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every zero-ETL integration on the market today works between two ends owned by the same vendor. Aurora to Redshift is AWS to AWS. Lakeflow Connect delivers data straight into Unity Catalog — which only exists inside Databricks. Openflow delivers data straight into Snowflake. None of the three has a mature production zero-ETL integration that crosses providers — the &quot;zero&quot; in the plumbing only pays off within the boundary of whoever built both sides.\n\nThis <a href=\"/blog/en/databricks-snowflake-bigquery-lock-in.html\">mirrors the same lock-in axis that already applies in the comparison between the three warehouses</a>: the real dependency no longer lives in the data format — <a href=\"/blog/en/apache-iceberg-table-format-lakehouse.html\">Apache Iceberg resolved much of that by becoming the standard across all three</a> — it lives in the integration layer that only exists inside one closed ecosystem. The more zero-ETL a company adopts, the less practical reason it has to keep a second provider running in parallel, because every new integration raises the cost of leaving, not of entering.\n\nThe tooling market&#39;s own consolidation reinforces the point. In June 2026, Fivetran merged with dbt Labs — after already acquiring Census in 2025 — bringing ingestion, transformation and activation under a single vendor. The same consolidation instinct driving independent vendors to merge is what drives hyperscalers to push zero-ETL: fewer loose ends between ingestion and consumption means less chance the customer switches provider along the way.\n\n&gt; The pipeline that disappears is the one the team used to maintain. What stays, and grows, is the dependency that both ends of the zero-ETL integration belong to the same owner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is zero-ETL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero-ETL is the native, near-real-time replication of data between a transactional system (like an operational database) and an analytical platform (like a data warehouse), offered directly by the cloud provider as a managed service — with no custom extract-transform-load pipeline in between. Mature examples include AWS&#39;s Aurora–Redshift integration (general availability in 2026, with p50 latency under 15 seconds), Databricks&#39;s Lakeflow Connect and Snowflake&#39;s Openflow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does zero-ETL eliminate the need for dbt and data modeling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Zero-ETL eliminates the custom ingestion pipeline — the hand-written CDC connector, the scheduled extraction job. It doesn&#39;t eliminate data modeling, quality or semantics, which remain necessary work. The difference is that this work migrates into the destination warehouse, run on demand in SQL, instead of running in a separate transformation layer before load. Teams that skip this step accumulate replicated data with no schema contract, no test and no defined owner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does zero-ETL increase cloud lock-in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In practice, yes, because every mature zero-ETL integration on the market today connects two ends of the same provider — Aurora to Redshift inside AWS, Lakeflow Connect to Unity Catalog inside Databricks, Openflow to Snowflake. Every new integration adopted raises the cost of migrating to another provider later, because it replaces a pipeline that was portable (written in a neutral tool, like Fivetran or Airbyte) with a native service that only exists inside one ecosystem. The latency gain is real; so is the exit cost."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing?</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-07-28">28 Jul 2026</time>
+            <span class="sep">·</span>
+            <span>8 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Updated <time datetime="2026-11-19">19 Nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Zero-ETL is native, near-real-time replication between a transactional database and an analytical warehouse, offered directly by the cloud provider, with no custom pipeline in between. The gain is real where it exists today: less homegrown CDC connector code, latency dropping from minutes to seconds. But the name hides two points — the work of modeling and governing data doesn&#39;t disappear, it just migrates into the warehouse, and every zero-ETL integration only works between two products from the same provider. The question that decides whether it&#39;s worth it isn&#39;t &#39;does this kill the pipeline&#39;, it&#39;s &#39;does this lock me deeper into a single cloud than I already was&#39;.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Zero-ETL</strong> is not the absence of a pipeline. It&#39;s a pipeline the cloud provider manages, operates and maintains inside its own ecosystem — and bills for in a different way than before. AWS has offered zero-ETL between Aurora and Redshift since 2022 and reached general availability in 2026. Databricks launched Lakeflow, unifying ingestion and transformation under Unity Catalog. Snowflake answered with Openflow, connecting directly to Kafka and Kinesis with no intermediate layer. All three market readings agree on one point: zero-ETL is the main differentiation argument of the three hyperscalers in 2026. What they don&#39;t say as clearly is what still counts as manual work after the pipeline &quot;disappears&quot;.</p>
+<p>This piece separates the real gain of zero-ETL from what is a marketing reframe of a problem data engineering had already been solving for years with custom CDC (change data capture).</p>
+<h2>What zero-ETL actually solves</h2>
+<p>The most mature case is AWS&#39;s native integration between Aurora and Redshift, now available for Aurora MySQL and Aurora PostgreSQL. Within seconds of data being written to the transactional base, it shows up ready for analytical querying in Redshift — no extraction job, no intermediate staging, no hand-written connector. Aurora MySQL sustains over one million transactions per minute replicated with p50 latency under 15 seconds. Pionex, a crypto exchange, reported a 98% drop in analytics latency — from minutes to under 15 seconds — and a 90% reduction in pipeline maintenance complexity.</p>
+<p>Databricks took the consolidation path: Lakeflow unifies ingestion, transformation and orchestration under Unity Catalog, with Lakeflow Connect offering more than 100 native high-performance connectors. Snowflake bet on direct streaming — Openflow connects to Kafka and Kinesis with no intermediary, and Snowpipe Streaming sustains up to 10 GB per second per table with a predictable, ingestion-based pricing model.</p>
+<p>The gain common to all three is genuine: less integration code written and maintained by the data team to solve a problem that was already solved — just handcrafted, with Debezium, Fivetran or a homegrown CDC script. Replacing that code with a managed service from the provider itself reduces maintenance surface and cuts latency from minutes to seconds in simple replication scenarios between transactional database and warehouse.</p>
+<blockquote>
+<p>Zero-ETL replaces the custom connector with a managed service. That&#39;s real engineering savings — it just isn&#39;t the same thing as eliminating data work.</p>
+</blockquote>
+<h2>What disappears is the pipeline — not the modeling</h2>
+<p>Here&#39;s the point the marketing message blurs: zero-ETL removes the plumbing, not the logic that ran inside it. <a href="/blog/en/elt-vs-etl.html">The same argument already held when ELT beat ETL</a> — the real gain wasn&#39;t in the acronym, it was in separating ingestion (commodity) from modeling (where the value lives). Zero-ETL takes that argument to its limit: ingestion stopped being even a commodity you contract for — it became a native service from the provider. But modeling, quality and semantics of the data don&#39;t disappear. They just migrate into the destination warehouse, run on demand in SQL, instead of running in a separate transformation layer.</p>
+<p>This means raw data arrives faster — but it&#39;s still raw. Teams that read &quot;zero-ETL&quot; as &quot;zero data work&quot; discover, months later, that the warehouse is full of replicated tables with no schema contract, no test, no owner. It&#39;s the same mistake teams made adopting ELT without discipline, just with one extra ingredient: native replication doesn&#39;t expose the intermediate schema a custom pipeline used to expose, so the team loses a control point it used to have — the place to filter sensitive data or apply a business rule before load.</p>
+<p><strong>The practical consequence</strong> is that teams adopting zero-ETL without rethinking the modeling layer trade a visible problem (fragile pipeline, breaks in production, 3 a.m. alert) for a silent one (replicated data with no contract, no masking, no owner — discovered only when someone uses the wrong number in an executive report).</p>
+<h2>Does zero-ETL eliminate lock-in or deepen it?</h2>
+<p>Every zero-ETL integration on the market today works between two ends owned by the same vendor. Aurora to Redshift is AWS to AWS. Lakeflow Connect delivers data straight into Unity Catalog — which only exists inside Databricks. Openflow delivers data straight into Snowflake. None of the three has a mature production zero-ETL integration that crosses providers — the &quot;zero&quot; in the plumbing only pays off within the boundary of whoever built both sides.</p>
+<p>This <a href="/blog/en/databricks-snowflake-bigquery-lock-in.html">mirrors the same lock-in axis that already applies in the comparison between the three warehouses</a>: the real dependency no longer lives in the data format — <a href="/blog/en/apache-iceberg-table-format-lakehouse.html">Apache Iceberg resolved much of that by becoming the standard across all three</a> — it lives in the integration layer that only exists inside one closed ecosystem. The more zero-ETL a company adopts, the less practical reason it has to keep a second provider running in parallel, because every new integration raises the cost of leaving, not of entering.</p>
+<p>The tooling market&#39;s own consolidation reinforces the point. In June 2026, Fivetran merged with dbt Labs — after already acquiring Census in 2025 — bringing ingestion, transformation and activation under a single vendor. The same consolidation instinct driving independent vendors to merge is what drives hyperscalers to push zero-ETL: fewer loose ends between ingestion and consumption means less chance the customer switches provider along the way.</p>
+<blockquote>
+<p>The pipeline that disappears is the one the team used to maintain. What stays, and grows, is the dependency that both ends of the zero-ETL integration belong to the same owner.</p>
+</blockquote>
+<h2>Three questions to decide if zero-ETL fits your case</h2>
+<p>This isn&#39;t a &quot;is zero-ETL good or bad&quot; question — it&#39;s about where it fits your real operating pattern.</p>
+<ol>
+<li><strong>Do both ends already live on the same provider?</strong> If the transactional database and the warehouse are already on the same cloud — Aurora and Redshift, or any equivalent native pair, including <a href="/blog/en/postgres-plataforma-de-dados-lakebase.html">managed Postgres inside the data platform itself</a> — zero-ETL delivers real latency gain with no added lock-in cost, because the platform dependency already existed before the integration.</li>
+<li><strong>Is the use case simple replication or heavy transformation?</strong> Zero-ETL handles &quot;bring transactional data into the warehouse near real-time&quot; well — <a href="/blog/en/dado-pronto-para-ia-arquitetura-agente.html">the same freshness an autonomous agent demands</a> from the data it consumes. It doesn&#39;t handle complex joins across multiple sources, deduplication, or business rules that need to run before load — that still requires dbt, testing and a defined owner, just executed inside the destination warehouse now.</li>
+<li><strong>Has leaving the current provider already been ruled out?</strong> If the answer is yes — the company already decided to stay, for any strategic reason — zero-ETL is net engineering gain with no extra decision cost. If the answer is &quot;we don&#39;t know yet&quot;, every new zero-ETL integration adds a vote toward never leaving.</li>
+</ol>
+<p>None of the three, alone, closes the decision — but the third is usually the one the engineering team considers least before turning the integration on, because the latency gain shows up on day one and the exit cost only shows up the day someone tries to migrate.</p>
+<h2>The name sells the absence of work — the real operation is something else</h2>
+<p>Zero-ETL delivers what it promises in a narrow, real slice of the problem: near-real-time replication of transactional data into the warehouse, with no hand-written connector. That&#39;s genuine engineering gain, measurable in latency and in maintenance hours that stop existing. But treating it as &quot;eliminates data work&quot; is the same mistake as reading &quot;simplified pricing&quot; as &quot;budget under control&quot; — the label simplifies the visible surface and shifts the real work elsewhere, it doesn&#39;t eliminate it.</p>
+<p>Whoever adopts zero-ETL after running the three questions above enters the integration knowing what they gained (latency, maintenance) and what they didn&#39;t (modeling, governance, freedom to switch provider). Whoever reads the name as a literal promise — zero work — finds the real bill six months later: replicated data with no schema contract, and one more integration that makes leaving the current provider more expensive than it was before turning the &quot;zero&quot; on.</p>
+<h2>Questions that keep coming back</h2>
+<p>Closing out, the three most common doubts about zero-ETL in practice.</p>
+<h2>What is zero-ETL?</h2>
+<p>Zero-ETL is the native, near-real-time replication of data between a transactional system (like an operational database) and an analytical platform (like a data warehouse), offered directly by the cloud provider as a managed service — with no custom extract-transform-load pipeline in between. Mature examples include AWS&#39;s Aurora–Redshift integration (general availability in 2026, with p50 latency under 15 seconds), Databricks&#39;s Lakeflow Connect and Snowflake&#39;s Openflow.</p>
+<h2>Does zero-ETL eliminate the need for dbt and data modeling?</h2>
+<p>No. Zero-ETL eliminates the custom ingestion pipeline — the hand-written CDC connector, the scheduled extraction job. It doesn&#39;t eliminate data modeling, quality or semantics, which remain necessary work. The difference is that this work migrates into the destination warehouse, run on demand in SQL, instead of running in a separate transformation layer before load. Teams that skip this step accumulate replicated data with no schema contract, no test and no defined owner.</p>
+<h2>Does zero-ETL increase cloud lock-in?</h2>
+<p>In practice, yes, because every mature zero-ETL integration on the market today connects two ends of the same provider — Aurora to Redshift inside AWS, Lakeflow Connect to Unity Catalog inside Databricks, Openflow to Snowflake. Every new integration adopted raises the cost of migrating to another provider later, because it replaces a pipeline that was portable (written in a neutral tool, like Fivetran or Airbyte) with a native service that only exists inside one ecosystem. The latency gain is real; so is the exit cost.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Observabilidad de agentes: quién responde cuando el agente falla solo | Kliente 360</title>
+  <meta name="description" content="El 48% de los agentes de IA en producción opera sin monitoreo y solo el 7% de las empresas tiene un responsable nombrado." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/observabilidade-de-agentes.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/observabilidade-de-agentes.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/observabilidade-de-agentes.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/observabilidade-de-agentes.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/observabilidade-de-agentes.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Observabilidad de agentes: quién responde cuando el agente falla solo | Kliente 360" />
+  <meta property="og:description" content="El 48% de los agentes de IA en producción opera sin monitoreo y solo el 7% de las empresas tiene un responsable nombrado." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/observabilidade-de-agentes.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/observabilidade-de-agentes-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-08-19" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Observabilidad de agentes: quién responde cuando el agente falla solo | Kliente 360" />
+  <meta name="twitter:description" content="El 48% de los agentes de IA en producción opera sin monitoreo y solo el 7% de las empresas tiene un responsable nombrado." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Observabilidad de agentes: quién responde cuando el agente falla solo",
+  "description": "El 48% de los agentes de IA en producción opera sin monitoreo y solo el 7% de las empresas tiene un responsable nombrado.",
+  "datePublished": "2026-08-19",
+  "dateModified": "2026-08-19",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/observabilidade-de-agentes-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/observabilidade-de-agentes.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "observabilidad de agentes",
+    "monitoreo de agentes de IA",
+    "tracing de agentes",
+    "dueño del agente",
+    "gobernanza de agentes de IA"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Observabilidad de agentes: quién responde cuando el agente falla solo",
+      "item": "https://kliente360.com/blog/es/observabilidade-de-agentes.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es la observabilidad de agentes de IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La observabilidad de agentes de IA es la instrumentación que registra, de forma estructurada, cada decisión, llamada a herramienta y resultado de un agente durante su ejecución en producción —permitiendo reconstruir después del hecho qué pasó, cuándo y por qué. A diferencia del monitoreo de infraestructura, que mide si el sistema está en línea, mide si la decisión que tomó tenía sentido. El framework consolidado en el mercado organiza la práctica en cuatro ejes: tracing, evaluación continua, costo por interacción y gobernanza de quién revisa qué."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La observabilidad reemplaza a la evaluación (evaluation) de agente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No —las dos resuelven preguntas distintas y se complementan. <a href=\"/blog/es/avaliacao-de-agentes.html\">La evaluación mide, en una muestra, si la respuesta del agente era correcta</a>, típicamente con un eval set fijo ejecutado en cada versión y muestreo periódico de producción revisado por un tercero. La observabilidad captura el trace completo de toda ejecución, en tiempo real, permitiendo investigar una interacción específica después de que algo salió mal. Una empresa que solo evalúa conoce la tasa de acierto agregada pero no puede reconstruir un incidente específico; una que solo instrumenta trace ve qué pasó, pero no sabe si estaba bien sin la segunda capa de evaluación encima."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Quién debería ser el dueño de la observabilidad del agente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La misma persona que responde por el agente —el <a href=\"/blog/es/dono-do-agente-cargo-2026.html\">dueño del agente</a>, cuando ese cargo existe, o quien acumula esa función de forma informal. La observabilidad no debería ser un proyecto aislado del equipo de plataforma, desconectado de quien tiene autoridad para pausar o corregir el agente: dato sin dueño que decida sobre él produce un dashboard que nadie mira, y dueño sin dato decide sin instrumento. Una empresa que separa formalmente las dos responsabilidades tiende a repetir, en observabilidad, el mismo vacío que motivó crear el cargo de dueño del agente en primer lugar."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Observabilidad de agentes: quién responde cuando el agente falla solo</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-08-19">19 ago 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Observabilidad de agentes es la instrumentación continua que rastrea cada decisión, llamada a herramienta y resultado de un agente de IA en producción —distinto de la evaluación, que mide precisión en muestras periódicas. Un relevamiento de Gravitee con más de 900 ejecutivos y profesionales técnicos encontró una cobertura media de monitoreo del 52% de la flota de agentes, dejando 48% sin instrumentación, y que solo el 7,2% de las empresas tiene una persona formalmente responsable del comportamiento del agente. La brecha no se achica con el tiempo: crece junto con el número de agentes en producción, porque la velocidad de despliegue supera a la de instrumentación.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Un agente</strong> de IA aprueba el reembolso equivocado a las tres de la madrugada. Nadie lo ve —no existe un log estructurado para esa decisión, solo el reclamo del cliente registrado dos días después, en un canal que nadie cruza con el comportamiento del agente. Este escenario no es una hipótesis de peor caso: es el promedio de la industria en 2026, cuando la mayoría de los agentes de IA en producción opera con visibilidad insuficiente sobre qué pasó, cuándo y por qué.</p>
+<p>La flota de agentes de IA en producción se duplicó desde diciembre de 2025, según el <em>State of AI Agent Security 2026</em>, relevamiento de Gravitee con más de 900 ejecutivos y profesionales técnicos. La cobertura de monitoreo no acompañó el ritmo —quedó estancada cerca del 50% mientras el número de agentes crecía. En la práctica, esto significa que la cantidad absoluta de agentes sin monitoreo no bajó: aumentó, porque la velocidad de despliegue superó a la de instrumentación.</p>
+<h2>El síntoma: el agente falla y la primera señal viene del cliente</h2>
+<p>El patrón se repite en casi toda operación que ya tuvo un incidente real de agente: nadie en el equipo técnico vio la desviación antes de que se volviera un problema visible. La primera señal llega por el canal equivocado —reclamo en soporte, captura en el grupo interno, pregunta de la dirección después de una noticia. Cuando alguien finalmente investiga, la pregunta básica (&quot;qué decidió el agente, y por qué, en esa interacción&quot;) no tiene respuesta, porque la ejecución no dejó rastro.</p>
+<p>Ese vacío es distinto del problema clásico de monitoreo de sistema. Uptime de API, latencia de base de datos, tasa de error HTTP —eso la mayoría ya lo mide bien. Lo que falta es visibilidad sobre la <em>decisión</em> del agente: qué herramienta llamó, en qué orden, con qué dato, y por qué eligió ese camino en vez de otro. Un agente puede tener 99,9% de uptime y, al mismo tiempo, decidir mal en el 15% de las interacciones —los dos números viven en paneles distintos, y la mayoría solo mira el primero.</p>
+<p>El costo de ese vacío no es solo el incidente aislado —es la incapacidad de responder, con dato, a la pregunta que todo ejecutivo hace después del primer error visible: &quot;¿esto ya había pasado antes, en menor escala?&quot; Sin trace estructurado, la respuesta siempre es una reconstrucción de memoria, y eso no convence a un auditor, a la dirección ni al cliente.</p>
+<h2>El 48% de la flota opera sin monitoreo —y la brecha crece</h2>
+<p>El dato central del relevamiento de Gravitee es directo: la cobertura media de monitoreo de agentes de IA en producción es del 52%, lo que deja al 48% de la flota sin instrumentación. Solo el 9,5% de las organizaciones monitorea más del 81% de los agentes que puso en producción —la mayoría opera con cobertura parcial, viendo parte de la flota y a ciegas en el resto.</p>
+<p>El dato más revelador no es el porcentaje aislado —es la tendencia. La cobertura media casi no se movió desde diciembre de 2025 (de ~47% al 52% actual) en el mismo período en que la flota total se duplicó. Esto confirma, con dato de mercado, el patrón que ya registramos en el <a href="/blog/es/multi-agent-em-producao.html">diario de campo de 90 días operando 5 agentes en producción</a>: la coordinación y la observabilidad se rompen antes que el modelo, y cuando la empresa escala agentes más rápido de lo que escala instrumentación, la brecha no se cierra sola —se acumula.</p>
+<blockquote>
+<p>Un agente sin observabilidad no sale más barato —solo esconde el costo hasta que aparece el incidente.</p>
+</blockquote>
+<p>La presión de accountability agrava el problema. El mismo relevamiento encontró que solo el 7,2% de las organizaciones tiene una persona formalmente responsable del comportamiento de un agente específico —la mayoría describe la responsabilidad como poco clara, compartida sin definición, o simplemente nunca discutida. Sin trace de ejecución, ni siquiera la empresa que nombrara a esa persona le daría con qué trabajar: un <a href="/blog/es/dono-do-agente-cargo-2026.html">dueño del agente</a> sin instrumentación es un título sin instrumento —la persona tiene la autoridad formal y ningún dato para ejercerla a tiempo.</p>
+<h2>Qué es la observabilidad de agente —y por qué no es un dashboard de uptime</h2>
+<p>Observabilidad de agente es la práctica de instrumentar cada ejecución de un agente de IA de forma que sea posible reconstruir, después del hecho, el camino de decisión completo: qué herramienta se llamó, en qué orden, con qué dato de entrada, dónde el flujo se desvió o escaló a un humano, y cuál fue el resultado final. Es distinto del monitoreo de infraestructura clásico, que mide si el sistema está en pie; mide si la decisión que tomó tenía sentido.</p>
+<p>El framework que se viene consolidando en el mercado organiza la práctica en cuatro ejes complementarios: <strong>tracing</strong> (el registro estructurado del camino de ejecución, hoy mayoritariamente estandarizado sobre OpenTelemetry), <strong>evaluación continua</strong> (señal de calidad en producción, no solo en prueba aislada), <strong>costo</strong> (latencia y gasto de inferencia por interacción, no por lote agregado) y <strong>gobernanza</strong> (la política que define quién revisa qué y con qué frecuencia). Faltar cualquiera de los cuatro deja un punto ciego: trace sin evaluación muestra qué pasó pero no si estaba bien; evaluación sin trace muestra la tasa de acierto pero no dónde nació el error.</p>
+<p>Muchas empresas confunden &quot;tenemos herramienta de observabilidad&quot; con &quot;instrumentamos el agente&quot; cuando en la práctica solo activaron un panel de latencia y error HTTP —el mismo que ya usaban para cualquier API. Eso mide si el agente está en pie. No mide si está en lo correcto.</p>
+<h2>Cuatro señales de que su operación de agente observa de verdad</h2>
+<p>Pocas operaciones tienen las cuatro señales de abajo al mismo tiempo —y es justamente la combinación, no un ítem aislado, lo que cierra el vacío entre incidente y respuesta.</p>
+<ol>
+<li><strong>Trace completo por ejecución, no por lote.</strong> Cada llamada a herramienta, decisión de enrutamiento y resultado intermedio queda registrado individualmente —no solo el output final agregado en un informe semanal.</li>
+<li><strong>Costo y latencia por interacción.</strong> Sin granularidad por conversación, nadie aísla qué interacción específica disparó el presupuesto de inferencia o se colgó —<a href="/blog/es/finops-de-ia.html">el mismo problema que aparece cuando la empresa intenta cobrar el consumo interno de IA sin medir por quién lo usa</a>.</li>
+<li><strong>Señal de calidad continua, no solo eval periódico.</strong> Un eval set fijo detecta regresión entre versiones; <a href="/blog/es/avaliacao-de-agentes.html">el muestreo de producción revisado por un tercero detecta el drift que solo aparece después de que el sistema ya está en vivo</a>. La observabilidad sin ese segundo protocolo ve la ejecución, pero no si estaba bien.</li>
+<li><strong>Alertas que llegan a una persona nombrada, no a un canal genérico.</strong> Una desviación detectada a las 3am que solo aparece en un dashboard que nadie mira hasta el lunes no cerró el vacío —solo le cambió la forma.</li>
+</ol>
+<h2>Sin instrumentación, el dueño del agente decide a ciegas</h2>
+<p>El cargo de dueño del agente —presente hoy en el 56% de las empresas que operan IA a escala, según investigación de mercado— resuelve la mitad del problema: le da a un agente específico una persona con nombre, autoridad y presupuesto para responder por él. Pero autoridad sin señal no produce una decisión mejor, produce una decisión más rápida a ciegas. Un dueño sin trace de ejecución descubre la desviación igual que la descubriría sin cargo alguno: por el incidente, no por la instrumentación.</p>
+<p>Esto explica por qué los dos números del relevamiento de Gravitee van juntos: 48% de flota sin monitoreo y 7,2% de empresas con responsable nombrado no son dos problemas separados —son la misma brecha vista desde dos ángulos. Instrumentar sin nombrar dueño deja el dato sin quién decida sobre él; nombrar dueño sin instrumentar deja la decisión sin dato que la respalde. Los dos necesitan existir juntos —y la mayoría de las empresas, hoy, no tiene ninguno de los dos en cobertura relevante.</p>
+<blockquote>
+<p>Siete de cada cien empresas saben, hoy, quién responde cuando el agente falla. Las demás se enteran en el incidente.</p>
+</blockquote>
+<p>Cerrar esa brecha no es un proyecto de seis meses. Es una decisión de arquitectura tomada antes de que el próximo agente entre en producción: instrumentar tracing, costo y evaluación continua como parte del despliegue —no como una iniciativa separada que &quot;se hace después de que el piloto pruebe valor&quot;. Una vez que el piloto se vuelve producción a escala, instrumentar sale más caro y la brecha ya produjo el primer incidente sin explicación.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Para cerrar, las dudas más comunes sobre observabilidad de agentes de IA.</p>
+<h2>¿Qué es la observabilidad de agentes de IA?</h2>
+<p>La observabilidad de agentes de IA es la instrumentación que registra, de forma estructurada, cada decisión, llamada a herramienta y resultado de un agente durante su ejecución en producción —permitiendo reconstruir después del hecho qué pasó, cuándo y por qué. A diferencia del monitoreo de infraestructura, que mide si el sistema está en línea, mide si la decisión que tomó tenía sentido. El framework consolidado en el mercado organiza la práctica en cuatro ejes: tracing, evaluación continua, costo por interacción y gobernanza de quién revisa qué.</p>
+<h2>¿La observabilidad reemplaza a la evaluación (evaluation) de agente?</h2>
+<p>No —las dos resuelven preguntas distintas y se complementan. <a href="/blog/es/avaliacao-de-agentes.html">La evaluación mide, en una muestra, si la respuesta del agente era correcta</a>, típicamente con un eval set fijo ejecutado en cada versión y muestreo periódico de producción revisado por un tercero. La observabilidad captura el trace completo de toda ejecución, en tiempo real, permitiendo investigar una interacción específica después de que algo salió mal. Una empresa que solo evalúa conoce la tasa de acierto agregada pero no puede reconstruir un incidente específico; una que solo instrumenta trace ve qué pasó, pero no sabe si estaba bien sin la segunda capa de evaluación encima.</p>
+<h2>¿Quién debería ser el dueño de la observabilidad del agente?</h2>
+<p>La misma persona que responde por el agente —el <a href="/blog/es/dono-do-agente-cargo-2026.html">dueño del agente</a>, cuando ese cargo existe, o quien acumula esa función de forma informal. La observabilidad no debería ser un proyecto aislado del equipo de plataforma, desconectado de quien tiene autoridad para pausar o corregir el agente: dato sin dueño que decida sobre él produce un dashboard que nadie mira, y dueño sin dato decide sin instrumento. Una empresa que separa formalmente las dos responsabilidades tiende a repetir, en observabilidad, el mismo vacío que motivó crear el cargo de dueño del agente en primer lugar.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dic 2026</span>
+              </div>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

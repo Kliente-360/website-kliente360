@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Apache Iceberg venceu a disputa de table format — o que muda no lakehouse | Kliente 360</title>
+  <meta name="description" content="Databricks, Snowflake e BigQuery convergiram em Apache Iceberg como padrão de table format — o que muda pra quem decide arquitetura de dado." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/apache-iceberg-table-format-lakehouse.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/apache-iceberg-table-format-lakehouse.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/apache-iceberg-table-format-lakehouse.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/apache-iceberg-table-format-lakehouse.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/apache-iceberg-table-format-lakehouse.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Apache Iceberg venceu a disputa de table format — o que muda no lakehouse | Kliente 360" />
+  <meta property="og:description" content="Databricks, Snowflake e BigQuery convergiram em Apache Iceberg como padrão de table format — o que muda pra quem decide arquitetura de dado." />
+  <meta property="og:url" content="https://kliente360.com/blog/apache-iceberg-table-format-lakehouse.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/apache-iceberg-table-format-lakehouse-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-07-15" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Apache Iceberg venceu a disputa de table format — o que muda no lakehouse | Kliente 360" />
+  <meta name="twitter:description" content="Databricks, Snowflake e BigQuery convergiram em Apache Iceberg como padrão de table format — o que muda pra quem decide arquitetura de dado." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Apache Iceberg venceu a disputa de table format — o que muda no lakehouse",
+  "description": "Databricks, Snowflake e BigQuery convergiram em Apache Iceberg como padrão de table format — o que muda pra quem decide arquitetura de dado.",
+  "datePublished": "2026-07-15",
+  "dateModified": "2026-11-12",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/apache-iceberg-table-format-lakehouse-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/apache-iceberg-table-format-lakehouse.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "Apache Iceberg",
+    "table format",
+    "lakehouse",
+    "Delta Lake",
+    "Databricks",
+    "Snowflake"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Apache Iceberg venceu a disputa de table format — o que muda no lakehouse",
+      "item": "https://kliente360.com/blog/apache-iceberg-table-format-lakehouse.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é Apache Iceberg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apache Iceberg é um table format aberto — uma especificação de como organizar metadado, schema e arquivos de dado sobre armazenamento de objeto (S3, GCS, Azure Blob) pra que múltiplos motores de query leiam e escrevam a mesma tabela com garantias transacionais (ACID), evolução de schema e time travel. Diferente de um banco de dado, Iceberg não é um motor de execução — é a camada que permite que Spark, Trino, Snowflake, BigQuery e outros operem sobre o mesmo dado sem cópia nem conversão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso migrar meu Delta Lake pra Iceberg agora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Na maioria dos casos, não é preciso migrar formato — é preciso ativar interoperabilidade. Se sua stack já roda Delta Lake, o Delta Lake UniForm da Databricks expõe as mesmas tabelas como Iceberg (e Hudi) sem duplicar dado, o que resolve a maior parte da dor de compatibilidade que motivaria uma migração completa. Migração de formato só se justifica quando o motivo real é trocar de operador de catálogo, não ganhar leitura cruzada — e isso vale avaliar caso a caso, não por padrão de mercado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Iceberg virar padrão elimina o risco de lock-in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não elimina — desloca. Antes, o risco de aprisionamento estava concentrado no formato de tabela: trocar de plataforma significava reescrever pipeline de armazenamento. Com Iceberg amplamente suportado, esse risco específico caiu. Mas o catálogo que gerencia a tabela Iceberg — Polaris, Unity Catalog, ou o nativo de cada provedor — virou o novo eixo de dependência: governança, controle de acesso e descoberta de dado continuam específicos de cada operador, e migrar isso ainda exige trabalho real."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Apache Iceberg venceu a disputa de table format — o que muda no lakehouse</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-07-15">15 jul 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Atualizado em <time datetime="2026-11-12">12 nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Apache Iceberg é o table format aberto que virou padrão de facto do lakehouse em 2026, com suporte nativo de Databricks, Snowflake, BigQuery e da maioria dos motores de query relevantes. A disputa que dividia arquitetura de dado em 2023–2024 já não existe mais como escolha técnica — existe como escolha de catálogo e de operação. Este texto explica o que convergiu, o que ainda diverge, e o que muda no planejamento de quem está montando ou revisando uma stack de dado agora.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Apache</strong> Iceberg venceu. Não no sentido de ter eliminado concorrentes do mercado — Delta Lake continua vivo, Apache Hudi continua vivo — mas no sentido que importa pra quem decide arquitetura: se você está desenhando um lakehouse novo em 2026 e não está pensando em Iceberg como o formato de tabela padrão, está fazendo algo fora da curva.</p>
+<p>A disputa de table format que dividia conferência de dados em 2023 e 2024 — Iceberg, Delta Lake ou Hudi, escolha uma vez e conviva com a decisão — deixou de ser uma escolha de arquitetura de armazenamento. Virou escolha de catálogo e de operação. Isso é uma mudança boa pra quem compra tecnologia de dado, mas exige entender onde a convergência é real e onde ainda existe diferença que decide projeto.</p>
+<h2>O que convergiu de fato</h2>
+<p>O sinal mais claro da vitória de Iceberg não é adoção isolada de um vendor — é o fato de que os três maiores concorrentes de warehouse do mercado pararam de tratar Iceberg como ameaça e passaram a construir suporte nativo pra ele.</p>
+<p>A <strong>Databricks</strong> — dona do Delta Lake, formato concorrente direto — expõe hoje tabelas Delta como Iceberg (e como Hudi) via Delta Lake UniForm, sem duplicar dado. Unity Catalog passou a gerenciar tabela Iceberg nativamente, e a empresa já avança no suporte a Iceberg v3, com row lineage, deletion vectors e tipo <code>VARIANT</code>. Quem construiu confiando só em Delta Lake, sem interoperabilidade, hoje tem esse caminho aberto sem reescrever pipeline.</p>
+<p>A <strong>Snowflake</strong> respondeu de um jeito mais estrutural: criou o Polaris Catalog, catálogo REST open-source pra Iceberg, e doou o projeto pra Apache Software Foundation. A mensagem por trás da doação é direta — o cliente pode manter o dado em Iceberg aberto, no próprio storage, e ainda ter o motor de query e a governança da Snowflake por cima. É um convite pra reduzir a fricção de sair, não de prender.</p>
+<p>O <strong>BigQuery</strong> entrou pelo caminho mais pragmático: suporta tabela Iceberg como tabela externa e como tabela gerenciada via BigLake, encaixando o formato aberto dentro da mesma superfície de SQL que o cliente já usa.</p>
+<p>O resto do ecossistema segue o mesmo movimento. Spark, Trino, Presto, Flink, Hive, Impala, <a href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">DuckDB (que agora tem formato de tabela próprio, o DuckLake)</a>, ClickHouse, StarRocks e Dremio têm suporte nativo ou quase-nativo a Iceberg — o que significa que a escolha de motor de query deixou de travar a escolha de formato de tabela, e vice-versa.</p>
+<blockquote>
+<p>A disputa que era &quot;qual formato escolher&quot; virou &quot;qual catálogo opera esse formato melhor pro seu caso&quot;. É uma pergunta mais fácil de responder — e mais fácil de errar sem perceber.</p>
+</blockquote>
+<h2>O que ainda não convergiu</h2>
+<p>Convergência de formato não é convergência de operação. Três pontos continuam sendo decisão real, não commodity:</p>
+<ol>
+<li><strong>Catálogo é onde a disputa comercial migrou.</strong> Polaris (Snowflake/Apache), Unity Catalog (Databricks) e o catálogo nativo do BigQuery competem por ser o lugar onde governança, controle de acesso e descoberta de dado acontecem. Escolher Iceberg como formato não resolve essa escolha — só a adia pra uma camada acima.</li>
+<li><strong>Performance de escrita concorrente ainda varia por engine.</strong> Iceberg define o formato da tabela, não como cada motor lida com merge concorrente, compaction automática ou latência de commit. Um mesmo dataset Iceberg pode ter comportamento de escrita bem diferente rodando em Spark versus rodando em Snowflake versus rodando em Flink.</li>
+<li><strong>Iceberg v4 promete convergência de metadado — mas ainda não chegou.</strong> A Databricks já sinalizou que a próxima versão do formato vai repensar a estrutura de metadado com uma árvore adaptativa, propondo que Delta 5.0 e Iceberg compartilhem o mesmo layout de metadado no futuro. É a promessa mais ambiciosa da história recente do table format — e, como toda promessa de convergência total, vale tratar como direção, não como estado atual.</li>
+</ol>
+<p>O erro comum aqui é ler &quot;Iceberg venceu&quot; como &quot;não importa mais qual plataforma eu escolho&quot;. É o oposto: a plataforma <a href="/blog/lakehouse-vs-warehouse.html">ainda importa — só que a decisão migrou pra outro lugar</a>. Antes você escolhia formato e ficava preso a ele. Agora você escolhe catálogo, motor de escrita e operação — e o formato deixou de ser o fator de lock-in.</p>
+<h2>Onde isso muda o planejamento de arquitetura</h2>
+<p>Pra quem está decidindo stack de dado agora, a convergência de Iceberg desloca três perguntas que antes nem faziam parte da conversa:</p>
+<p><strong>Migração entre plataforma ficou mais barata — não gratuita.</strong> Se o dado já está em Iceberg, trocar o motor de query que lê essa tabela é operação de configuração, não de reescrita de pipeline inteiro. Isso reduz o custo de trocar de vendor no médio prazo, mas não elimina o trabalho de migrar catálogo, política de acesso e job de compaction — que continuam específicos de cada operador.</p>
+<p><strong>A pergunta &quot;qual formato escolher&quot; virou &quot;qual catálogo escolher&quot;.</strong> Times que já tinham Delta Lake não precisam mais migrar formato pra ganhar interoperabilidade — UniForm resolve isso. O que ainda exige decisão é onde o catálogo vive e quem controla a política de acesso sobre ele.</p>
+<p><strong>Lock-in não desapareceu, só mudou de camada.</strong> A mesma lógica que já vale <a href="/blog/databricks-snowflake-bigquery-lock-in.html">na comparação entre Databricks, Snowflake e BigQuery</a> continua de pé — só que o eixo de aprisionamento não é mais &quot;em que formato meu dado está preso&quot;, e sim &quot;em que catálogo minha governança está presa&quot;. Avaliar TCO de saída hoje significa perguntar sobre portabilidade de catálogo, não de tabela. O mesmo deslocamento aparece na camada de ingestão: <a href="/blog/zero-etl-mito-ou-realidade.html">zero-ETL resolve a portabilidade de formato</a> entre banco e warehouse do mesmo provedor, mas cria um lock-in de integração que nem catálogo aberto resolve — convergência num eixo não elimina aprisionamento em outro.</p>
+<ol>
+<li><strong>Se você ainda não escolheu formato:</strong> Iceberg é a escolha padrão hoje — suporte amplo, ecossistema maduro, sem a pergunta &quot;e se eu precisar trocar de motor depois&quot; pesando na decisão.</li>
+<li><strong>Se você já tem Delta Lake:</strong> avalie UniForm antes de considerar migração de formato — pode resolver a interoperabilidade que você precisa sem reescrever pipeline.</li>
+<li><strong>Se a preocupação real é lock-in:</strong> direcione a due diligence pro catálogo (Polaris, Unity Catalog, nativo do BigQuery), não mais pro formato de tabela — é aí que a portabilidade real se decide agora.</li>
+</ol>
+<h2>A convergência de formato não elimina a due diligence — desloca ela</h2>
+<p>O ganho prático de Iceberg ter virado padrão é real: menos risco de escolher o formato errado, mais liberdade pra trocar motor de query sem reescrever a camada de armazenamento. Mas <a href="/blog/multi-cloud-mito-ou-estrategia.html">decidir arquitetura de dado</a> continua sendo um exercício de entender onde a dependência real mora — e essa dependência só migrou de &quot;formato de tabela&quot; pra &quot;catálogo e operação&quot;.</p>
+<p>Quem trata a vitória de Iceberg como &quot;problema resolvido, não preciso mais avaliar plataforma&quot; vai descobrir a fricção real no dia em que precisar migrar catálogo entre dois provedores que implementam a mesma especificação de formas sutilmente diferentes. A due diligence não acabou. Só ficou uma camada mais alta — e, pra maioria dos times, mais fácil de fazer direito do que era escolher formato às cegas em 2023.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Fechando, as dúvidas mais comuns sobre o que a convergência em Iceberg muda na prática.</p>
+<h2>O que é Apache Iceberg?</h2>
+<p>Apache Iceberg é um table format aberto — uma especificação de como organizar metadado, schema e arquivos de dado sobre armazenamento de objeto (S3, GCS, Azure Blob) pra que múltiplos motores de query leiam e escrevam a mesma tabela com garantias transacionais (ACID), evolução de schema e time travel. Diferente de um banco de dado, Iceberg não é um motor de execução — é a camada que permite que Spark, Trino, Snowflake, BigQuery e outros operem sobre o mesmo dado sem cópia nem conversão.</p>
+<h2>Preciso migrar meu Delta Lake pra Iceberg agora?</h2>
+<p>Na maioria dos casos, não é preciso migrar formato — é preciso ativar interoperabilidade. Se sua stack já roda Delta Lake, o Delta Lake UniForm da Databricks expõe as mesmas tabelas como Iceberg (e Hudi) sem duplicar dado, o que resolve a maior parte da dor de compatibilidade que motivaria uma migração completa. Migração de formato só se justifica quando o motivo real é trocar de operador de catálogo, não ganhar leitura cruzada — e isso vale avaliar caso a caso, não por padrão de mercado.</p>
+<h2>Iceberg virar padrão elimina o risco de lock-in?</h2>
+<p>Não elimina — desloca. Antes, o risco de aprisionamento estava concentrado no formato de tabela: trocar de plataforma significava reescrever pipeline de armazenamento. Com Iceberg amplamente suportado, esse risco específico caiu. Mas o catálogo que gerencia a tabela Iceberg — Polaris, Unity Catalog, ou o nativo de cada provedor — virou o novo eixo de dependência: governança, controle de acesso e descoberta de dado continuam específicos de cada operador, e migrar isso ainda exige trabalho real.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">1 dez 2026</span>
+              </div>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">10 nov 2026</span>
+              </div>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

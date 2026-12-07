@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "RAG não é a resposta — 6 padrões em que fine-tuning ganha",
   "description": "RAG virou a resposta padrão pra LLMs em contexto corporativo. Em seis padrões específicos, fine-tuning entrega resultado melhor — e custo mais previsível.",
   "datePublished": "2026-05-27",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-12-03",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/quando-fine-tuning-supera-rag-pt.png",
   "mainEntityOfPage": {
@@ -208,7 +208,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-12-03">3 dez 2026</time></span>
           </div>
         </div>
       </header>
@@ -251,7 +251,7 @@
 <p>RAG funciona buscando em índice de documentos que precisa estar acessível ao pipeline de inferência em tempo de execução. Em domínios com dado sensível — saúde, jurídico, financeiro regulado — colocar documento em índice de embedding tem implicações de privacidade e compliance que podem ser proibitivas ou exigir arquitetura de segurança complexa.</p>
 <p>Fine-tuning transforma o conhecimento em comportamento do modelo durante o treinamento — o dado sensível alimenta o ciclo em ambiente controlado e não precisa ficar em índice persistente acessível em produção. Em cenários onde o conhecimento é estável (protocolos clínicos, regras de compliance, procedimentos internos regulados), fine-tuning remove a exposição de dado do ciclo de inferência.</p>
 <h3>Domínio estreito de alta frequência</h3>
-<p>RAG brilha quando o corpus é grande e dinâmico. Para domínios estreitos com conhecimento estável e alta frequência de uso — agente de triagem que classifica chamados segundo 15 categorias fixas, modelo que extrai campos de boleto segundo formato padrão, assistente de FAQ com 200 perguntas estáveis — fine-tuning comprime o problema.</p>
+<p>RAG brilha quando o corpus é grande e dinâmico. Para domínios estreitos com conhecimento estável e alta frequência de uso — agente de triagem que classifica chamados segundo 15 categorias fixas, <a href="/blog/extracao-documentos-llm-acuracia.html">modelo que extrai campos de boleto</a> segundo formato padrão, assistente de FAQ com 200 perguntas estáveis — fine-tuning comprime o problema.</p>
 <p>O modelo aprende o espaço pequeno com precisão alta. Não precisa de pipeline de recuperação para responder &quot;qual a categoria desse chamado&quot; — foi treinado exatamente para isso. Custo de inferência cai com prompt menor; latência cai sem overhead de recuperação; taxa de erro cai com comportamento especializado.</p>
 <h2>Quatro perguntas para escolher</h2>
 <p>Fine-tuning não é melhor que RAG em abstrato. É melhor em condições específicas. O framework de decisão:</p>
@@ -313,28 +313,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/ia-valor-trabalho-execucao-julgamento.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">7 dez 2026</span>
               </div>
-              <h3>Arquitetura de um servidor MCP: transporte, autenticação e onde ele quebra</h3>
+              <h3>O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">2 dez 2026</span>
               </div>
-              <h3>Model Context Protocol: o que muda quando toda ferramenta expõe um servidor MCP</h3>
+              <h3>Extração de documentos com LLM: a acurácia média esconde o erro caro</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Vector database não é obrigatório em RAG — quando o índice clássico ganha</h3>
+              <h3>Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -393,7 +393,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

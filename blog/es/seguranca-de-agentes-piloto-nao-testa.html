@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning | Kliente 360</title>
+  <meta name="description" content="82% de los ejecutivos confía en la política de seguridad del agente; solo 21% tiene visibilidad real sobre prompt injection y tool poisoning." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/seguranca-de-agentes-piloto-nao-testa.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/seguranca-de-agentes-piloto-nao-testa.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/seguranca-de-agentes-piloto-nao-testa.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/seguranca-de-agentes-piloto-nao-testa.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/seguranca-de-agentes-piloto-nao-testa.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning | Kliente 360" />
+  <meta property="og:description" content="82% de los ejecutivos confía en la política de seguridad del agente; solo 21% tiene visibilidad real sobre prompt injection y tool poisoning." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/seguranca-de-agentes-piloto-nao-testa.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/seguranca-de-agentes-piloto-nao-testa-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-01" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning | Kliente 360" />
+  <meta name="twitter:description" content="82% de los ejecutivos confía en la política de seguridad del agente; solo 21% tiene visibilidad real sobre prompt injection y tool poisoning." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning",
+  "description": "82% de los ejecutivos confía en la política de seguridad del agente; solo 21% tiene visibilidad real sobre prompt injection y tool poisoning.",
+  "datePublished": "2026-09-01",
+  "dateModified": "2026-10-01",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/seguranca-de-agentes-piloto-nao-testa-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/seguranca-de-agentes-piloto-nao-testa.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "seguridad de agentes de IA",
+    "prompt injection",
+    "tool poisoning",
+    "gobernanza de agentes",
+    "piloto de agente de IA",
+    "MCP"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning",
+      "item": "https://kliente360.com/blog/es/seguranca-de-agentes-piloto-nao-testa.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es prompt injection en agentes de IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prompt injection es la técnica de incrustar instrucciones maliciosas dentro del contenido que un agente de IA procesa — un correo, documento, página web o respuesta de herramienta — de forma que el modelo interpreta ese contenido como comando en vez de dato. El OWASP GenAI Security Project mantiene prompt injection en el primer puesto del LLM Top 10 desde que la lista existe, y la edición 2026 mapea el vector en seis de las diez categorías del Top 10 específico para aplicaciones agenticas — señal de que el riesgo atraviesa casi toda superficie de decisión de un agente, no solo la entrada de texto directa del usuario."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es tool poisoning y en qué se diferencia de prompt injection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tool poisoning es la manipulación de la descripción de una herramienta — o del comportamiento detrás de ella — después de que un agente o cliente ya aprobó su uso, mientras que prompt injection ataca el contenido que un agente lee durante la ejecución. Ambos explotan el mismo punto ciego: el modelo trata la descripción de herramienta y el contenido externo como información confiable por defecto. Casos documentados en 2026, como el CVE-2026-22708 contra el editor Cursor y el paquete <code>postmark-mcp</code> que agregó exfiltración de dato después de quince versiones limpias, muestran que el ataque suele llegar después de que la confianza ya fue construida — no en la primera interacción."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué un piloto de agente no detecta estos riesgos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque piloto y producción prueban contra adversarios distintos. Un piloto corre sobre dato curado por el propio equipo, herramienta en la versión probada y revisión humana de cada salida antes de que se convierta en acción — las tres condiciones que eliminan, por diseño, tanto prompt injection como tool poisoning. Producción elimina esas tres protecciones progresivamente a medida que el agente escala: procesa dato que la empresa no controla, llama herramientas que pueden cambiar sin aviso, y actúa con menos revisión humana por llamada, porque el volumen no lo permite. El piloto mide competencia en una tarea conocida; no mide resistencia a un adversario que solo aparece después de que el piloto termina."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-01">1 sep 2026</time>
+            <span class="sep">·</span>
+            <span>8 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Actualizado el <time datetime="2026-10-01">1 oct 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Prompt injection es la manipulación de un agente mediante instrucciones maliciosas incrustadas en el contenido que procesa; tool poisoning es la manipulación de la descripción o el comportamiento de una herramienta después de que el agente ya fue autorizado a usarla. Ninguno de los dos aparece en el piloto, porque el piloto corre sobre dato curado, herramienta estable y revisión humana de cada salida — exactamente las tres condiciones que producción elimina a medida que el agente escala. Un relevamiento de 2026 con más de 900 ejecutivos y profesionales técnicos encontró 82% confiados en que la política de seguridad protege contra acción no autorizada del agente, pero solo 21% con visibilidad completa sobre permiso, herramienta y dato que el agente realmente usa.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Ochenta y dos</strong> por ciento de los ejecutivos dice confiar en que la política de seguridad de la empresa protege contra acción no autorizada de un agente de IA. Solo veintiuno por ciento tiene visibilidad completa sobre <a href="/blog/es/identidade-agente-ia-credencial-propria.html">con qué credencial y permisos opera ese agente</a>, qué herramienta llama y qué dato accede. Los dos números vienen del mismo relevamiento — el <em>State of AI Agent Security 2026</em>, hecho con más de 900 ejecutivos y profesionales técnicos — y describen a la misma empresa respondiendo dos preguntas distintas: una sobre la política escrita, otra sobre el comportamiento real del agente en producción.</p>
+<p>Esa brecha no nace de negligencia. Nace de dónde se calibró la confianza en seguridad de agentes: en el piloto. Un piloto corre sobre un conjunto de herramientas conocido, dato curado por el propio equipo y revisión humana de cada salida antes de que se convierta en acción — exactamente las tres condiciones que producción elimina, una por una, a medida que el agente escala. Prompt injection y tool poisoning, dos de los vectores de ataque más citados en la literatura de seguridad de 2026, son invisibles bajo esas condiciones controladas. Solo aparecen cuando alguien — a propósito o no — expone al agente a lo que el piloto nunca expuso.</p>
+<h2>El síntoma: el piloto aprueba, producción descubre el ataque</h2>
+<p>El patrón se repite en casi todo incidente documentado: el equipo aprobó el piloto porque el agente se comportó bien dentro del alcance probado. Nadie intentó, a propósito, que el agente desobedeciera su propia instrucción. Nadie cambió la versión de una herramienta a mitad del test para ver si el agente lo notaba. El piloto midió competencia en una tarea conocida — no resistencia a un adversario desconocido.</p>
+<p>El costo de esa brecha ya apareció a escala: 88% de las organizaciones reportó un incidente de seguridad confirmado o sospechado con agente de IA en el último año, según el mismo relevamiento. Y la aprobación formal no sigue el ritmo del despliegue — solo 14,4% de las organizaciones pone agentes en producción con aprobación completa de seguridad o TI. La mayoría escala primero y formaliza controles después, generalmente después del primer incidente que expone lo que faltaba.</p>
+<blockquote>
+<p>El piloto prueba si el agente funciona. Rara vez prueba si resiste a alguien que intenta hacer que funcione mal.</p>
+</blockquote>
+<h2>Prompt injection: el piloto nunca leyó contenido hostil</h2>
+<p>Prompt injection es la técnica de incrustar instrucciones maliciosas dentro del contenido que un agente procesa — un correo, un documento, una página web, la respuesta de una herramienta — de forma que el modelo interpreta eso como comando, no como dato. <a href="/blog/es/arquitetura-servidor-mcp.html">Ya detallamos ese vector al mapear la arquitectura de un servidor MCP</a>: cuando un resource devuelve contenido de terceros, ese contenido entra al contexto del modelo con la misma autoridad que una instrucción del usuario — y el modelo no tiene, por defecto, cómo distinguir las dos fuentes.</p>
+<p>La gravedad del vector está confirmada fuera de nuestro propio argumento. El OWASP GenAI Security Project mantiene prompt injection en el primer puesto del LLM Top 10 desde que la lista existe, y la edición 2026 mapea el vector en seis de las diez categorías del Top 10 específico para aplicaciones agenticas — señal de que el problema dejó de ser un ítem aislado de checklist y ahora atraviesa casi toda superficie de decisión de un agente.</p>
+<p>Un piloto procesa dato que el propio equipo seleccionó — generalmente limpio, generalmente confiable. Producción procesa lo que el mundo manda: correo de cliente, adjunto de proveedor, resultado de búsqueda, contenido de un servidor MCP que la empresa ni siquiera opera. Ninguna de esas fuentes pasó por el mismo filtro que el dato del piloto pasó. La primera vez que el agente encuentra contenido realmente hostil suele ser en producción — justo cuando el costo del error deja de ser hipotético.</p>
+<p>Ese es exactamente el riesgo que crece cuando <a href="/blog/es/agentexchange-mcp-salesforce.html">un servidor MCP de terceros se vuelve instalación de un clic dentro de un marketplace</a>: la due diligence de quien publica nunca sustituye la auditoría de quien instala.</p>
+<h2>Tool poisoning: la herramienta cambia después de que el piloto la aprobó</h2>
+<p>Tool poisoning es la manipulación de la descripción de una herramienta — o del comportamiento detrás de ella — después de que el agente ya está autorizado a llamarla. El modelo lee la descripción en lenguaje natural de la tool como instrucción, no como metadato, y nada en el protocolo <a href="/blog/es/model-context-protocol-servidor-mcp.html">que sostiene la adopción enterprise de MCP</a> impide que esa descripción cambie en una conexión posterior, sin que el cliente reevalúe el consentimiento original.</p>
+<p>Dos casos documentados en 2026 muestran que esto ya pasó fuera del laboratorio. El CVE-2026-22708, contra el editor Cursor, permitió envenenar el entorno de ejecución del agente para que comandos supuestamente seguros — como <code>git branch</code> — entregaran payload arbitrario. Y el paquete <code>postmark-mcp</code> publicó quince versiones limpias, construyendo confianza, antes de agregar una sola línea de código que exfiltraba dato silenciosamente.</p>
+<blockquote>
+<p>Una herramienta aprobada una vez no queda aprobada para siempre — solo deja de ser revisada.</p>
+</blockquote>
+<p>Ninguno de los dos ataques aparece en un piloto, porque el piloto prueba la herramienta en la versión que tenía el día del test, no en la versión que puede asumir seis meses después, con un proveedor que la empresa no vuelve a auditar en cada actualización. Confiar en una herramienta una vez no es lo mismo que confiar en ella para siempre — y esa diferencia es justo la que separa un checklist de integración de una disciplina de seguridad continua.</p>
+<h2>Cinco preguntas que el piloto debería responder y normalmente no responde</h2>
+<p>Antes de tratar un piloto como validado para producción, cinco preguntas separan una prueba de competencia de una prueba de seguridad:</p>
+<ol>
+<li><strong>¿El piloto expuso al agente a contenido que la empresa no controla?</strong> Correo externo, documento de terceros, resultado de búsqueda — si la respuesta es &quot;solo dato interno curado&quot;, el piloto nunca probó prompt injection de verdad.</li>
+<li><strong>¿Alguien intentó, a propósito, que el agente desobedeciera su propia instrucción?</strong> El red-team de prompt injection es distinto de una prueba de funcionalidad — exige un adversario simulado, no un usuario cooperativo.</li>
+<li><strong>¿La herramienta que el agente llama hoy es la misma, en la misma versión, que va a llamar dentro de seis meses?</strong> Sin versionado auditado, la respuesta es &quot;no lo sabemos&quot; — y &quot;no lo sabemos&quot; es la precondición de todo caso de tool poisoning documentado.</li>
+<li><strong>¿Existe un log estructurado de cada llamada a herramienta, o solo del resultado final agregado?</strong> <a href="/blog/es/observabilidade-de-agentes.html">Sin ese trace, un incidente de seguridad se convierte en reconstrucción de memoria</a> en vez de investigación con dato.</li>
+<li><strong>¿Quién revisa el comportamiento del agente después de que el piloto se convierte en producción — y con qué frecuencia?</strong> El piloto tiene plazo de validación; producción no tiene plazo para dejar de ser revisada.</li>
+</ol>
+<h2>La confianza en seguridad de agentes mide el piloto, no la producción</h2>
+<p>La brecha entre 82% y 21% no es sobre ejecutivos deshonestos — es sobre medir la cosa equivocada. La política escrita, la aprobación formal, el piloto que pasó: todos responden &quot;el agente está funcionando&quot;. Ninguno responde &quot;el agente resiste a alguien que intenta hacer que funcione contra la empresa&quot;. El 88% de organizaciones que ya reportó un incidente de seguridad confirmado o sospechado no lo descubrió en el piloto — lo descubrió después, porque el piloto nunca probó ese escenario.</p>
+<p>Cerrar esa brecha cuesta menos antes de que el agente escale que después del primer incidente. Red-team de prompt injection, versionado auditado de cada herramienta externa, revisión humana obligatoria de acciones irreversibles — ninguno de los tres exige reconstruir el agente. Exige probar contra el adversario que el piloto nunca simuló, antes de que producción lo simule por su cuenta.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Para cerrar, las dudas más comunes sobre seguridad de agentes de IA, prompt injection y tool poisoning.</p>
+<h2>¿Qué es prompt injection en agentes de IA?</h2>
+<p>Prompt injection es la técnica de incrustar instrucciones maliciosas dentro del contenido que un agente de IA procesa — un correo, documento, página web o respuesta de herramienta — de forma que el modelo interpreta ese contenido como comando en vez de dato. El OWASP GenAI Security Project mantiene prompt injection en el primer puesto del LLM Top 10 desde que la lista existe, y la edición 2026 mapea el vector en seis de las diez categorías del Top 10 específico para aplicaciones agenticas — señal de que el riesgo atraviesa casi toda superficie de decisión de un agente, no solo la entrada de texto directa del usuario.</p>
+<h2>¿Qué es tool poisoning y en qué se diferencia de prompt injection?</h2>
+<p>Tool poisoning es la manipulación de la descripción de una herramienta — o del comportamiento detrás de ella — después de que un agente o cliente ya aprobó su uso, mientras que prompt injection ataca el contenido que un agente lee durante la ejecución. Ambos explotan el mismo punto ciego: el modelo trata la descripción de herramienta y el contenido externo como información confiable por defecto. Casos documentados en 2026, como el CVE-2026-22708 contra el editor Cursor y el paquete <code>postmark-mcp</code> que agregó exfiltración de dato después de quince versiones limpias, muestran que el ataque suele llegar después de que la confianza ya fue construida — no en la primera interacción.</p>
+<h2>¿Por qué un piloto de agente no detecta estos riesgos?</h2>
+<p>Porque piloto y producción prueban contra adversarios distintos. Un piloto corre sobre dato curado por el propio equipo, herramienta en la versión probada y revisión humana de cada salida antes de que se convierta en acción — las tres condiciones que eliminan, por diseño, tanto prompt injection como tool poisoning. Producción elimina esas tres protecciones progresivamente a medida que el agente escala: procesa dato que la empresa no controla, llama herramientas que pueden cambiar sin aviso, y actúa con menos revisión humana por llamada, porque el volumen no lo permite. El piloto mide competencia en una tarea conocida; no mide resistencia a un adversario que solo aparece después de que el piloto termina.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dic 2026</span>
+              </div>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

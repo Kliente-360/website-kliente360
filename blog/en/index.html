@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -107,6 +107,7 @@
             <button type="button" data-filter="sf"   aria-pressed="false">Salesforce</button>
             <button type="button" data-filter="data" aria-pressed="false">Data</button>
             <button type="button" data-filter="ai"   aria-pressed="false">AI</button>
+            <button type="button" data-filter="estudo" aria-pressed="false" class="filter-estudo">Studies</button>
           </div>
         </div>
       </div>
@@ -115,6 +116,334 @@
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="grid-cards cols-2-3" data-blog-grid>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">2 Dec 2026</span>
+            </div>
+            <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">1 Dec 2026</span>
+            </div>
+            <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/migrar-salesforce-cpq-revenue-cloud.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">25 Nov 2026</span>
+            </div>
+            <h3>Salesforce CPQ end of sale: migrate to Revenue Cloud now or wait</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">24 Nov 2026</span>
+            </div>
+            <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">18 Nov 2026</span>
+            </div>
+            <h3>Postgres in the data platform: when the app database changes address</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/seguranca-connected-apps-salesforce.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">17 Nov 2026</span>
+            </div>
+            <h3>Salesforce connected apps: the forgotten OAuth token is the open door</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">11 Nov 2026</span>
+            </div>
+            <h3>Human in the loop for AI agents: approving everything approves nothing</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">10 Nov 2026</span>
+            </div>
+            <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/dreamforce-2026-agentforce-ga-beta-piloto.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">4 Nov 2026</span>
+            </div>
+            <h3>Dreamforce 2026: what is GA, beta and pilot in Agentforce</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/llm-como-juiz-validar-o-avaliador.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">3 Nov 2026</span>
+            </div>
+            <h3>LLM as a judge: consistency is not validity — validate the evaluator</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">28 Oct 2026</span>
+            </div>
+            <h3>Data mesh in 2026: what survived the hype and what became a data product</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/informatica-mdm-salesforce-data-cloud.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">27 Oct 2026</span>
+            </div>
+            <h3>MDM on Salesforce: what the Informatica deal changes for Data Cloud</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/engenharia-de-contexto-agentes-cache-compactacao.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">21 Oct 2026</span>
+            </div>
+            <h3>Context engineering for agents: caching, compaction and the cost of memory</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/custo-data-warehouse-finops-de-dados.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">20 Oct 2026</span>
+            </div>
+            <h3>Data warehouse cost: data FinOps starts at the model, not the invoice</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/divida-tecnica-salesforce-automacao.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">14 Oct 2026</span>
+            </div>
+            <h3>Salesforce technical debt: overlapping automation is the bill</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/aposentadoria-modelo-llm-migracao-producao.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">13 Oct 2026</span>
+            </div>
+            <h3>LLM model retirement: the production incident with a date on it</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/dbt-core-2-rust-migrar-ou-esperar.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">7 Oct 2026</span>
+            </div>
+            <h3>dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA?</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/agentforce-ligado-por-padrao-winter-27.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">6 Oct 2026</span>
+            </div>
+            <h3>Agentforce on by default: what admins must decide in Winter &#39;27</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/identidade-agente-ia-credencial-propria.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">30 Sep 2026</span>
+            </div>
+            <h3>AI agent identity: the borrowed login is the biggest risk</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/analytics-conversacional-chat-substitui-dashboard.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">29 Sep 2026</span>
+            </div>
+            <h3>Conversational Analytics: When Chat Replaces the Dashboard — and When Not</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/agentexchange-mcp-salesforce.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">23 Sep 2026</span>
+            </div>
+            <h3>AgentExchange and MCP on Salesforce: the marketplace turned architecture layer</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/lock-in-plataforma-de-agentes.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">22 Sep 2026</span>
+            </div>
+            <h3>AI agent platform lock-in: the cost nobody measures</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/dados-sinteticos-acelera-ou-engana.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">16 Sep 2026</span>
+            </div>
+            <h3>Synthetic Data: Where It Speeds a Project Up and Where It Fools You</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/piloto-agentforce-producao.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">15 Sep 2026</span>
+            </div>
+            <h3>Agentforce pilots: where 90% stall and what the 10% do differently</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/roi-agente-ia-metricas-board.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">9 Sep 2026</span>
+            </div>
+            <h3>AI Agent ROI: The Metrics the Board Accepts — and the Vanity Ones</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">8 Sep 2026</span>
+            </div>
+            <h3>AI Governance and Data Governance: One Program or Two?</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/whatsapp-salesforce-brasil.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">2 Sep 2026</span>
+            </div>
+            <h3>WhatsApp on Salesforce: the end of the free service message</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/seguranca-de-agentes-piloto-nao-testa.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">1 Sep 2026</span>
+            </div>
+            <h3>Agent Security: the Pilot Never Tests Prompt Injection or Tool Poisoning</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/dado-pronto-para-ia-arquitetura-agente.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">26 Aug 2026</span>
+            </div>
+            <h3>AI-Ready Data: What Changes in the Architecture When an Agent Consumes It</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/agentforce-pricing-seis-modelos.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">25 Aug 2026</span>
+            </div>
+            <h3>Agentforce pricing: six commercial models that don&#39;t mix</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/observabilidade-de-agentes.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">19 Aug 2026</span>
+            </div>
+            <h3>Agent Observability: Who Answers When the Agent Fails Alone</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/governanca-dados-como-codigo.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">18 Aug 2026</span>
+            </div>
+            <h3>Data Governance as Code: the End of the Manual Compliance Checklist</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/salesforce-foundations-o-que-cobre-de-verdade.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">12 Aug 2026</span>
+            </div>
+            <h3>Salesforce Foundations: what the free bundle covers (and where it stops)</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/dono-do-agente-cargo-2026.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">11 Aug 2026</span>
+            </div>
+            <h3>The Agent Owner: The Role That Became Standard in 2026 — and What It Fixes</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/camada-semantica-agente-pergunta-certa.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">5 Aug 2026</span>
+            </div>
+            <h3>Semantic Layer: Why the Agent Gets the Right Question Wrong</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/sales-cloud-vira-agentforce-sales.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">4 Aug 2026</span>
+            </div>
+            <h3>Sales Cloud Becomes Agentforce Sales: What It Means for Existing Buyers</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/slm-pipeline-de-agentes.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">29 Jul 2026</span>
+            </div>
+            <h3>SLMs in agent pipelines: when the small model beats the frontier one</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/zero-etl-mito-ou-realidade.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">28 Jul 2026</span>
+            </div>
+            <h3>Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing?</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="sf" href="/blog/en/data-cloud-pricing-creditos-2026.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 01 · Salesforce</span>
+              <span class="post-date">22 Jul 2026</span>
+            </div>
+            <h3>Data Cloud Pricing 2026: The New Credit Model and What It Changes</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="ai" href="/blog/en/anpd-fiscalizacao-ia-brasil.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 03 · AI</span>
+              <span class="post-date">21 Jul 2026</span>
+            </div>
+            <h3>Brazil&#39;s ANPD Is Already Policing AI — Even With the Law Stuck in Congress</h3>
+            <div class="read">Read →</div>
+          </a>
+          <a class="card post-card" data-pillar="data" href="/blog/en/apache-iceberg-table-format-lakehouse.html">
+            <div class="post-meta">
+              <span class="pill-pillar">Practice 02 · Data</span>
+              <span class="post-date">15 Jul 2026</span>
+            </div>
+            <h3>Apache Iceberg won the table format fight — what changes in the lakehouse</h3>
+            <div class="read">Read →</div>
+          </a>
           <a class="card post-card" data-pillar="sf" href="/blog/en/agentforce-commerce-vender-sem-humano.html">
             <div class="post-meta">
               <span class="pill-pillar">Practice 01 · Salesforce</span>
@@ -633,8 +962,8 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
   <script type="module">
     // Busca Pagefind no listing + load-more na navegação por chips.
     const input  = document.querySelector('[data-blog-search]');
@@ -680,8 +1009,11 @@
       } catch (e) { pagefind = { _err: e }; }
       return pagefind;
     };
+    // Pagefind só filtra por pilar (data-pillar). O toggle "Estudos" é filtrado
+    // no DOM pelo handler do main.js, não via Pagefind.
     const currentFilter = () => {
-      const active = Array.from(filterButtons).find(b => b.getAttribute('aria-pressed') === 'true');
+      const PILS = ['sf','data','ai'];
+      const active = Array.from(filterButtons).find(b => PILS.includes(b.dataset.filter) && b.getAttribute('aria-pressed') === 'true');
       return active ? active.dataset.filter : 'all';
     };
     const runSearch = async () => {

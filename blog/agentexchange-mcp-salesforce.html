@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura | Kliente 360</title>
+  <meta name="description" content="AgentExchange fundiu AppExchange, Slack Marketplace e a vitrine de agentes num só catálogo — 10 mil apps e 1.000+ agentes e servidores MCP juntos." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/agentexchange-mcp-salesforce.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/agentexchange-mcp-salesforce.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/agentexchange-mcp-salesforce.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/agentexchange-mcp-salesforce.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/agentexchange-mcp-salesforce.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura | Kliente 360" />
+  <meta property="og:description" content="AgentExchange fundiu AppExchange, Slack Marketplace e a vitrine de agentes num só catálogo — 10 mil apps e 1.000+ agentes e servidores MCP juntos." />
+  <meta property="og:url" content="https://kliente360.com/blog/agentexchange-mcp-salesforce.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/agentexchange-mcp-salesforce-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-23" />
+  <meta property="article:section" content="Salesforce" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura | Kliente 360" />
+  <meta name="twitter:description" content="AgentExchange fundiu AppExchange, Slack Marketplace e a vitrine de agentes num só catálogo — 10 mil apps e 1.000+ agentes e servidores MCP juntos." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura",
+  "description": "AgentExchange fundiu AppExchange, Slack Marketplace e a vitrine de agentes num só catálogo — 10 mil apps e 1.000+ agentes e servidores MCP juntos.",
+  "datePublished": "2026-09-23",
+  "dateModified": "2026-09-23",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/agentexchange-mcp-salesforce-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/agentexchange-mcp-salesforce.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Salesforce",
+  "keywords": [
+    "AgentExchange",
+    "MCP no Salesforce",
+    "AppExchange",
+    "marketplace de agentes",
+    "servidores MCP",
+    "governança de compras de IA"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salesforce",
+      "item": "https://kliente360.com/pilares/salesforce/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura",
+      "item": "https://kliente360.com/blog/agentexchange-mcp-salesforce.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é o AgentExchange da Salesforce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AgentExchange é o marketplace único que a Salesforce criou na TDX 2026 fundindo o AppExchange, o Slack Marketplace e a vitrine original de agentes num só catálogo, reunindo mais de 10 mil apps, 2.600+ apps de Slack e 1.000+ agentes, ferramentas e servidores MCP sob a mesma busca. O endereço antigo do AppExchange redireciona pra ele, e a busca passou a ser organizada por intenção de negócio, com modo conversacional previsto pra outono de 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Servidor MCP listado no AgentExchange é mais seguro que construir um do zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não necessariamente — depende do nível de revisão que o publicador passou e do escopo de ferramenta que o servidor expõe, que costuma ser mais amplo do que a descrição comercial sugere. Instalar item pronto resolve velocidade, mas não substitui auditoria própria de transporte, autenticação e superfície de risco antes de colocar o servidor em produção. A due diligence de segurança continua sendo responsabilidade de quem instala, não só de quem publicou."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como decidir entre comprar um agente pronto do AgentExchange ou construir um internamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Com quatro perguntas objetivas antes de instalar: quem publicou o item e qual rigor de revisão ele passou, o que ele acessa e se isso precisa de aprovação formal, quanto de entrelaçamento com o resto da stack ele cria, e quem dentro da empresa é dono da decisão de mantê-lo instalado. Comprar pronto resolve velocidade; construir resolve controle — nenhuma das duas opções, sozinha, resolve o problema de governança se a decisão não tiver dono definido antes da instalação."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="sf" data-pagefind-body data-pagefind-filter="pillar:sf">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 01 · Salesforce</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-23">23 set 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>AgentExchange é o marketplace único que a Salesforce lançou na TDX 2026 fundindo AppExchange, Slack Marketplace e a antiga vitrine de agentes, reunindo mais de 10 mil apps, 2.600+ apps de Slack e 1.000+ agentes, ferramentas e servidores MCP sob uma única camada de descoberta e compra. A mudança desloca parte da decisão de comprar pronto ou construir do zero pra dentro do catálogo — só que a velocidade de montar solução com peça pronta do marketplace já ultrapassa a velocidade que a maioria das empresas consegue aprovar consumo novo. Servidor MCP listado no AgentExchange vira peça de arquitetura permanente, não integração pontual, e herda os mesmos vetores de lock-in de qualquer outra dependência de ecossistema.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Até</strong> a TDX 2026, um cliente Salesforce navegava três lugares diferentes pra achar um app, um bot de Slack ou um agente pronto: AppExchange, Slack Marketplace e a vitrine original de agentes. Em abril, a Salesforce fundiu os três num catálogo só — AgentExchange — e o endereço antigo (appexchange.salesforce.com) hoje redireciona pra ele. O número que resume a escala da fusão: mais de 10 mil apps, 2.600+ apps de Slack e 1.000+ agentes, ferramentas e servidores MCP, tudo sob a mesma busca.</p>
+<p>Juntar três vitrines numa parece, à primeira vista, decisão de UX. Não é. Quando servidor MCP vira item de catálogo ao lado de app pronto, a pergunta que todo decisor de tecnologia faz — &quot;compro pronto ou construo?&quot; — muda de forma, porque as duas opções passam a aparecer na mesma prateleira, com o mesmo clique de instalação.</p>
+<h2>De três vitrines pra uma: o que a fusão muda de fato</h2>
+<p>A unificação não é só estética de marca. A Salesforce reorganizou a busca por intenção de negócio em vez de palavra-chave, e prometeu modo de busca conversacional pra outono de 2026 — o cliente pergunta o que precisa resolver, o marketplace responde com combinação de app, agente e servidor MCP, não com lista de produtos isolados. Junto veio o AgentExchange Builders Initiative, aporte de US$ 50 milhões pra parceiro ISV construir e escalar solução nativa de IA dentro do catálogo.</p>
+<p>O efeito prático: o marketplace deixou de ser lugar de comprar extensão pra um sistema já decidido e passou a ser lugar onde a arquitetura de agente se monta, peça por peça, antes mesmo de existir um projeto formal. <a href="/blog/salesforce-partner-program.html">Boa parte do que separa consultoria séria de revenda mascarada já passava pelo Partner Program e pelo AppExchange</a> — a fusão em AgentExchange aumenta a régua, porque agora não é só app que carrega selo de parceiro, é agente autônomo e servidor MCP também.</p>
+<blockquote>
+<p>O marketplace que antes vendia extensão pra decisão já tomada virou o lugar onde a decisão de arquitetura se toma primeiro.</p>
+</blockquote>
+<h2>Servidor MCP na prateleira muda o cálculo de comprar pronto ou construir</h2>
+<p>Até pouco tempo, adotar Model Context Protocol significava, na prática, subir servidor próprio ou integrar um dos poucos catálogos abertos disponíveis. Com mais de 1.000 agentes, ferramentas e servidores MCP listados dentro do AgentExchange — com camada declarada de confiança da Salesforce por trás —, a decisão de construir servidor MCP do zero passa a competir, lado a lado, com a opção de instalar um já revisado pelo marketplace.</p>
+<p>Isso não elimina a complexidade técnica do protocolo — só desloca onde ela aparece. <a href="/blog/arquitetura-servidor-mcp.html">A arquitetura por dentro de um servidor MCP</a> — transporte, autenticação, superfície de risco de descoberta dinâmica de ferramenta — continua existindo mesmo quando o servidor vem pronto do marketplace. O que muda é que o cliente herda essa arquitetura de um terceiro, com a due diligence de segurança e a manutenção de longo prazo dependendo de quem publicou o item, não de quem construiu internamente.</p>
+<p>A Salesforce descreve seis camadas de integração MCP dentro da plataforma — do Agentforce funcionando nativamente como cliente MCP até o MuleSoft convertendo API existente em servidor MCP exposto no catálogo. Isso significa que uma API interna, já construída, pode literalmente virar item de AgentExchange sem passar por reescrita — o que acelera distribuição, mas também acelera o número de conexões automatizadas que uma empresa precisa auditar antes que vire produção.</p>
+<ol>
+<li><strong>Instalar servidor MCP pronto do AgentExchange</strong> resolve velocidade — o servidor já existe, já foi listado, já tem alguma camada de revisão do marketplace por trás.</li>
+<li><strong>Construir servidor MCP próprio</strong> resolve controle — a empresa decide transporte, escopo de ferramenta exposta e quem audita a superfície de risco.</li>
+<li><strong>Nenhuma das duas opções resolve o problema de governança sozinha</strong> — instalar rápido sem auditar, ou construir sem seguir o mesmo rigor de segurança que o item de catálogo promete, chega no mesmo risco por caminhos diferentes.</li>
+</ol>
+<h2>A velocidade de montar já passou a velocidade de aprovar</h2>
+<p>O ponto que a cobertura mais técnica da TDX 2026 deixou passar — e que análise independente do evento capturou bem — é organizacional, não de produto: AgentExchange expõe um descompasso entre a velocidade com que hoje se monta uma solução funcional, combinando app, agente e servidor MCP prontos, e a velocidade com que a maioria das empresas consegue aprovar formalmente o consumo que essa solução gera. Time técnico monta protótipo funcional num dia. Aprovação de compra, revisão de segurança e orçamento recorrente levam semanas — quando levam.</p>
+<p>Esse descompasso não é exclusividade do AgentExchange. <a href="/blog/lock-in-plataforma-de-agentes.html">Os mesmos quatro vetores de aprisionamento que valem pra qualquer plataforma de agente</a> — dependência de API, captura de framework, gravidade de dado, entrelaçamento de ecossistema — se aplicam com força extra aqui: cada agente ou servidor MCP instalado do marketplace aumenta o entrelaçamento com o resto da stack Salesforce, e o custo de trocar cresce junto com a conveniência de instalar rápido.</p>
+<p>A Salesforce respondeu, em parte, com governança embutida na própria plataforma — AI Gateway ganhou controle centralizado de uso de token, permissão e aprovação. Mas controle de plataforma resolve o problema técnico, não o organizacional: alguém dentro da empresa ainda precisa decidir, item por item do catálogo, o que pode ser instalado sem passar por comitê e o que exige revisão formal antes do primeiro uso em produção.</p>
+<h2>Quatro perguntas antes de instalar um agente ou servidor MCP do AgentExchange</h2>
+<p>Antes de clicar em &quot;instalar&quot; num item do catálogo, quatro perguntas separam decisão informada de aposta de velocidade:</p>
+<ol>
+<li><strong>Quem publicou o item, e qual o nível de revisão que ele passou?</strong> Selo de parceiro Salesforce não é garantia uniforme — como no AppExchange antigo, existe gradiente de rigor entre parceiro Crest e parceiro recém-credenciado.</li>
+<li><strong>O que esse agente ou servidor MCP acessa, e isso precisa de aprovação formal antes da primeira execução?</strong> Escopo de ferramenta exposta via MCP costuma ser mais amplo do que a descrição comercial do item sugere.</li>
+<li><strong>Quanto de entrelaçamento com o resto da stack esse item cria?</strong> Cada integração nativa aumenta o custo de trocar depois — vale perguntar isso antes de instalar, não depois de três meses de uso.</li>
+<li><strong>Quem, dentro da empresa, é dono da decisão de manter esse item instalado?</strong> Sem essa resposta, o catálogo cresce mais rápido do que a governança consegue acompanhar — e ninguém percebe até o primeiro incidente.</li>
+</ol>
+<p>Nenhuma das quatro perguntas exige feature nova da plataforma. Exige o mesmo hábito organizacional que já separa quem escala agente de quem trava no piloto: decisão tomada antes de instalar, não depois que o item já está rodando em produção.</p>
+<h2>O marketplace virou camada de arquitetura, não aba de compras</h2>
+<p>AgentExchange não é só AppExchange com nome novo e catálogo maior. É o reconhecimento, pela própria Salesforce, de que app, agente e servidor MCP competem hoje pelo mesmo orçamento e pela mesma decisão de arquitetura — e que separar essas três coisas em vitrines diferentes já não refletia como empresa de verdade monta solução. Pra quem decide tecnologia, isso significa tratar toda instalação do marketplace como decisão de arquitetura, com dono, escopo e critério de saída definidos — não como compra de app que só estende um sistema já fechado.</p>
+<p>A consultoria que ajuda o cliente a navegar esse catálogo com critério — sem incentivo de comissão de nenhum fornecedor específico do outro lado da mesa — é quem consegue separar o item que resolve o problema real do item que só parece resolver porque está bem posicionado na busca.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Fechando, as dúvidas mais comuns sobre AgentExchange e o papel do MCP dentro dele.</p>
+<h2>O que é o AgentExchange da Salesforce?</h2>
+<p>AgentExchange é o marketplace único que a Salesforce criou na TDX 2026 fundindo o AppExchange, o Slack Marketplace e a vitrine original de agentes num só catálogo, reunindo mais de 10 mil apps, 2.600+ apps de Slack e 1.000+ agentes, ferramentas e servidores MCP sob a mesma busca. O endereço antigo do AppExchange redireciona pra ele, e a busca passou a ser organizada por intenção de negócio, com modo conversacional previsto pra outono de 2026.</p>
+<h2>Servidor MCP listado no AgentExchange é mais seguro que construir um do zero?</h2>
+<p>Não necessariamente — depende do nível de revisão que o publicador passou e do escopo de ferramenta que o servidor expõe, que costuma ser mais amplo do que a descrição comercial sugere. Instalar item pronto resolve velocidade, mas não substitui auditoria própria de transporte, autenticação e superfície de risco antes de colocar o servidor em produção. A due diligence de segurança continua sendo responsabilidade de quem instala, não só de quem publicou.</p>
+<h2>Como decidir entre comprar um agente pronto do AgentExchange ou construir um internamente?</h2>
+<p>Com quatro perguntas objetivas antes de instalar: quem publicou o item e qual rigor de revisão ele passou, o que ele acessa e se isso precisa de aprovação formal, quanto de entrelaçamento com o resto da stack ele cria, e quem dentro da empresa é dono da decisão de mantê-lo instalado. Comprar pronto resolve velocidade; construir resolve controle — nenhuma das duas opções, sozinha, resolve o problema de governança se a decisão não tiver dono definido antes da instalação.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="sf" href="/pilares/salesforce/">
+              <div class="explore-kind">Pilar · Salesforce</div>
+              <p>Como entregamos Salesforce na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=sf">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="sf" href="/blog/migrar-salesforce-cpq-revenue-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">25 nov 2026</span>
+              </div>
+              <h3>Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/seguranca-connected-apps-salesforce.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">17 nov 2026</span>
+              </div>
+              <h3>Connected apps no Salesforce: o token OAuth esquecido é a porta aberta</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/dreamforce-2026-agentforce-ga-beta-piloto.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">4 nov 2026</span>
+              </div>
+              <h3>Dreamforce 2026: o que é GA, beta e piloto no Agentforce</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

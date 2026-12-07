@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA? | Kliente 360</title>
+  <meta name="description" content="dbt Core 2.0 swaps Python for Rust and ships under Apache 2.0. See what gets faster, what breaks and the rule for migrating now or waiting for GA." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/dbt-core-2-rust-migrar-ou-esperar.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/dbt-core-2-rust-migrar-ou-esperar.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/dbt-core-2-rust-migrar-ou-esperar.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/dbt-core-2-rust-migrar-ou-esperar.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/dbt-core-2-rust-migrar-ou-esperar.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA? | Kliente 360" />
+  <meta property="og:description" content="dbt Core 2.0 swaps Python for Rust and ships under Apache 2.0. See what gets faster, what breaks and the rule for migrating now or waiting for GA." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/dbt-core-2-rust-migrar-ou-esperar.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/dbt-core-2-rust-migrar-ou-esperar-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-07" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA? | Kliente 360" />
+  <meta name="twitter:description" content="dbt Core 2.0 swaps Python for Rust and ships under Apache 2.0. See what gets faster, what breaks and the rule for migrating now or waiting for GA." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA?",
+  "description": "dbt Core 2.0 swaps Python for Rust and ships under Apache 2.0. See what gets faster, what breaks and the rule for migrating now or waiting for GA.",
+  "datePublished": "2026-10-07",
+  "dateModified": "2026-11-12",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/dbt-core-2-rust-migrar-ou-esperar-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/dbt-core-2-rust-migrar-ou-esperar.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "dbt Core 2.0",
+    "dbt Fusion",
+    "dbt migration",
+    "dbt Rust",
+    "analytics engineering",
+    "dbt v1.12"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA?",
+      "item": "https://kliente360.com/blog/en/dbt-core-2-rust-migrar-ou-esperar.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is dbt Core 2.0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "dbt Core 2.0 is the new major version of dbt Core, rewritten in Rust and released under the Apache 2.0 license. It shares its codebase with the Fusion engine, uses Parquet artifacts and connects to warehouses through ADBC adapters. The first alpha came out on June 1, 2026, and dbt Labs recommends waiting for GA before using it in production."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to migrate to dbt Core 2.0 now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. v1.x remains supported: v1.12 has active support until July 15, 2027, and migration is not forced. What is worth doing now is preparing the project: move to v1.12, run <code>dbt parse --use-v2-parser</code>, clear deprecations and inventory adapters and packages. That preparation reduces migration risk and improves the project either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is dbt Core 2.0 really 30 times faster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 30x figure applies to parsing, not to execution in the warehouse. In 10,000-model projects, parsing drops from over 60 seconds to under 600 milliseconds, according to an analysis based on dbt Labs data. Full compilation is about 2 times faster. In small or mid-sized projects the gain exists, but it is too small to justify migrating on its own."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA?</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-07">7 Oct 2026</time>
+            <span class="sep">·</span>
+            <span>7 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Updated <time datetime="2026-11-12">12 Nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>dbt Core 2.0 is the Rust rewrite of dbt Labs&#39; open-source transformation engine, released under the Apache 2.0 license and built on the same code as the Fusion engine. The main gain is parsing and compilation, which get much faster on large projects; the cost is adapters that must be rewritten, third-party packages and v1 deprecations that turn into errors. The decision is not binary: preparing the project now, on v1.12, is cheap and worthwhile for everyone, while moving production to 2.0 only makes sense after GA and after your warehouse is covered.</p>
+          </aside>
+
+          <p class="post-intro"><strong>dbt Core 2.0</strong> is the biggest change to the tool since it became the standard for SQL transformation: the engine moves from Python to Rust, shares code with the Fusion engine and ships entirely under the Apache 2.0 license. The first alpha came out on June 1, 2026, and ever since, every data team running dbt in production has been asking the same thing: do we migrate now or wait?</p>
+<p>The short answer is that both happen at once. Some preparation work is worth starting today, and the production migration still deserves patience. This article separates the two, shows what actually changes and proposes a rule that fits in a half-hour conversation with the team.</p>
+<h2>What changed in dbt Core 2.0</h2>
+<p>Four changes define the release, and only the first one makes the headlines.</p>
+<ol>
+<li><strong>Rust engine.</strong> Parsing and compilation, the bottleneck of large projects, no longer depend on Python. Installation also gets simpler: no more managing a virtual environment.</li>
+<li><strong>Code shared with Fusion.</strong> Core 2.0 and Fusion use the same base. Fusion is the superset: it adds, for example, native SQL parsing, which enables column-level lineage and editor features. According to dbt Labs, Core 2.0 is &quot;a strict upgrade&quot; over v1.</li>
+<li><strong>Parquet artifacts.</strong> The huge JSON manifest and results files give way to Parquet, which can be queried directly with <a href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">DuckDB, the embedded single-node analytical engine</a>.</li>
+<li><strong>Adapters via ADBC.</strong> Building connectors for new warehouses goes through the Arrow and ADBC ecosystem instead of Python packages.</li>
+</ol>
+<p>There is also a licensing change that matters more than it looks. Core 2.0 is Apache 2.0 end to end. The Fusion binary sits under a license more permissive than the ELv2 used at first: free to use locally and in production, with premium features unlocked by a free login or a paid dbt platform account. dbt Labs, which now operates together with Fivetran, states that Core stays open source indefinitely and that packages remain public.</p>
+<blockquote>
+<p>dbt Core 2.0 changes the engine, not the language: the team&#39;s SQL and YAML remain the asset.</p>
+</blockquote>
+<h2>How much faster, and for whom</h2>
+<p>The number going around is &quot;30 times faster&quot;. It helps to understand what it refers to. According to datadriven.io&#39;s analysis of figures released by dbt Labs, the gain is in <strong>parsing</strong>: a 10,000-model project drops from over 60 seconds to under 600 milliseconds. Full-project compilation is around 2 times faster, and recompiling a single file in the editor becomes nearly instant. None of that is runtime in the warehouse, which still depends on your query and your cluster.</p>
+<p>The practical consequence is that the gain grows with project size. In a 500-model project, parsing that takes a few seconds today becomes a fraction of a second: noticeable in development, irrelevant on the bill. That is our own estimate, not an independent measurement. In a project with thousands of models, with CI running on every pull request, the math changes: minutes of parsing per run, multiplied by dozens of runs a day, add up to hours of engineer waiting time.</p>
+<p>The other number that comes up, a 30% or greater reduction in <a href="/blog/en/custo-data-warehouse-finops-de-dados.html">data warehouse compute cost</a>, comes from <strong>dbt State</strong>, a paid caching layer that consolidates tests and avoids reprocessing; dbt Labs reports 64% savings in its own internal use. It works with dbt Core and Airflow from v1.7 with a plugin, and natively from v1.12. It is a v1.x feature too, so it is not an argument for moving to 2.0.</p>
+<h2>What breaks in the migration</h2>
+<p>2.0 is a strict upgrade in capability, but not in compatibility. Four points concentrate the risk:</p>
+<ol>
+<li><strong>Adapters.</strong> v1 adapters are Python packages and do not work on 2.0. In mid-2026, Snowflake, BigQuery, Databricks and Redshift were in preview; PostgreSQL, MySQL and Oracle were not ready yet. If your warehouse is not on the list, the migration cannot start.</li>
+<li><strong>Deprecations become errors.</strong> Everything v1 warned about as deprecated now fails. The <code>--models</code> flag (and <code>-m</code>) goes away in favor of <code>--select</code>. Teams that ignored warnings for two years get the bill all at once.</li>
+<li><strong>Third-party packages.</strong> <code>dbt_utils</code> and <code>audit_helper</code> are already ready for 2.0; smaller packages, maintained by a single person, may not be.</li>
+<li><strong>Asymmetric manifest.</strong> 2.0 reads v1 manifests, but v1 cannot read those from 2.0. Any tool that consumes the manifest (catalog, observability, orchestrator) must be checked beforehand.</li>
+</ol>
+<p>On the support side, v1 is not going anywhere: dbt Labs says migration is not forced. v1.12, released on July 16, 2026, has active support until July 15, 2027, and versions v1.3 through v1.7 leave the platform on January 31, 2027. In other words, whoever is on an old version has a deadline, and whoever is on v1.11 or v1.12 has time.</p>
+<h2>How to decide: prepare now, migrate later</h2>
+<p>dbt Labs&#39; official recommendation, which we agree with, is to wait for GA for production. The alpha exists for testing and to give the ecosystem time. What does not need to wait is preparation, and it follows five steps.</p>
+<ol>
+<li><strong>Move to v1.12.</strong> The version applies 2.0 behavior early and brings the Fusion-based parser. It is the starting point for any path.</li>
+<li><strong>Run the compatibility test.</strong> The <code>dbt parse --use-v2-parser</code> command shows what the new parser rejects without touching production.</li>
+<li><strong>Clear the deprecations.</strong> Fix the accumulated warnings; the <code>dbt-autofix</code> package automates much of the cleanup.</li>
+<li><strong>Take a dependency inventory.</strong> List adapters, packages and tools that read the manifest, and mark which have a 2.0-compatible version.</li>
+<li><strong>Pick a pilot project off the critical path.</strong> A small domain with a clear owner, where a day of red CI takes nothing down.</li>
+</ol>
+<p>Also pin versions in the environment. On the first alpha, installing without a pinned version made <code>pip</code> resolve straight to the pre-release; a <code>dbt-core&gt;=1.10,&lt;2.0</code> avoids the surprise.</p>
+<p>This preparation work has a useful property: it improves the project even if you never migrate. <a href="/blog/en/dbt-na-pratica.html">A project with up-to-date descriptions, owners and contracts</a> is the one that passes cleanly through the new parser, and it is almost always the project that accumulated the least deprecation debt.</p>
+<h2>An open license does not remove vendor dependence</h2>
+<p>Apache 2.0 on Core is good news, but it helps to read precisely what it guarantees. It guarantees the engine stays free to use, modify and embed. It does not guarantee that the features your team will want, such as column-level lineage, dbt State caching and the code assistant, stay in the open-source code. Those live in Fusion and on the paid platform, and dbt Labs itself recommends Fusion as the default distribution for having &quot;more capabilities out of the box&quot;.</p>
+<p>That is not a criticism; it is how the business model works. The point is to decide consciously. <a href="/blog/en/databricks-snowflake-bigquery-lock-in.html">The same logic applies to warehouse choice, where the exit cost only shows up after signing</a>, and it applies to the transformation layer, which in recent years has concentrated much of the data business logic. Anyone who today considers dbt &quot;neutral&quot; because it is open source needs to revisit the premise: the core is neutral, but the set of features you use may not be. And after the Fivetran merger, <a href="/blog/en/modern-data-stack-2026.html">part of the stack that used to be called the Modern Data Stack</a> has fewer independent vendors than it had in 2021.</p>
+<p>A simple rule helps: if a proprietary feature enters the workflow, record it as an explicit dependency and document the alternative. Keeping the exit designed costs little; rediscovering it under pressure does not.</p>
+<h2>Questions that keep coming back</h2>
+<p>To close, the most frequent questions from dbt teams evaluating 2.0.</p>
+<h2>What is dbt Core 2.0?</h2>
+<p>dbt Core 2.0 is the new major version of dbt Core, rewritten in Rust and released under the Apache 2.0 license. It shares its codebase with the Fusion engine, uses Parquet artifacts and connects to warehouses through ADBC adapters. The first alpha came out on June 1, 2026, and dbt Labs recommends waiting for GA before using it in production.</p>
+<h2>Do I need to migrate to dbt Core 2.0 now?</h2>
+<p>No. v1.x remains supported: v1.12 has active support until July 15, 2027, and migration is not forced. What is worth doing now is preparing the project: move to v1.12, run <code>dbt parse --use-v2-parser</code>, clear deprecations and inventory adapters and packages. That preparation reduces migration risk and improves the project either way.</p>
+<h2>Is dbt Core 2.0 really 30 times faster?</h2>
+<p>The 30x figure applies to parsing, not to execution in the warehouse. In 10,000-model projects, parsing drops from over 60 seconds to under 600 milliseconds, according to an analysis based on dbt Labs data. Full compilation is about 2 times faster. In small or mid-sized projects the gain exists, but it is too small to justify migrating on its own.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

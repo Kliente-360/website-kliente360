@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Multi-agent en producción: qué aprendimos corriendo 5 agentes por 90 días",
   "description": "Diario de campo de 90 días con 5 agentes corriendo en producción. Qué funcionó, qué se rompió, y el costo real de mantener vivo un sistema multi-agent.",
   "datePublished": "2026-05-05",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-08-13",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/multi-agent-em-producao-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-08-13">13 ago 2026</time></span>
           </div>
         </div>
       </header>
@@ -286,7 +286,7 @@
 <p><strong>Invertir en la UI tanto como en el agente.</strong> Respuesta generada por agente necesita UI que fuerce revisión humana. Sin eso, <a href="/blog/es/quando-agente-e-resposta.html">la tesis de &quot;cuándo agente es respuesta&quot; se invierte</a> — el agente pasa a ser problema enmascarado.</p>
 <p><strong>Presupuestar 3× el costo inicial estimado.</strong> Inferencia es parte. Sostenimiento, gobierno, observabilidad y costos de cloud suman el resto. Presentar la cuenta llena desde el día 1 es lo que evita renegociación amarga en el mes 6.</p>
 <h2>La pregunta que desbloquea</h2>
-<p>Multi-agent funciona. Pero funciona caro, con fragilidad real, y exigiendo equipo con músculo de operación continua. Antes de proponer sistema multi-agent a un cliente, la pregunta que desbloquea la decisión es: ¿tienes equipo que va a cuidar de esto por 12 meses sin reclamar? Si la respuesta es no, la recomendación honesta es simplificar — quizás un agente único bien diseñado entregue 70% del valor con 30% de la complejidad.</p>
+<p>Multi-agent funciona. Pero funciona caro, con fragilidad real, y exigiendo equipo con músculo de operación continua. Antes de proponer sistema multi-agent a un cliente, la pregunta que desbloquea la decisión es: ¿existe <a href="/blog/es/dono-do-agente-cargo-2026.html">un dueño del agente nombrado formalmente</a> —no un comité difuso— para cuidar de esto por 12 meses sin reclamar? Si la respuesta es no, la recomendación honesta es simplificar — quizás un agente único bien diseñado entregue 70% del valor con 30% de la complejidad.</p>
 <p>Casos donde multi-agent compensa: volumen alto (&gt; 5.000 interacciones/mes), valor por interacción alto (cada error es caro), y existencia de equipo técnico dedicado. Fuera de eso, es arquitectura de paper — bonita, citable y cara de mantener.</p>
 <p>90 días después, mantenemos los 4 agentes restantes en producción, con costo previsible y métricas confiables. Pero la versión honesta de la historia no es &quot;salió bien&quot; — es &quot;salió bien después de revisar arquitectura 3 veces, matar 1 agente, e invertir en observabilidad que nadie vendió como prioridad&quot;. Esa es la manera real de sistemas multi-agent salir adelante.</p>
 <h2>Preguntas que siempre vuelven</h2>
@@ -339,28 +339,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/es/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">2 dic 2026</span>
               </div>
-              <h3>Arquitectura de un servidor MCP: transporte, autenticación y dónde se rompe</h3>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Model Context Protocol: qué cambia cuando cada herramienta expone MCP</h3>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">11 nov 2026</span>
               </div>
-              <h3>Vector database no es obligatorio en RAG — cuando el índice clásico gana</h3>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -419,7 +419,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

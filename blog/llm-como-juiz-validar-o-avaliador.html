@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LLM como juiz: consistência não é validade — valide o avaliador | Kliente 360</title>
+  <meta name="description" content="LLM como juiz escala a avaliação de agentes, mas só vale se o próprio juiz for validado. Veja o que o estudo de 21 juízes mostra e como testar o seu." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/llm-como-juiz-validar-o-avaliador.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/llm-como-juiz-validar-o-avaliador.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/llm-como-juiz-validar-o-avaliador.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/llm-como-juiz-validar-o-avaliador.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/llm-como-juiz-validar-o-avaliador.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="LLM como juiz: consistência não é validade — valide o avaliador | Kliente 360" />
+  <meta property="og:description" content="LLM como juiz escala a avaliação de agentes, mas só vale se o próprio juiz for validado. Veja o que o estudo de 21 juízes mostra e como testar o seu." />
+  <meta property="og:url" content="https://kliente360.com/blog/llm-como-juiz-validar-o-avaliador.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/llm-como-juiz-validar-o-avaliador-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-03" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM como juiz: consistência não é validade — valide o avaliador | Kliente 360" />
+  <meta name="twitter:description" content="LLM como juiz escala a avaliação de agentes, mas só vale se o próprio juiz for validado. Veja o que o estudo de 21 juízes mostra e como testar o seu." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LLM como juiz: consistência não é validade — valide o avaliador",
+  "description": "LLM como juiz escala a avaliação de agentes, mas só vale se o próprio juiz for validado. Veja o que o estudo de 21 juízes mostra e como testar o seu.",
+  "datePublished": "2026-11-03",
+  "dateModified": "2026-11-03",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/llm-como-juiz-validar-o-avaliador-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/llm-como-juiz-validar-o-avaliador.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "LLM como juiz",
+    "LLM-as-a-judge",
+    "avaliação de agentes de IA",
+    "viés de posição",
+    "kappa de Cohen",
+    "eval set"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM como juiz: consistência não é validade — valide o avaliador",
+      "item": "https://kliente360.com/blog/llm-como-juiz-validar-o-avaliador.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é LLM como juiz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LLM como juiz (LLM-as-a-judge) é o uso de um modelo de linguagem para avaliar as respostas de outro modelo ou agente, atribuindo notas ou escolhendo a melhor entre duas respostas segundo uma rubrica. Serve para escalar a avaliação além do que revisores humanos conseguem cobrir, desde que o juiz seja calibrado contra rótulos humanos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O juiz de LLM substitui o revisor humano?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não substitui; muda o papel do humano. O juiz cobre volume e triagem, e o especialista passa a rotular a amostra de calibração e a revisar os casos de fronteira. O estudo de 21 juízes mostra que concordância aparente pode superar a real em 33 a 41 pontos percentuais, o que torna a validação humana o que sustenta o número."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como saber se meu juiz é confiável?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare as notas dele com as de especialistas em 100 a 200 casos reais usando kappa de Cohen, rode cada comparação pareada nas duas ordens e meça a variação entre execuções repetidas. Se o kappa for baixo, se o veredito mudar com a ordem ou se a variação for maior que as diferenças que você quer detectar, o juiz ainda não está pronto para decidir release."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">LLM como juiz: consistência não é validade — valide o avaliador</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-03">3 nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>LLM como juiz é um modelo de linguagem que dá nota às respostas de outro modelo ou agente, no lugar de revisores humanos. Ele escala a avaliação, mas um juiz pode ser perfeitamente consistente e ainda assim discordar dos especialistas, por viés de posição ou por métrica de concordância inflada. A saída é tratar o juiz como instrumento de medição: calibrar contra rótulos humanos com kappa, trocar a ordem das respostas e medir o ruído entre execuções antes de comparar agentes.</p>
+          </aside>
+
+          <p class="post-intro"><strong>LLM como juiz</strong> parece a solução óbvia para o gargalo da avaliação de agentes. Revisar 100 interações por semana com especialista custa tempo; pedir a um modelo que dê nota às mesmas 100 custa centavos e termina em minutos. O problema é a pergunta que quase ninguém faz em seguida: quem avalia o juiz? Um modelo que dá nota é um instrumento de medição, e instrumento de medição se calibra. Sem isso, o painel de qualidade passa a mostrar uma opinião consistente, não um fato.</p>
+<p>O assunto ganhou dados em junho de 2026, quando um estudo em larga escala mediu o comportamento de juízes de vários provedores. O resultado é incômodo para quem já automatizou a avaliação: consistência alta e validade baixa convivem bem no mesmo juiz.</p>
+<h2>O que o estudo de 21 juízes mostra</h2>
+<p>O artigo <a href="https://arxiv.org/abs/2606.19544">Reliability without Validity</a>, de Norman, Rivera e Hughes, avaliou 21 juízes de nove provedores em três benchmarks públicos (MT-Bench, JudgeBench e RewardBench), em 118 execuções e cerca de 541 mil julgamentos. Três achados importam para quem opera agentes.</p>
+<ol>
+<li><strong>Concordância exata infla a qualidade.</strong> Contar quantas vezes o juiz coincide com o rótulo humano não desconta o acerto por acaso. No MT-Bench, a diferença entre concordância exata e kappa de Cohen ficou entre 33 e 41 pontos percentuais em todos os juízes. Um juiz que parece acertar 80% pode estar bem mais perto de um juiz mediano.</li>
+<li><strong>Consistente não é imparcial.</strong> Dois juízes já em uso em produção tiveram confiabilidade de reteste acima de 0,95 e, ao mesmo tempo, viés de posição acima de 0,10, isto é, tendência a preferir a resposta pela ordem em que ela aparece. Rodar o mesmo juiz duas vezes e obter a mesma nota prova só que ele repete o mesmo erro.</li>
+<li><strong>O ranking de juízes muda com o benchmark.</strong> A posição de um juiz variou em até 14 colocações entre benchmarks. Escolher o &quot;melhor juiz&quot; por ranking público e levar para o seu domínio é uma aposta.</li>
+</ol>
+<p>Há um limite honesto: o estudo usa benchmarks estáticos, não rastros de agentes reais. Aplicar as conclusões ao seu agente é inferência nossa, mas é uma inferência conservadora, porque o agente adiciona variáveis (ferramentas, múltiplos passos) que só aumentam o ruído.</p>
+<blockquote>
+<p>Um juiz que repete sempre a mesma nota não é um juiz confiável; é um juiz previsível, e previsibilidade não corrige viés.</p>
+</blockquote>
+<h2>Onde o juiz de LLM falha em agentes</h2>
+<p>No <a href="/blog/avaliacao-de-agentes.html">protocolo de eval set fixo</a>, a nota decide se uma release sobe ou não. Se essa nota vem de um juiz não validado, as falhas abaixo entram na decisão sem que ninguém perceba.</p>
+<p><strong>Viés de posição.</strong> Em comparações pareadas (resposta A contra resposta B), o juiz tende a favorecer uma das posições. Quando você compara o agente novo contra o antigo e o novo sempre aparece em segundo lugar, uma parte da diferença que você mede é da ordem, não do agente.</p>
+<p><strong>Juiz que avalia o resultado e ignora o caminho.</strong> A resposta final pode estar certa por sorte, com uma chamada de ferramenta errada no meio, ou errada por causa de um passo anterior. O juiz que só lê o texto final não vê isso. Para o caminho, o instrumento é o trace, como na <a href="/blog/observabilidade-de-agentes.html">observabilidade de agentes</a>.</p>
+<p><strong>Rubrica vaga.</strong> &quot;A resposta é útil?&quot; dá ao juiz liberdade para premiar o que soa bem. Critério verificável (&quot;citou a política correta? devolveu o valor certo? escalou quando devia?&quot;) reduz a variância e torna a discordância com o humano diagnosticável.</p>
+<p><strong>Mesma família de modelo.</strong> Quando o juiz e o agente usam o mesmo modelo, existe risco de afinidade de estilo: o juiz reconhece e premia a própria forma de escrever. É uma hipótese de trabalho, não um achado do estudo, e justamente por isso vale testar no seu caso.</p>
+<h2>Como validar o juiz antes de confiar na nota</h2>
+<p>Validar um juiz custa uma fração do que custa avaliar tudo com humanos, porque o humano entra só na amostra de calibração. A sequência que usamos em projetos:</p>
+<ol>
+<li><strong>Rotule uma amostra com especialistas.</strong> Entre 100 e 200 casos reais, com nota humana por critério, feita por quem conhece o domínio e não construiu o agente.</li>
+<li><strong>Meça concordância com kappa, não com percentual.</strong> Compare as notas do juiz com as humanas usando kappa de Cohen (ou kappa ponderado, para escalas ordinais). Se o número exato parecer bom e o kappa for baixo, o juiz está acertando por acaso.</li>
+<li><strong>Troque a ordem em toda comparação pareada.</strong> Rode cada par duas vezes, invertendo as posições, e conte quantas vezes o veredito muda. Veredito instável vira empate, não vitória.</li>
+<li><strong>Meça o ruído entre execuções.</strong> Rode o mesmo conjunto várias vezes. A faixa de variação é o piso de diferença que você pode considerar real; ganho menor que o ruído é ruído.</li>
+<li><strong>Reserve o humano para os casos de fronteira.</strong> Onde o juiz hesita ou discorda de si mesmo, encaminhe para revisão humana. O custo humano cai, e o humano passa a ver só o que importa.</li>
+<li><strong>Revalide a cada troca.</strong> Mudou o juiz, a rubrica ou o modelo do agente? Refaça a calibração. É o mesmo cuidado de qualquer <a href="/blog/engenharia-de-contexto-agentes-cache-compactacao.html">mudança de contexto, que deve rodar a mesma suíte antes e depois</a>.</li>
+</ol>
+<p>Uma regra de bolso: se o kappa entre juiz e especialista não for bem melhor que o kappa entre dois especialistas escolhidos ao acaso, o juiz serve para triagem e para alertas, não para decidir release.</p>
+<h2>Onde o juiz de LLM é uma boa ideia</h2>
+<p>Nada disso é argumento contra usar juiz automático. É argumento contra usá-lo sem calibração. Ele funciona bem para triagem em volume (separar os 5% de respostas suspeitas para revisão humana), para detectar regressão grosseira entre releases e para checar critérios objetivos, como formato, presença de citação e aderência a uma política escrita.</p>
+<p>Funciona mal como árbitro final de qualidade subjetiva e como única fonte de verdade para ROI. O número que vai ao board precisa de rótulo humano por trás; a <a href="/blog/roi-agente-ia-metricas-board.html">conta de ROI de agente</a> aguenta métrica ruim por pouco tempo. Juiz automático é o que permite medir sempre; o humano é o que permite acreditar na medida.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Dúvidas comuns de times que estão automatizando a avaliação de agentes.</p>
+<h2>O que é LLM como juiz?</h2>
+<p>LLM como juiz (LLM-as-a-judge) é o uso de um modelo de linguagem para avaliar as respostas de outro modelo ou agente, atribuindo notas ou escolhendo a melhor entre duas respostas segundo uma rubrica. Serve para escalar a avaliação além do que revisores humanos conseguem cobrir, desde que o juiz seja calibrado contra rótulos humanos.</p>
+<h2>O juiz de LLM substitui o revisor humano?</h2>
+<p>Não substitui; muda o papel do humano. O juiz cobre volume e triagem, e o especialista passa a rotular a amostra de calibração e a revisar os casos de fronteira. O estudo de 21 juízes mostra que concordância aparente pode superar a real em 33 a 41 pontos percentuais, o que torna a validação humana o que sustenta o número.</p>
+<h2>Como saber se meu juiz é confiável?</h2>
+<p>Compare as notas dele com as de especialistas em 100 a 200 casos reais usando kappa de Cohen, rode cada comparação pareada nas duas ordens e meça a variação entre execuções repetidas. Se o kappa for baixo, se o veredito mudar com a ordem ou se a variação for maior que as diferenças que você quer detectar, o juiz ainda não está pronto para decidir release.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Como entregamos IA Aplicada na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=ai">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/ia-valor-trabalho-execucao-julgamento.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">7 dez 2026</span>
+              </div>
+              <h3>O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dez 2026</span>
+              </div>
+              <h3>Extração de documentos com LLM: a acurácia média esconde o erro caro</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

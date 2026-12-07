@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Salesforce ↔ ERP integration: projects stall on the contract, not the architecture",
   "description": "Almost every late Salesforce-ERP integration is late because of who owns the data — not the tech. The failure is organizational, dressed as architecture.",
   "datePublished": "2026-03-17",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-12-03",
   "inLanguage": "en-US",
   "image": "https://kliente360.com/assets/img/og/integracao-salesforce-erp-en.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>By Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Updated <time datetime="2026-07-08">8 Jul 2026</time></span>
+            <span>Updated <time datetime="2026-12-03">3 Dec 2026</time></span>
           </div>
         </div>
       </header>
@@ -245,13 +245,13 @@
 <li><strong>Who&#39;s the system of record for customer?</strong> Not &quot;both&quot; — one. The other becomes a mirror. Executive decision, with authority across all areas.</li>
 <li><strong>Who&#39;s the system of record for order?</strong> Same rule. Sales in Salesforce up to X; then ERP. X needs to be defined with clear criteria (status, approval, event).</li>
 <li><strong>Who decides final price, and what&#39;s the override rule?</strong> Salesforce pricebook, ERP table, <a href="/blog/en/cpq-saas-b2b.html">CPQ delivering real proposals not just quotes</a>, manual exception. Explicit hierarchy, no ambiguity.</li>
-<li><strong>What&#39;s the acceptable sync frequency per entity?</strong> Customer in real time? Order every 15 min? Inventory hourly? Criterion: what the business case requires, not what the tool can do.</li>
+<li><strong>What&#39;s the acceptable sync frequency per entity?</strong> Customer in real time? Order every 15 min? Inventory hourly? Criterion: what the business case requires, not what the tool can do — the same yardstick as <a href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">decision latency in streaming vs. batch</a>.</li>
 <li><strong>Who&#39;s the operational owner of the integration in production?</strong> When it breaks, who investigates first? Name in the flow, not &quot;the integration team&quot;. Without that, MTTR explodes on the first incident.</li>
 </ol>
 <p>Whoever answers the five before the sprint starts delivers on time. Whoever answers during construction is delayed 2–4 months. Whoever answers after go-live enters the eternal living project.</p>
 <h2>On architecture — only after the five questions</h2>
 <p>Once the five are answered, the technical architecture discussion gets trivial. Three patterns cover 90% of cases:</p>
-<p><strong>Native integration (MuleSoft Anypoint, Salesforce Connect, Data Cloud).</strong> Worth it when the company is invested in the Salesforce ecosystem. Higher license cost, lower implementation. <a href="/blog/en/data-cloud-nervo-central.html">Data Cloud in 2026 absorbs part of what MuleSoft used to do</a>, simplifying the architecture.</p>
+<p><strong>Native integration (MuleSoft Anypoint, Salesforce Connect, Data Cloud).</strong> Worth it when the company is invested in the Salesforce ecosystem. Higher license cost, lower implementation. <a href="/blog/en/data-cloud-nervo-central.html">Data Cloud in 2026 absorbs part of what MuleSoft used to do</a>, simplifying the architecture. That higher license cost changed shape in March 2026 — <a href="/blog/en/data-cloud-pricing-creditos-2026.html">Data Cloud&#39;s new credit model</a> trades locked categories for a single pool, but the operation multiplier (identity resolution costs far more than a simple query) still decides whether the bill fits the budget.</p>
 <p><strong>Generic middleware (Boomi, Workato, Tray).</strong> Worth it when integration needs to serve multiple systems beyond the Salesforce-ERP pair. Agnostic stack, recurring cost, shared maintenance.</p>
 <p><strong>Custom integration (Lambda, API Gateway, messaging).</strong> Worth it when volume is huge, latency critical, or logic exceeds what standard tools cover. High implementation cost, ongoing maintenance, but full control.</p>
 <p>Choice depends more on operational context (team skills, existing ecosystem, volume) than on feature comparison. That technical debate only makes sense after the five questions are resolved.</p>
@@ -316,28 +316,28 @@
         <div class="container">
           <h2>Further reading</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="sf" href="/blog/en/agentforce-commerce-vender-sem-humano.html">
+            <a class="card post-card" data-pillar="sf" href="/blog/en/migrar-salesforce-cpq-revenue-cloud.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 01 · Salesforce</span>
-                <span class="post-date">14 Jul 2026</span>
+                <span class="post-date">25 Nov 2026</span>
               </div>
-              <h3>Agentforce Commerce: when it&#39;s worth selling without a human in the loop</h3>
+              <h3>Salesforce CPQ end of sale: migrate to Revenue Cloud now or wait</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="sf" href="/blog/en/salesforce-roi-matriz.html">
+            <a class="card post-card" data-pillar="sf" href="/blog/en/seguranca-connected-apps-salesforce.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 01 · Salesforce</span>
-                <span class="post-date">23 Jun 2026</span>
+                <span class="post-date">17 Nov 2026</span>
               </div>
-              <h3>Salesforce ROI — the matrix your license rep never shows</h3>
+              <h3>Salesforce connected apps: the forgotten OAuth token is the open door</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="sf" href="/blog/en/migracao-pardot-marketing-cloud.html">
+            <a class="card post-card" data-pillar="sf" href="/blog/en/dreamforce-2026-agentforce-ga-beta-piloto.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 01 · Salesforce</span>
-                <span class="post-date">10 Jun 2026</span>
+                <span class="post-date">4 Nov 2026</span>
               </div>
-              <h3>Pardot to Marketing Cloud Engagement Migration: What the Project Won&#39;t Tell You</h3>
+              <h3>Dreamforce 2026: what is GA, beta and pilot in Agentforce</h3>
               <div class="read">Read →</div>
             </a>
           </div>
@@ -396,7 +396,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

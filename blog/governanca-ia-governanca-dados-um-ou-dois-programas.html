@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Governança de IA e governança de dados: um programa ou dois? | Kliente 360</title>
+  <meta name="description" content="Comitês de IA nascem em paralelo à governança de dados — mas a maioria dos incidentes de agente é, na raiz, falha de dado mal governado." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Governança de IA e governança de dados: um programa ou dois? | Kliente 360" />
+  <meta property="og:description" content="Comitês de IA nascem em paralelo à governança de dados — mas a maioria dos incidentes de agente é, na raiz, falha de dado mal governado." />
+  <meta property="og:url" content="https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/governanca-ia-governanca-dados-um-ou-dois-programas-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-08" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Governança de IA e governança de dados: um programa ou dois? | Kliente 360" />
+  <meta name="twitter:description" content="Comitês de IA nascem em paralelo à governança de dados — mas a maioria dos incidentes de agente é, na raiz, falha de dado mal governado." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Governança de IA e governança de dados: um programa ou dois?",
+  "description": "Comitês de IA nascem em paralelo à governança de dados — mas a maioria dos incidentes de agente é, na raiz, falha de dado mal governado.",
+  "datePublished": "2026-09-08",
+  "dateModified": "2026-11-12",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/governanca-ia-governanca-dados-um-ou-dois-programas-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "governança de IA",
+    "governança de dados",
+    "AI governance",
+    "comitê de governança de IA",
+    "DataGovOps",
+    "estrutura organizacional de dados"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Governança de IA e governança de dados: um programa ou dois?",
+      "item": "https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Governança de IA e governança de dados são a mesma coisa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Governança de dados rege qualidade, acesso e linhagem do dado; governança de IA rege como um modelo ou agente é aprovado, monitorado e desligado — incluindo risco que o dado sozinho não cobre, como viés de classificação, prompt injection e a decisão de exigir revisão humana antes de uma ação. São disciplinas distintas, mas a maioria dos incidentes atribuídos à IA nasce de um problema de dado que o programa de dado já tinha — ou deveria ter — coberto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso de um comitê de IA separado do comitê de dados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende da maturidade e da exposição regulatória da empresa, mas o risco maior não é ter dois comitês — é ter dois comitês sem ponte formal entre eles. O desenho mais robusto trata governança de IA como uma segunda camada que herda obrigatoriamente a primeira: nenhum agente entra em produção sem passar pelos atributos de dado pronto pra IA já auditados pelo programa existente, com um único caminho de escalonamento quando algo falha."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quem deve responder quando um agente erra por causa de dado ruim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O dono nomeado daquele agente específico é o primeiro ponto de contato operacional, mas a investigação precisa seguir a fronteira certa: dado primeiro, modelo depois. Se o programa de dado e o programa de IA nunca compartilharam trilha de auditoria, essa investigação reconstrói de memória uma informação que já existia automatizada em outro lugar da própria empresa — o motivo mais comum pra incidente levar semanas pra ser explicado em vez de minutos."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Governança de IA e governança de dados: um programa ou dois?</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-08">8 set 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Atualizado em <time datetime="2026-11-12">12 nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Governança de IA é o conjunto de política, comitê e controle que decide como um modelo ou agente é aprovado, monitorado e desligado — disciplina distinta de governança de dados, que rege qualidade, acesso e linhagem do dado que alimenta esse mesmo modelo. Em 2026, 55% das empresas já têm um conselho ou comitê específico de IA, muitas vezes criado em paralelo a um programa de dados que já existia, e o gasto em plataforma de governança de IA deve chegar a US$ 492 milhões neste ano — mais que o dobro de 2024. O debate aberto no Gartner Data &amp; Analytics Summit 2026 não é se a IA precisa de governança, é se ela merece programa próprio, já que a maioria dos incidentes de agente nasce de uma falha de dado, não de modelo.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Duas</strong> comissões de governança convivem hoje em boa parte das empresas que já rodam algum agente de IA em produção: uma mais antiga, focada em qualidade, acesso e linhagem do dado; outra mais nova, criada às pressas quando o primeiro piloto de IA generativa escapou do controle, focada em risco de modelo, viés e aprovação de caso de uso. As duas têm mandato parecido — decidir o que pode rodar, sob que controle, sob responsabilidade de quem — mas raramente compartilham reunião, planilha de risco ou linguagem.</p>
+<p>Esse desenho não nasceu de um plano. Nasceu da velocidade: o programa de dados já existia havia anos quando o agente autônomo chegou rápido demais pra esperar a reestruturação de um comitê com pauta cheia. O resultado é duas estruturas paralelas — e uma zona cinzenta no meio, onde ninguém decide quem aprova o agente que age sobre um dado que o outro comitê já supervisiona.</p>
+<h2>O sintoma: dois comitês, uma zona cinzenta no meio</h2>
+<p>O padrão aparece assim que um agente erra em produção: o comitê de IA revisa o modelo, o prompt, o log de decisão — e conclui que o modelo &quot;se comportou como esperado&quot; dado o que recebeu. O comitê de dados nunca chegou a ver o caso, porque na cabeça de todo mundo aquilo era &quot;problema de IA&quot;, não &quot;problema de dado&quot;. O incidente fica sem dono real: cada comitê investigou a metade do problema que cabia no próprio mandato.</p>
+<p>Os números mostram a mesma fragmentação em escala. Uma pesquisa da McKinsey de 2026 encontrou que 70% das empresas da Fortune 500 já têm comitê de risco de IA, e 41% montaram um time dedicado de governança de IA — quase sempre reportando fora da linha que já cuidava de qualidade e acesso de dado. Um levantamento da Gartner com mais de 1.800 executivos, do mesmo ano, encontrou 55% das empresas com conselho ou comitê formal de supervisão de IA. A estrutura nova cresceu rápido; a pergunta de como ela se encaixa na antiga ficou pra depois.</p>
+<blockquote>
+<p>Governança de IA que nasce ao lado da governança de dados resolve o problema errado duas vezes — uma vez em cada comitê.</p>
+</blockquote>
+<p>A lacuna de responsabilidade não fica só entre comitês — sobe até o topo. A mesma pesquisa da McKinsey encontrou que apenas 28% das empresas dizem que o CEO assume responsabilidade direta pela governança de IA, e só 17% atribuem isso ao board. Mesmo com 62% dos boards discutindo IA com regularidade, só 27% formalizaram o tema no estatuto de algum comitê. Existe debate sobre IA em quase toda diretoria — mas raramente existe um dono único, formal, de quem responde quando o programa falha.</p>
+<h2>Por que virou debate aberto em 2026</h2>
+<p>O gasto confirma que a dúvida não é acadêmica. A Gartner projeta que o mercado de plataformas de governança de IA vai movimentar US$ 492 milhões em 2026 — mais que o dobro de 2024 — e passar de US$ 1 bilhão até 2030, empurrado por regulação que deve cobrir 75% das economias do mundo até lá. Empresa que adota uma dessas plataformas tem 3,4 vezes mais chance de reportar alta efetividade na própria governança de IA, segundo pesquisa da Gartner com 360 organizações no segundo trimestre de 2025 — mas comprar ferramenta não resolve a pergunta de estrutura por trás dela.</p>
+<p>No Gartner Data &amp; Analytics Summit 2026 — em Orlando, Londres e Sydney —, analistas como Sarah Turkaly e Anurag Raj apresentaram a mesma tese em sessões dedicadas: a empresa chegou a um ponto de virada em que a governança de dado e analytics pode virar o único ponto de falha da estratégia de IA. A formulação repetida nas três edições — &quot;governança de IA, por IA e para IA&quot; — não trata os dois programas como mundos separados; trata governança de dado como a fundação sobre a qual qualquer governança de IA precisa ser construída, não como disciplina irmã que evolui em paralelo.</p>
+<h2>A maioria dos incidentes de agente nasce no lado errado da linha</h2>
+<p><a href="/blog/dado-pronto-para-ia-arquitetura-agente.html">Já mostramos que um agente exige um padrão de dado mais rígido do que um dashboard</a> em quatro eixos específicos: frescor, contexto de negócio, controle de acesso por identidade e rastreabilidade de ponta a ponta. Quando um comitê de IA investiga um agente que decidiu errado e não enxerga esses quatro eixos como parte do próprio escopo, ele está avaliando o sintoma sem examinar a causa mais provável.</p>
+<blockquote>
+<p>A maioria dos incidentes que parecem falha de modelo são, na raiz, falha de dado que ninguém catalogou como tal.</p>
+</blockquote>
+<p>O mesmo vale pro lado da automação. <a href="/blog/governanca-dados-como-codigo.html">Governança de dados como código já resolve, de forma automática, o atributo de rastreabilidade</a> que toda investigação de incidente de agente precisa consultar primeiro — de onde veio o dado, quando foi atualizado, que regra foi aplicada. Empresa que trata isso como propriedade exclusiva do programa de dados, sem ponte com o comitê de IA, reconstrói de memória uma trilha que já existia automatizada em outro lugar da própria casa.</p>
+<p>Isso não significa que governança de IA seja só governança de dados com nome novo. Viés de classificação, prompt injection, alucinação factual e a decisão de <a href="/blog/humano-no-loop-agentes-ia-aprovacao.html">quando um agente age sem revisão humana</a> são problemas que a instrumentação tradicional de dado não cobre sozinha. A pergunta certa não é &quot;um programa elimina o outro&quot; — é onde a fronteira fica, e quem cruza ela quando um incidente não respeita a divisão do organograma.</p>
+<h2>Um programa, duas camadas: o desenho que fecha o buraco no meio</h2>
+<p>O desenho que evita a zona cinzenta não é fundir os dois comitês numa reunião só, nem manter dois programas que nunca se falam. É tratar governança de IA como uma segunda camada que herda, obrigatoriamente, a primeira:</p>
+<ol>
+<li><strong>Camada de fundação — governança de dado como pré-requisito de onboarding.</strong> Nenhum agente entra em produção sem passar pelos quatro atributos de dado pronto pra IA já auditados pelo programa existente. Isso elimina o cenário em que o comitê de IA aprova um caso de uso sem saber que o dado por trás nunca foi avaliado pra esse padrão.</li>
+<li><strong>Camada específica — risco que só existe porque o consumidor decide sozinho.</strong> Viés, explicabilidade, teste adversarial, política de quando exigir revisão humana antes da ação. Isso fica com o comitê de IA porque exige competência que o time de dado tradicionalmente não tem — não porque o assunto seja menos importante.</li>
+<li><strong>Escalonamento único, não duplo.</strong> Quando um agente erra, existe um só caminho de investigação que passa pelas duas camadas na ordem certa — dado primeiro, modelo depois — em vez de duas investigações paralelas que nunca se encontram.</li>
+<li><strong>Um responsável nomeado por caso de uso, não só por comitê.</strong> <a href="/blog/dono-do-agente-cargo-2026.html">O papel de dono do agente já responde por isso no nível operacional</a> — a mesma lógica de responsabilidade nomeada precisa existir um nível acima, na decisão de qual comitê aprova o quê antes do agente ir ao ar.</li>
+<li><strong>Trilha de auditoria compartilhada, não duplicada.</strong> A rastreabilidade que a governança de dado como código já produz automaticamente vira insumo direto de qualquer investigação de IA — sem que o comitê de IA precise reconstruir a mesma informação com ferramenta própria.</li>
+</ol>
+<p>A pressão regulatória empurra na mesma direção. A ANPD já elegeu IA como eixo de fiscalização mesmo com o marco legal travado no Congresso, e a própria Gartner projeta que, até 2030, metade das empresas vai usar agente autônomo pra traduzir política de governança em contrato de dado verificável por máquina — o tipo de automação que só funciona se as duas camadas já falam a mesma linguagem hoje.</p>
+<h2>A pergunta não é qual comitê vence — é onde a fronteira fica</h2>
+<p>Programa único ou dois programas nunca foi disputa de organograma por si — é disputa por quem examina o quê primeiro quando algo dá errado. Empresa que trata governança de IA como extensão da governança de dado, com fronteira explícita e escalonamento único, entra em cada incidente sabendo por onde começar a investigação. Empresa que deixa os dois comitês crescerem em paralelo sem ponte formal só descobre a fronteira depois que um incidente cai exatamente no meio dela.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Fechando, as dúvidas mais comuns sobre estruturar governança de IA e governança de dados.</p>
+<h2>Governança de IA e governança de dados são a mesma coisa?</h2>
+<p>Não. Governança de dados rege qualidade, acesso e linhagem do dado; governança de IA rege como um modelo ou agente é aprovado, monitorado e desligado — incluindo risco que o dado sozinho não cobre, como viés de classificação, prompt injection e a decisão de exigir revisão humana antes de uma ação. São disciplinas distintas, mas a maioria dos incidentes atribuídos à IA nasce de um problema de dado que o programa de dado já tinha — ou deveria ter — coberto.</p>
+<h2>Preciso de um comitê de IA separado do comitê de dados?</h2>
+<p>Depende da maturidade e da exposição regulatória da empresa, mas o risco maior não é ter dois comitês — é ter dois comitês sem ponte formal entre eles. O desenho mais robusto trata governança de IA como uma segunda camada que herda obrigatoriamente a primeira: nenhum agente entra em produção sem passar pelos atributos de dado pronto pra IA já auditados pelo programa existente, com um único caminho de escalonamento quando algo falha.</p>
+<h2>Quem deve responder quando um agente erra por causa de dado ruim?</h2>
+<p>O dono nomeado daquele agente específico é o primeiro ponto de contato operacional, mas a investigação precisa seguir a fronteira certa: dado primeiro, modelo depois. Se o programa de dado e o programa de IA nunca compartilharam trilha de auditoria, essa investigação reconstrói de memória uma informação que já existia automatizada em outro lugar da própria empresa — o motivo mais comum pra incidente levar semanas pra ser explicado em vez de minutos.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">1 dez 2026</span>
+              </div>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">10 nov 2026</span>
+              </div>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

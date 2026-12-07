@@ -2,13 +2,914 @@
   {
     "slug": "ia-valor-trabalho-execucao-julgamento",
     "pillar": "ai",
-    "type": "estudo",
-    "date": "2026-12-01",
+    "date": "2026-12-07",
     "translations": {
       "pt": {
         "title": "O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar",
         "url": "/estudos/ia-valor-trabalho-execucao-julgamento.html",
+        "date": "7 dez 2026"
+      }
+    }
+  },
+  {
+    "slug": "extracao-documentos-llm-acuracia",
+    "pillar": "ai",
+    "date": "2026-12-02",
+    "translations": {
+      "pt": {
+        "title": "Extração de documentos com LLM: a acurácia média esconde o erro caro",
+        "url": "/blog/extracao-documentos-llm-acuracia.html",
+        "date": "2 dez 2026"
+      },
+      "en": {
+        "title": "Document extraction with LLMs: average accuracy hides the costly error",
+        "url": "/blog/en/extracao-documentos-llm-acuracia.html",
+        "date": "2 Dec 2026"
+      },
+      "es": {
+        "title": "Extracción de documentos con LLM: la precisión media esconde el error caro",
+        "url": "/blog/es/extracao-documentos-llm-acuracia.html",
+        "date": "2 dic 2026"
+      }
+    }
+  },
+  {
+    "slug": "dado-em-tempo-real-streaming-ou-batch",
+    "pillar": "data",
+    "date": "2026-12-01",
+    "translations": {
+      "pt": {
+        "title": "Dado em tempo real: quando streaming compensa e quando o batch resolve",
+        "url": "/blog/dado-em-tempo-real-streaming-ou-batch.html",
         "date": "1 dez 2026"
+      },
+      "en": {
+        "title": "Real-time data: when streaming pays off and when batch is enough",
+        "url": "/blog/en/dado-em-tempo-real-streaming-ou-batch.html",
+        "date": "1 Dec 2026"
+      },
+      "es": {
+        "title": "Datos en tiempo real: cuándo el streaming compensa y cuándo basta el batch",
+        "url": "/blog/es/dado-em-tempo-real-streaming-ou-batch.html",
+        "date": "1 dic 2026"
+      }
+    }
+  },
+  {
+    "slug": "migrar-salesforce-cpq-revenue-cloud",
+    "pillar": "sf",
+    "date": "2026-11-25",
+    "translations": {
+      "pt": {
+        "title": "Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar",
+        "url": "/blog/migrar-salesforce-cpq-revenue-cloud.html",
+        "date": "25 nov 2026"
+      },
+      "en": {
+        "title": "Salesforce CPQ end of sale: migrate to Revenue Cloud now or wait",
+        "url": "/blog/en/migrar-salesforce-cpq-revenue-cloud.html",
+        "date": "25 Nov 2026"
+      },
+      "es": {
+        "title": "Salesforce CPQ en fin de venta: migrar a Revenue Cloud ahora o esperar",
+        "url": "/blog/es/migrar-salesforce-cpq-revenue-cloud.html",
+        "date": "25 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "shadow-ai-empresa-proibir-nao-funciona",
+    "pillar": "ai",
+    "date": "2026-11-24",
+    "translations": {
+      "pt": {
+        "title": "Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar",
+        "url": "/blog/shadow-ai-empresa-proibir-nao-funciona.html",
+        "date": "24 nov 2026"
+      },
+      "en": {
+        "title": "Shadow AI at work: why banning it fails and what to put in its place",
+        "url": "/blog/en/shadow-ai-empresa-proibir-nao-funciona.html",
+        "date": "24 Nov 2026"
+      },
+      "es": {
+        "title": "Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar",
+        "url": "/blog/es/shadow-ai-empresa-proibir-nao-funciona.html",
+        "date": "24 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "postgres-plataforma-de-dados-lakebase",
+    "pillar": "data",
+    "date": "2026-11-18",
+    "translations": {
+      "pt": {
+        "title": "Postgres na plataforma de dados: quando o banco do app muda de casa",
+        "url": "/blog/postgres-plataforma-de-dados-lakebase.html",
+        "date": "18 nov 2026"
+      },
+      "en": {
+        "title": "Postgres in the data platform: when the app database changes address",
+        "url": "/blog/en/postgres-plataforma-de-dados-lakebase.html",
+        "date": "18 Nov 2026"
+      },
+      "es": {
+        "title": "Postgres en la plataforma de datos: cuándo la base de la app se muda",
+        "url": "/blog/es/postgres-plataforma-de-dados-lakebase.html",
+        "date": "18 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "seguranca-connected-apps-salesforce",
+    "pillar": "sf",
+    "date": "2026-11-17",
+    "translations": {
+      "pt": {
+        "title": "Connected apps no Salesforce: o token OAuth esquecido é a porta aberta",
+        "url": "/blog/seguranca-connected-apps-salesforce.html",
+        "date": "17 nov 2026"
+      },
+      "en": {
+        "title": "Salesforce connected apps: the forgotten OAuth token is the open door",
+        "url": "/blog/en/seguranca-connected-apps-salesforce.html",
+        "date": "17 Nov 2026"
+      },
+      "es": {
+        "title": "Connected apps en Salesforce: el token OAuth olvidado es la puerta abierta",
+        "url": "/blog/es/seguranca-connected-apps-salesforce.html",
+        "date": "17 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "humano-no-loop-agentes-ia-aprovacao",
+    "pillar": "ai",
+    "date": "2026-11-11",
+    "translations": {
+      "pt": {
+        "title": "Humano no loop em agentes de IA: aprovar tudo é não aprovar nada",
+        "url": "/blog/humano-no-loop-agentes-ia-aprovacao.html",
+        "date": "11 nov 2026"
+      },
+      "en": {
+        "title": "Human in the loop for AI agents: approving everything approves nothing",
+        "url": "/blog/en/humano-no-loop-agentes-ia-aprovacao.html",
+        "date": "11 Nov 2026"
+      },
+      "es": {
+        "title": "Humano en el loop en agentes de IA: aprobar todo es no aprobar nada",
+        "url": "/blog/es/humano-no-loop-agentes-ia-aprovacao.html",
+        "date": "11 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "duckdb-ducklake-warehouse-de-um-no-so",
+    "pillar": "data",
+    "date": "2026-11-10",
+    "translations": {
+      "pt": {
+        "title": "DuckDB e DuckLake: quando um warehouse de um nó só resolve",
+        "url": "/blog/duckdb-ducklake-warehouse-de-um-no-so.html",
+        "date": "10 nov 2026"
+      },
+      "en": {
+        "title": "DuckDB and DuckLake: when a single-node warehouse is enough",
+        "url": "/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html",
+        "date": "10 Nov 2026"
+      },
+      "es": {
+        "title": "DuckDB y DuckLake: cuándo alcanza un warehouse de un solo nodo",
+        "url": "/blog/es/duckdb-ducklake-warehouse-de-um-no-so.html",
+        "date": "10 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "dreamforce-2026-agentforce-ga-beta-piloto",
+    "pillar": "sf",
+    "date": "2026-11-04",
+    "translations": {
+      "pt": {
+        "title": "Dreamforce 2026: o que é GA, beta e piloto no Agentforce",
+        "url": "/blog/dreamforce-2026-agentforce-ga-beta-piloto.html",
+        "date": "4 nov 2026"
+      },
+      "en": {
+        "title": "Dreamforce 2026: what is GA, beta and pilot in Agentforce",
+        "url": "/blog/en/dreamforce-2026-agentforce-ga-beta-piloto.html",
+        "date": "4 Nov 2026"
+      },
+      "es": {
+        "title": "Dreamforce 2026: qué es GA, beta y piloto en Agentforce",
+        "url": "/blog/es/dreamforce-2026-agentforce-ga-beta-piloto.html",
+        "date": "4 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "llm-como-juiz-validar-o-avaliador",
+    "pillar": "ai",
+    "date": "2026-11-03",
+    "translations": {
+      "pt": {
+        "title": "LLM como juiz: consistência não é validade — valide o avaliador",
+        "url": "/blog/llm-como-juiz-validar-o-avaliador.html",
+        "date": "3 nov 2026"
+      },
+      "en": {
+        "title": "LLM as a judge: consistency is not validity — validate the evaluator",
+        "url": "/blog/en/llm-como-juiz-validar-o-avaliador.html",
+        "date": "3 Nov 2026"
+      },
+      "es": {
+        "title": "LLM como juez: consistencia no es validez — valida al evaluador",
+        "url": "/blog/es/llm-como-juiz-validar-o-avaliador.html",
+        "date": "3 nov 2026"
+      }
+    }
+  },
+  {
+    "slug": "data-mesh-2026-o-que-sobrou-produto-de-dados",
+    "pillar": "data",
+    "date": "2026-10-28",
+    "translations": {
+      "pt": {
+        "title": "Data mesh em 2026: o que sobrou do hype e o que virou produto de dados",
+        "url": "/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html",
+        "date": "28 out 2026"
+      },
+      "en": {
+        "title": "Data mesh in 2026: what survived the hype and what became a data product",
+        "url": "/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html",
+        "date": "28 Oct 2026"
+      },
+      "es": {
+        "title": "Data mesh en 2026: qué quedó del hype y qué se volvió producto de datos",
+        "url": "/blog/es/data-mesh-2026-o-que-sobrou-produto-de-dados.html",
+        "date": "28 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "informatica-mdm-salesforce-data-cloud",
+    "pillar": "sf",
+    "date": "2026-10-27",
+    "translations": {
+      "pt": {
+        "title": "MDM no Salesforce: o que a compra da Informatica muda no Data Cloud",
+        "url": "/blog/informatica-mdm-salesforce-data-cloud.html",
+        "date": "27 out 2026"
+      },
+      "en": {
+        "title": "MDM on Salesforce: what the Informatica deal changes for Data Cloud",
+        "url": "/blog/en/informatica-mdm-salesforce-data-cloud.html",
+        "date": "27 Oct 2026"
+      },
+      "es": {
+        "title": "MDM en Salesforce: qué cambia la compra de Informatica en Data Cloud",
+        "url": "/blog/es/informatica-mdm-salesforce-data-cloud.html",
+        "date": "27 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "engenharia-de-contexto-agentes-cache-compactacao",
+    "pillar": "ai",
+    "date": "2026-10-21",
+    "translations": {
+      "pt": {
+        "title": "Engenharia de contexto para agentes: cache, compactação e o custo da memória",
+        "url": "/blog/engenharia-de-contexto-agentes-cache-compactacao.html",
+        "date": "21 out 2026"
+      },
+      "en": {
+        "title": "Context engineering for agents: caching, compaction and the cost of memory",
+        "url": "/blog/en/engenharia-de-contexto-agentes-cache-compactacao.html",
+        "date": "21 Oct 2026"
+      },
+      "es": {
+        "title": "Ingeniería de contexto para agentes: caché, compactación y costo de memoria",
+        "url": "/blog/es/engenharia-de-contexto-agentes-cache-compactacao.html",
+        "date": "21 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "custo-data-warehouse-finops-de-dados",
+    "pillar": "data",
+    "date": "2026-10-20",
+    "translations": {
+      "pt": {
+        "title": "Custo de data warehouse: FinOps de dados começa no modelo, não na fatura",
+        "url": "/blog/custo-data-warehouse-finops-de-dados.html",
+        "date": "20 out 2026"
+      },
+      "en": {
+        "title": "Data warehouse cost: data FinOps starts at the model, not the invoice",
+        "url": "/blog/en/custo-data-warehouse-finops-de-dados.html",
+        "date": "20 Oct 2026"
+      },
+      "es": {
+        "title": "Costo del data warehouse: el FinOps de datos empieza en el modelo",
+        "url": "/blog/es/custo-data-warehouse-finops-de-dados.html",
+        "date": "20 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "divida-tecnica-salesforce-automacao",
+    "pillar": "sf",
+    "date": "2026-10-14",
+    "translations": {
+      "pt": {
+        "title": "Dívida técnica no Salesforce: a automação sobreposta é a conta",
+        "url": "/blog/divida-tecnica-salesforce-automacao.html",
+        "date": "14 out 2026"
+      },
+      "en": {
+        "title": "Salesforce technical debt: overlapping automation is the bill",
+        "url": "/blog/en/divida-tecnica-salesforce-automacao.html",
+        "date": "14 Oct 2026"
+      },
+      "es": {
+        "title": "Deuda técnica en Salesforce: la automatización superpuesta es la factura",
+        "url": "/blog/es/divida-tecnica-salesforce-automacao.html",
+        "date": "14 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "aposentadoria-modelo-llm-migracao-producao",
+    "pillar": "ai",
+    "date": "2026-10-13",
+    "translations": {
+      "pt": {
+        "title": "Aposentadoria de modelo de LLM: o incidente de produção com data marcada",
+        "url": "/blog/aposentadoria-modelo-llm-migracao-producao.html",
+        "date": "13 out 2026"
+      },
+      "en": {
+        "title": "LLM model retirement: the production incident with a date on it",
+        "url": "/blog/en/aposentadoria-modelo-llm-migracao-producao.html",
+        "date": "13 Oct 2026"
+      },
+      "es": {
+        "title": "Retiro de modelo de LLM: el incidente de producción con fecha marcada",
+        "url": "/blog/es/aposentadoria-modelo-llm-migracao-producao.html",
+        "date": "13 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "dbt-core-2-rust-migrar-ou-esperar",
+    "pillar": "data",
+    "date": "2026-10-07",
+    "translations": {
+      "pt": {
+        "title": "dbt Core 2.0 em Rust e Apache 2.0: migrar agora ou esperar o GA?",
+        "url": "/blog/dbt-core-2-rust-migrar-ou-esperar.html",
+        "date": "7 out 2026"
+      },
+      "en": {
+        "title": "dbt Core 2.0 in Rust and Apache 2.0: migrate now or wait for GA?",
+        "url": "/blog/en/dbt-core-2-rust-migrar-ou-esperar.html",
+        "date": "7 Oct 2026"
+      },
+      "es": {
+        "title": "dbt Core 2.0 en Rust y Apache 2.0: ¿migrar ahora o esperar al GA?",
+        "url": "/blog/es/dbt-core-2-rust-migrar-ou-esperar.html",
+        "date": "7 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "agentforce-ligado-por-padrao-winter-27",
+    "pillar": "sf",
+    "date": "2026-10-06",
+    "translations": {
+      "pt": {
+        "title": "Agentforce ligado por padrão: o que o admin precisa decidir no Winter '27",
+        "url": "/blog/agentforce-ligado-por-padrao-winter-27.html",
+        "date": "6 out 2026"
+      },
+      "en": {
+        "title": "Agentforce on by default: what admins must decide in Winter '27",
+        "url": "/blog/en/agentforce-ligado-por-padrao-winter-27.html",
+        "date": "6 Oct 2026"
+      },
+      "es": {
+        "title": "Agentforce activado por defecto: lo que el admin decide en Winter '27",
+        "url": "/blog/es/agentforce-ligado-por-padrao-winter-27.html",
+        "date": "6 oct 2026"
+      }
+    }
+  },
+  {
+    "slug": "identidade-agente-ia-credencial-propria",
+    "pillar": "ai",
+    "date": "2026-09-30",
+    "translations": {
+      "pt": {
+        "title": "Identidade de agente de IA: o login emprestado é o maior risco",
+        "url": "/blog/identidade-agente-ia-credencial-propria.html",
+        "date": "30 set 2026"
+      },
+      "en": {
+        "title": "AI agent identity: the borrowed login is the biggest risk",
+        "url": "/blog/en/identidade-agente-ia-credencial-propria.html",
+        "date": "30 Sep 2026"
+      },
+      "es": {
+        "title": "Identidad de agente de IA: el login prestado es el mayor riesgo",
+        "url": "/blog/es/identidade-agente-ia-credencial-propria.html",
+        "date": "30 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "analytics-conversacional-chat-substitui-dashboard",
+    "pillar": "data",
+    "date": "2026-09-29",
+    "translations": {
+      "pt": {
+        "title": "Analytics conversacional: quando o chat substitui o dashboard — e quando não",
+        "url": "/blog/analytics-conversacional-chat-substitui-dashboard.html",
+        "date": "29 set 2026"
+      },
+      "en": {
+        "title": "Conversational Analytics: When Chat Replaces the Dashboard — and When Not",
+        "url": "/blog/en/analytics-conversacional-chat-substitui-dashboard.html",
+        "date": "29 Sep 2026"
+      },
+      "es": {
+        "title": "Analytics conversacional: cuándo el chat reemplaza al dashboard — y cuándo no",
+        "url": "/blog/es/analytics-conversacional-chat-substitui-dashboard.html",
+        "date": "29 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "agentexchange-mcp-salesforce",
+    "pillar": "sf",
+    "date": "2026-09-23",
+    "translations": {
+      "pt": {
+        "title": "AgentExchange e MCP no Salesforce: o marketplace virou camada de arquitetura",
+        "url": "/blog/agentexchange-mcp-salesforce.html",
+        "date": "23 set 2026"
+      },
+      "en": {
+        "title": "AgentExchange and MCP on Salesforce: the marketplace turned architecture layer",
+        "url": "/blog/en/agentexchange-mcp-salesforce.html",
+        "date": "23 Sep 2026"
+      },
+      "es": {
+        "title": "AgentExchange y MCP en Salesforce: el marketplace se volvió capa de arquitectura",
+        "url": "/blog/es/agentexchange-mcp-salesforce.html",
+        "date": "23 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "lock-in-plataforma-de-agentes",
+    "pillar": "ai",
+    "date": "2026-09-22",
+    "translations": {
+      "pt": {
+        "title": "Lock-in em plataforma de agentes: o custo que ninguém mede",
+        "url": "/blog/lock-in-plataforma-de-agentes.html",
+        "date": "22 set 2026"
+      },
+      "en": {
+        "title": "AI agent platform lock-in: the cost nobody measures",
+        "url": "/blog/en/lock-in-plataforma-de-agentes.html",
+        "date": "22 Sep 2026"
+      },
+      "es": {
+        "title": "Lock-in en plataforma de agentes: el costo que nadie mide",
+        "url": "/blog/es/lock-in-plataforma-de-agentes.html",
+        "date": "22 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "dados-sinteticos-acelera-ou-engana",
+    "pillar": "data",
+    "date": "2026-09-16",
+    "translations": {
+      "pt": {
+        "title": "Dados sintéticos: onde aceleram um projeto e onde enganam",
+        "url": "/blog/dados-sinteticos-acelera-ou-engana.html",
+        "date": "16 set 2026"
+      },
+      "en": {
+        "title": "Synthetic Data: Where It Speeds a Project Up and Where It Fools You",
+        "url": "/blog/en/dados-sinteticos-acelera-ou-engana.html",
+        "date": "16 Sep 2026"
+      },
+      "es": {
+        "title": "Datos sintéticos: dónde aceleran un proyecto y dónde engañan",
+        "url": "/blog/es/dados-sinteticos-acelera-ou-engana.html",
+        "date": "16 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "piloto-agentforce-producao",
+    "pillar": "sf",
+    "date": "2026-09-15",
+    "translations": {
+      "pt": {
+        "title": "Piloto de Agentforce: onde 90% travam e o que os 10% fazem diferente",
+        "url": "/blog/piloto-agentforce-producao.html",
+        "date": "15 set 2026"
+      },
+      "en": {
+        "title": "Agentforce pilots: where 90% stall and what the 10% do differently",
+        "url": "/blog/en/piloto-agentforce-producao.html",
+        "date": "15 Sep 2026"
+      },
+      "es": {
+        "title": "Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto",
+        "url": "/blog/es/piloto-agentforce-producao.html",
+        "date": "15 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "roi-agente-ia-metricas-board",
+    "pillar": "ai",
+    "date": "2026-09-09",
+    "translations": {
+      "pt": {
+        "title": "ROI de agente de IA: as métricas que o board aceita — e as de vaidade",
+        "url": "/blog/roi-agente-ia-metricas-board.html",
+        "date": "9 set 2026"
+      },
+      "en": {
+        "title": "AI Agent ROI: The Metrics the Board Accepts — and the Vanity Ones",
+        "url": "/blog/en/roi-agente-ia-metricas-board.html",
+        "date": "9 Sep 2026"
+      },
+      "es": {
+        "title": "ROI de agente de IA: las métricas que acepta el board — y las de vanidad",
+        "url": "/blog/es/roi-agente-ia-metricas-board.html",
+        "date": "9 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "governanca-ia-governanca-dados-um-ou-dois-programas",
+    "pillar": "data",
+    "date": "2026-09-08",
+    "translations": {
+      "pt": {
+        "title": "Governança de IA e governança de dados: um programa ou dois?",
+        "url": "/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html",
+        "date": "8 set 2026"
+      },
+      "en": {
+        "title": "AI Governance and Data Governance: One Program or Two?",
+        "url": "/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html",
+        "date": "8 Sep 2026"
+      },
+      "es": {
+        "title": "Gobernanza de IA y gobernanza de datos: ¿un programa o dos?",
+        "url": "/blog/es/governanca-ia-governanca-dados-um-ou-dois-programas.html",
+        "date": "8 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "whatsapp-salesforce-brasil",
+    "pillar": "sf",
+    "date": "2026-09-02",
+    "translations": {
+      "pt": {
+        "title": "WhatsApp no Salesforce: o fim da mensagem de serviço grátis",
+        "url": "/blog/whatsapp-salesforce-brasil.html",
+        "date": "2 set 2026"
+      },
+      "en": {
+        "title": "WhatsApp on Salesforce: the end of the free service message",
+        "url": "/blog/en/whatsapp-salesforce-brasil.html",
+        "date": "2 Sep 2026"
+      },
+      "es": {
+        "title": "WhatsApp en Salesforce: el fin del mensaje de servicio gratis",
+        "url": "/blog/es/whatsapp-salesforce-brasil.html",
+        "date": "2 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "seguranca-de-agentes-piloto-nao-testa",
+    "pillar": "ai",
+    "date": "2026-09-01",
+    "translations": {
+      "pt": {
+        "title": "Segurança de agentes: o piloto não testa prompt injection nem tool poisoning",
+        "url": "/blog/seguranca-de-agentes-piloto-nao-testa.html",
+        "date": "1 set 2026"
+      },
+      "en": {
+        "title": "Agent Security: the Pilot Never Tests Prompt Injection or Tool Poisoning",
+        "url": "/blog/en/seguranca-de-agentes-piloto-nao-testa.html",
+        "date": "1 Sep 2026"
+      },
+      "es": {
+        "title": "Seguridad de agentes: el piloto no prueba prompt injection ni tool poisoning",
+        "url": "/blog/es/seguranca-de-agentes-piloto-nao-testa.html",
+        "date": "1 sep 2026"
+      }
+    }
+  },
+  {
+    "slug": "dado-pronto-para-ia-arquitetura-agente",
+    "pillar": "data",
+    "date": "2026-08-26",
+    "translations": {
+      "pt": {
+        "title": "Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente",
+        "url": "/blog/dado-pronto-para-ia-arquitetura-agente.html",
+        "date": "26 ago 2026"
+      },
+      "en": {
+        "title": "AI-Ready Data: What Changes in the Architecture When an Agent Consumes It",
+        "url": "/blog/en/dado-pronto-para-ia-arquitetura-agente.html",
+        "date": "26 Aug 2026"
+      },
+      "es": {
+        "title": "Datos listos para IA: qué cambia cuando el consumidor es un agente",
+        "url": "/blog/es/dado-pronto-para-ia-arquitetura-agente.html",
+        "date": "26 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "agentforce-pricing-seis-modelos",
+    "pillar": "sf",
+    "date": "2026-08-25",
+    "translations": {
+      "pt": {
+        "title": "Agentforce custa quanto: seis modelos de pricing que não se misturam",
+        "url": "/blog/agentforce-pricing-seis-modelos.html",
+        "date": "25 ago 2026"
+      },
+      "en": {
+        "title": "Agentforce pricing: six commercial models that don't mix",
+        "url": "/blog/en/agentforce-pricing-seis-modelos.html",
+        "date": "25 Aug 2026"
+      },
+      "es": {
+        "title": "Agentforce: cuánto cuesta con seis modelos que no se mezclan",
+        "url": "/blog/es/agentforce-pricing-seis-modelos.html",
+        "date": "25 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "observabilidade-de-agentes",
+    "pillar": "ai",
+    "date": "2026-08-19",
+    "translations": {
+      "pt": {
+        "title": "Observabilidade de agentes: quem responde quando o agente erra sozinho",
+        "url": "/blog/observabilidade-de-agentes.html",
+        "date": "19 ago 2026"
+      },
+      "en": {
+        "title": "Agent Observability: Who Answers When the Agent Fails Alone",
+        "url": "/blog/en/observabilidade-de-agentes.html",
+        "date": "19 Aug 2026"
+      },
+      "es": {
+        "title": "Observabilidad de agentes: quién responde cuando el agente falla solo",
+        "url": "/blog/es/observabilidade-de-agentes.html",
+        "date": "19 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "governanca-dados-como-codigo",
+    "pillar": "data",
+    "date": "2026-08-18",
+    "translations": {
+      "pt": {
+        "title": "Governança de dados como código: o fim da checklist manual de compliance",
+        "url": "/blog/governanca-dados-como-codigo.html",
+        "date": "18 ago 2026"
+      },
+      "en": {
+        "title": "Data Governance as Code: the End of the Manual Compliance Checklist",
+        "url": "/blog/en/governanca-dados-como-codigo.html",
+        "date": "18 Aug 2026"
+      },
+      "es": {
+        "title": "Gobernanza de datos como código: el fin de la checklist manual de cumplimiento",
+        "url": "/blog/es/governanca-dados-como-codigo.html",
+        "date": "18 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "salesforce-foundations-o-que-cobre-de-verdade",
+    "pillar": "sf",
+    "date": "2026-08-12",
+    "translations": {
+      "pt": {
+        "title": "Salesforce Foundations: o que o pacote gratuito cobre (e onde ele para)",
+        "url": "/blog/salesforce-foundations-o-que-cobre-de-verdade.html",
+        "date": "12 ago 2026"
+      },
+      "en": {
+        "title": "Salesforce Foundations: what the free bundle covers (and where it stops)",
+        "url": "/blog/en/salesforce-foundations-o-que-cobre-de-verdade.html",
+        "date": "12 Aug 2026"
+      },
+      "es": {
+        "title": "Salesforce Foundations: qué cubre el paquete gratuito (y dónde se detiene)",
+        "url": "/blog/es/salesforce-foundations-o-que-cobre-de-verdade.html",
+        "date": "12 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "dono-do-agente-cargo-2026",
+    "pillar": "ai",
+    "date": "2026-08-11",
+    "translations": {
+      "pt": {
+        "title": "Dono do agente: o cargo que virou padrão em 2026 — e o que ele resolve",
+        "url": "/blog/dono-do-agente-cargo-2026.html",
+        "date": "11 ago 2026"
+      },
+      "en": {
+        "title": "The Agent Owner: The Role That Became Standard in 2026 — and What It Fixes",
+        "url": "/blog/en/dono-do-agente-cargo-2026.html",
+        "date": "11 Aug 2026"
+      },
+      "es": {
+        "title": "Dueño del agente: el cargo que se volvió estándar en 2026 y qué resuelve",
+        "url": "/blog/es/dono-do-agente-cargo-2026.html",
+        "date": "11 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "camada-semantica-agente-pergunta-certa",
+    "pillar": "data",
+    "date": "2026-08-05",
+    "translations": {
+      "pt": {
+        "title": "Camada semântica: por que o agente erra a pergunta certa sem ela",
+        "url": "/blog/camada-semantica-agente-pergunta-certa.html",
+        "date": "5 ago 2026"
+      },
+      "en": {
+        "title": "Semantic Layer: Why the Agent Gets the Right Question Wrong",
+        "url": "/blog/en/camada-semantica-agente-pergunta-certa.html",
+        "date": "5 Aug 2026"
+      },
+      "es": {
+        "title": "Capa semántica: por qué el agente falla la pregunta correcta sin ella",
+        "url": "/blog/es/camada-semantica-agente-pergunta-certa.html",
+        "date": "5 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "sales-cloud-vira-agentforce-sales",
+    "pillar": "sf",
+    "date": "2026-08-04",
+    "translations": {
+      "pt": {
+        "title": "De Sales Cloud a Agentforce Sales: o que a troca sinaliza pra quem já comprou",
+        "url": "/blog/sales-cloud-vira-agentforce-sales.html",
+        "date": "4 ago 2026"
+      },
+      "en": {
+        "title": "Sales Cloud Becomes Agentforce Sales: What It Means for Existing Buyers",
+        "url": "/blog/en/sales-cloud-vira-agentforce-sales.html",
+        "date": "4 Aug 2026"
+      },
+      "es": {
+        "title": "Sales Cloud pasa a ser Agentforce Sales: qué implica para quien ya compró",
+        "url": "/blog/es/sales-cloud-vira-agentforce-sales.html",
+        "date": "4 ago 2026"
+      }
+    }
+  },
+  {
+    "slug": "slm-pipeline-de-agentes",
+    "pillar": "ai",
+    "date": "2026-07-29",
+    "translations": {
+      "pt": {
+        "title": "SLM no pipeline de agentes: quando o modelo pequeno vence o de fronteira",
+        "url": "/blog/slm-pipeline-de-agentes.html",
+        "date": "29 jul 2026"
+      },
+      "en": {
+        "title": "SLMs in agent pipelines: when the small model beats the frontier one",
+        "url": "/blog/en/slm-pipeline-de-agentes.html",
+        "date": "29 Jul 2026"
+      },
+      "es": {
+        "title": "SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera",
+        "url": "/blog/es/slm-pipeline-de-agentes.html",
+        "date": "29 jul 2026"
+      }
+    }
+  },
+  {
+    "slug": "zero-etl-mito-ou-realidade",
+    "pillar": "data",
+    "date": "2026-07-28",
+    "translations": {
+      "pt": {
+        "title": "Zero-ETL: a promessa de matar pipeline é real ou é marketing de hyperscaler?",
+        "url": "/blog/zero-etl-mito-ou-realidade.html",
+        "date": "28 jul 2026"
+      },
+      "en": {
+        "title": "Zero-ETL: is the promise to kill the pipeline real or hyperscaler marketing?",
+        "url": "/blog/en/zero-etl-mito-ou-realidade.html",
+        "date": "28 Jul 2026"
+      },
+      "es": {
+        "title": "Zero-ETL: ¿la promesa de matar el pipeline es real o marketing de hyperscaler?",
+        "url": "/blog/es/zero-etl-mito-ou-realidade.html",
+        "date": "28 jul 2026"
+      }
+    }
+  },
+  {
+    "slug": "data-cloud-pricing-creditos-2026",
+    "pillar": "sf",
+    "date": "2026-07-22",
+    "translations": {
+      "pt": {
+        "title": "Data Cloud pricing 2026: o novo modelo de créditos e o que muda no orçamento",
+        "url": "/blog/data-cloud-pricing-creditos-2026.html",
+        "date": "22 jul 2026"
+      },
+      "en": {
+        "title": "Data Cloud Pricing 2026: The New Credit Model and What It Changes",
+        "url": "/blog/en/data-cloud-pricing-creditos-2026.html",
+        "date": "22 Jul 2026"
+      },
+      "es": {
+        "title": "Data Cloud pricing 2026: el nuevo modelo de créditos y qué cambia",
+        "url": "/blog/es/data-cloud-pricing-creditos-2026.html",
+        "date": "22 jul 2026"
+      }
+    }
+  },
+  {
+    "slug": "anpd-fiscalizacao-ia-brasil",
+    "pillar": "ai",
+    "date": "2026-07-21",
+    "translations": {
+      "pt": {
+        "title": "A ANPD já fiscaliza IA no Brasil — mesmo com a lei travada no Congresso",
+        "url": "/blog/anpd-fiscalizacao-ia-brasil.html",
+        "date": "21 jul 2026"
+      },
+      "en": {
+        "title": "Brazil's ANPD Is Already Policing AI — Even With the Law Stuck in Congress",
+        "url": "/blog/en/anpd-fiscalizacao-ia-brasil.html",
+        "date": "21 Jul 2026"
+      },
+      "es": {
+        "title": "La ANPD ya fiscaliza IA en Brasil — aunque la ley siga trabada en el Congreso",
+        "url": "/blog/es/anpd-fiscalizacao-ia-brasil.html",
+        "date": "21 jul 2026"
+      }
+    }
+  },
+  {
+    "slug": "apache-iceberg-table-format-lakehouse",
+    "pillar": "data",
+    "date": "2026-07-15",
+    "translations": {
+      "pt": {
+        "title": "Apache Iceberg venceu a disputa de table format — o que muda no lakehouse",
+        "url": "/blog/apache-iceberg-table-format-lakehouse.html",
+        "date": "15 jul 2026"
+      },
+      "en": {
+        "title": "Apache Iceberg won the table format fight — what changes in the lakehouse",
+        "url": "/blog/en/apache-iceberg-table-format-lakehouse.html",
+        "date": "15 Jul 2026"
+      },
+      "es": {
+        "title": "Apache Iceberg ganó la disputa de table format — qué cambia en el lakehouse",
+        "url": "/blog/es/apache-iceberg-table-format-lakehouse.html",
+        "date": "15 jul 2026"
       }
     }
   },

@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Lakehouse não é silver bullet: quando warehouse simples ainda ganha",
   "description": "Lakehouse ou warehouse simples? A resposta depende de volume, diversidade de dado e maturidade de time — não da conversa do vendor.",
   "datePublished": "2026-07-01",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-07-16",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/lakehouse-vs-warehouse-pt.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-07-16">16 jul 2026</time></span>
           </div>
         </div>
       </header>
@@ -222,7 +222,7 @@
           <p class="post-intro">Toda conferência de dados tem pelo menos um slide com a arquitetura lakehouse no centro. Delta Lake sobre S3, Apache Iceberg gerenciando schema, Databricks ou Spark processando SQL e Python no mesmo lugar. É uma arquitetura elegante que resolve um problema real — e que virou padrão de vendas pra resolver <em>qualquer</em> problema, incluindo os que ela não é a resposta certa.</p>
 <p>Se você é CTO ou decisor técnico de médio porte, provavelmente recebeu a proposta nos últimos meses. Esse texto é sobre quando lakehouse é a escolha correta, quando warehouse simples ainda ganha, e como separar os dois sem cair em ideologia de plataforma.</p>
 <h2>O que lakehouse resolve — e o que não resolve</h2>
-<p>Lakehouse nasceu de um problema legítimo: data lakes em S3 armazenam dado barato e em qualquer formato, mas não fazem query SQL bem. Warehouses como BigQuery e Snowflake fazem query excelente, mas são caros para armazenar dado bruto volumoso e não suportam ML workload nativamente. A arquitetura lakehouse, popularizada pelo Delta Lake do Databricks e depois pelo Apache Iceberg, propõe uma camada transacional sobre armazenamento de objeto — ACID, schema enforcement, SQL sobre Parquet no mesmo lugar que notebooks de ML.</p>
+<p>Lakehouse nasceu de um problema legítimo: data lakes em S3 armazenam dado barato e em qualquer formato, mas não fazem query SQL bem. Warehouses como BigQuery e Snowflake fazem query excelente, mas são caros para armazenar dado bruto volumoso e não suportam ML workload nativamente. A arquitetura lakehouse, popularizada pelo Delta Lake do Databricks e depois pelo Apache Iceberg, propõe uma camada transacional sobre armazenamento de objeto — ACID, schema enforcement, SQL sobre Parquet no mesmo lugar que notebooks de ML. Essa disputa entre formatos, aliás, <a href="/blog/apache-iceberg-table-format-lakehouse.html">já convergiu — Iceberg virou o padrão de fato do table format em 2026</a>, o que muda onde a due diligence de arquitetura precisa mirar.</p>
 <p>Para quem tem os três problemas simultaneamente — volume industrial, workload analítico <em>e</em> ML em produção, time misto de engenheiros e cientistas — lakehouse é a resposta certa. O erro está em assumir que &quot;o que funciona pra empresa com dezenas de engenheiros de dados é o que funciona pra empresa com dois&quot;.</p>
 <blockquote>
 <p>A arquitetura correta é a mais simples que resolve seu caso de uso. Lakehouse elegante demais para o problema que você tem é dívida técnica com nome bonito.</p>
@@ -311,28 +311,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/observabilidade-de-dados.html">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">30 jun 2026</span>
+                <span class="post-date">1 dez 2026</span>
               </div>
-              <h3>Observabilidade de dados: detectar falhas antes do stakeholder</h3>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/customer-data-platform-commodity.html">
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">24 jun 2026</span>
+                <span class="post-date">18 nov 2026</span>
               </div>
-              <h3>Customer Data Platform virou commodity — o que sobrou</h3>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/multi-cloud-mito-ou-estrategia.html">
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">16 jun 2026</span>
+                <span class="post-date">10 nov 2026</span>
               </div>
-              <h3>Multi-cloud: mito ou estratégia — critério honesto pra decidir</h3>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -391,7 +391,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

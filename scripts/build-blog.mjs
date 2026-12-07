@@ -87,7 +87,10 @@ const STRINGS = {
     filterAll: 'Todos',
     filterDataShort: 'Dados',
     filterAiShort: 'IA',
+    filterEstudos: 'Estudos',
     readLink: 'Ler →',
+    readStudyLink: 'Ler estudo →',
+    studyLabel: 'Estudo',
     searchPlaceholder: 'Buscar no conteúdo',
     searchEmpty: 'Nenhum post corresponde à busca.',
     searchLoading: 'Buscando…',
@@ -120,7 +123,10 @@ const STRINGS = {
     filterAll: 'All',
     filterDataShort: 'Data',
     filterAiShort: 'AI',
+    filterEstudos: 'Studies',
     readLink: 'Read →',
+    readStudyLink: 'Read study →',
+    studyLabel: 'Study',
     searchPlaceholder: 'Search content',
     searchEmpty: 'No post matches the search.',
     searchLoading: 'Searching…',
@@ -153,7 +159,10 @@ const STRINGS = {
     filterAll: 'Todos',
     filterDataShort: 'Datos',
     filterAiShort: 'IA',
+    filterEstudos: 'Estudios',
     readLink: 'Leer →',
+    readStudyLink: 'Leer estudio →',
+    studyLabel: 'Estudio',
     searchPlaceholder: 'Buscar contenido',
     searchEmpty: 'Ningún post coincide con la búsqueda.',
     searchLoading: 'Buscando…',
@@ -204,6 +213,9 @@ const renderMarkdown = (md) => {
 const SITE_URL = 'https://kliente360.com';
 const abs = (path) => path.startsWith('http') ? path : `${SITE_URL}${path}`;
 const postPath = (slug, lang) => lang === 'pt' ? `/blog/${slug}.html` : `/blog/${lang}/${slug}.html`;
+// Estudos vivem em /estudos/<slug>.html (PT por enquanto). Caso ganhem i18n no
+// futuro, estender aqui — URL do card/sitemap/manifest passa por essa função.
+const cardHref = (post, lang) => post.type === 'estudo' ? `/estudos/${post.slug}.html` : postPath(post.slug, lang);
 const listingPath = (lang) => lang === 'pt' ? '/blog/' : `/blog/${lang}/`;
 const postUrl = (slug, lang) => abs(postPath(slug, lang));
 const listingUrl = (lang) => abs(listingPath(lang));
@@ -692,6 +704,7 @@ ${navHtml(listingPath(lang), lang)}
             <button type="button" data-filter="sf"   aria-pressed="false">${escapeHtml(S.sections.sf)}</button>
             <button type="button" data-filter="data" aria-pressed="false">${escapeHtml(S.filterDataShort)}</button>
             <button type="button" data-filter="ai"   aria-pressed="false">${escapeHtml(S.filterAiShort)}</button>
+            <button type="button" data-filter="estudo" aria-pressed="false" class="filter-estudo">${escapeHtml(S.filterEstudos)}</button>
           </div>
         </div>
       </div>
@@ -700,14 +713,21 @@ ${navHtml(listingPath(lang), lang)}
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="grid-cards cols-2-3" data-blog-grid>
-${posts.map(p => `          <a class="card post-card" data-pillar="${p.pillar}" href="${postPath(p.slug, lang)}">
+${posts.map(p => {
+  const isStudy = p.type === 'estudo';
+  const cardClass = isStudy ? 'card post-card post-card-estudo' : 'card post-card';
+  const typeAttr = isStudy ? ' data-type="estudo"' : '';
+  const studyPill = isStudy ? `              <span class="pill-estudo-sm">${escapeHtml(S.studyLabel)}</span>\n` : '';
+  const readLbl = isStudy ? S.readStudyLink : S.readLink;
+  return `          <a class="${cardClass}" data-pillar="${p.pillar}"${typeAttr} href="${cardHref(p, lang)}">
             <div class="post-meta">
-              <span class="pill-pillar">${escapeHtml(S.pillars[p.pillar])}</span>
+${studyPill}              <span class="pill-pillar">${escapeHtml(S.pillars[p.pillar])}</span>
               <span class="post-date">${formatDate(p.date, lang)}</span>
             </div>
             <h3>${escapeHtml(p.translations[lang].title)}</h3>
-            <div class="read">${escapeHtml(S.readLink)}</div>
-          </a>`).join('\n')}
+            <div class="read">${escapeHtml(readLbl)}</div>
+          </a>`;
+}).join('\n')}
         </div>
         <div class="blog-search-results" data-blog-search-results hidden>
           <div class="blog-search-status" data-blog-search-status></div>
@@ -770,8 +790,11 @@ ${footerHtml(lang)}
       } catch (e) { pagefind = { _err: e }; }
       return pagefind;
     };
+    // Pagefind só filtra por pilar (data-pillar). O toggle "Estudos" é filtrado
+    // no DOM pelo handler do main.js, não via Pagefind.
     const currentFilter = () => {
-      const active = Array.from(filterButtons).find(b => b.getAttribute('aria-pressed') === 'true');
+      const PILS = ['sf','data','ai'];
+      const active = Array.from(filterButtons).find(b => PILS.includes(b.dataset.filter) && b.getAttribute('aria-pressed') === 'true');
       return active ? active.dataset.filter : 'all';
     };
     const runSearch = async () => {
@@ -852,15 +875,17 @@ const collectPosts = () => {
         slug: baseSlug,
         pillar: data.pillar,
         date: data.date,
+        type: data.type || null,
         translations: {},
       });
     }
     const post = bySlug.get(baseSlug);
 
-    // Pillar e date vêm sempre do PT — outros podem omitir.
+    // Pillar, date e type vêm sempre do PT — outros podem omitir.
     if (lang === 'pt') {
       post.pillar = data.pillar;
       post.date = data.date;
+      post.type = data.type || null;
     }
 
     post.translations[lang] = {
@@ -934,6 +959,10 @@ const main = () => {
 
   // Posts por idioma
   for (const post of posts) {
+    // Estudos têm HTML próprio em /estudos/<slug>.html (template dedicado,
+    // mantido fora do pipeline do blog). Builder só os referencia no listing,
+    // sitemap, manifest e llms.txt.
+    if (post.type === 'estudo') continue;
     for (const lang of LANGS) {
       const html = renderPost(post, lang, posts);
       if (!html) continue;
@@ -977,7 +1006,8 @@ const main = () => {
   for (const post of posts) {
     for (const lang of LANGS) {
       if (!post.translations[lang]) continue;
-      allUrls.push({ loc: postUrl(post.slug, lang), lastmod: post.date, changefreq: 'yearly', priority: '0.6' });
+      const loc = post.type === 'estudo' ? abs(cardHref(post, lang)) : postUrl(post.slug, lang);
+      allUrls.push({ loc, lastmod: post.date, changefreq: 'yearly', priority: '0.6' });
     }
   }
   for (const lang of ['en', 'es']) {
@@ -1048,7 +1078,7 @@ ${byPillar.ai.slice(0, 12).map(llmsPostLine).join('\n')}
     date: p.date,
     translations: Object.fromEntries(LANGS.filter(l => p.translations[l]).map(l => [l, {
       title: p.translations[l].title,
-      url: postPath(p.slug, l),
+      url: cardHref(p, l),
       date: formatDate(p.date, l),
     }])),
   }));

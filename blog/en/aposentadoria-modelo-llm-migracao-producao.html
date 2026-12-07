@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LLM model retirement: the production incident with a date on it | Kliente 360</title>
+  <meta name="description" content="LLM model retirement is the end of access to a version your agent uses. See the calendar, what breaks when you switch and how to migrate without an incident." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="LLM model retirement: the production incident with a date on it | Kliente 360" />
+  <meta property="og:description" content="LLM model retirement is the end of access to a version your agent uses. See the calendar, what breaks when you switch and how to migrate without an incident." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/aposentadoria-modelo-llm-migracao-producao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/aposentadoria-modelo-llm-migracao-producao-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-13" />
+  <meta property="article:section" content="Applied AI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM model retirement: the production incident with a date on it | Kliente 360" />
+  <meta name="twitter:description" content="LLM model retirement is the end of access to a version your agent uses. See the calendar, what breaks when you switch and how to migrate without an incident." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LLM model retirement: the production incident with a date on it",
+  "description": "LLM model retirement is the end of access to a version your agent uses. See the calendar, what breaks when you switch and how to migrate without an incident.",
+  "datePublished": "2026-10-13",
+  "dateModified": "2026-10-13",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/aposentadoria-modelo-llm-migracao-producao-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/aposentadoria-modelo-llm-migracao-producao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Applied AI",
+  "keywords": [
+    "LLM model retirement",
+    "AI model deprecation",
+    "LLM model migration",
+    "model regression",
+    "model versioning",
+    "AI agents in production"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Applied AI",
+      "item": "https://kliente360.com/en/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM model retirement: the production incident with a date on it",
+      "item": "https://kliente360.com/blog/en/aposentadoria-modelo-llm-migracao-producao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is LLM model retirement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LLM model retirement is the scheduled shutdown, by the provider, of a specific model version offered through an API. After the final date, calls to that version fail or are redirected, and the application must migrate to a successor. The provider usually announces the date in advance; Anthropic, for example, commits to at least 60 days&#39; notice for public models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does pinning the model version solve the problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It solves half of it. Pinning the version stops the provider from changing behavior underneath you without notice, which is the hardest kind of regression to detect. But a pinned snapshot still has an end date, so the migration is only postponed. The full practice combines a pinned version, a continuous evaluation suite and a calendar with the retirement date of every model in use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to migrate an agent to a new model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends more on evaluation maturity than on the size of the agent. In our experience, with a test suite ready and versioned prompts, a simple migration takes from a few days to two weeks, including staged rollout; without a suite, the same agent can burn the whole 60-day window just building the baseline. This is our estimate, not a market benchmark."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 03 · AI</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">LLM model retirement: the production incident with a date on it</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-13">13 Oct 2026</time>
+            <span class="sep">·</span>
+            <span>6 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>LLM model retirement is the scheduled shutdown, by the provider, of a specific model version your application calls through an API. It arrives with a date — Anthropic commits to at least 60 days&#39; notice for public models — and swapping in a successor is never just changing an identifier: output format, tone, cost and edge-case behavior all shift. Teams that keep a model inventory, a running evaluation suite and a rollback plan turn retirement into a routine task; teams that don&#39;t find the problem inside the notice window.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Every</strong> language model used in production has a retirement date — yet most teams find out when the provider&#39;s email lands. LLM model retirement is the scheduled shutdown of a specific version: the API call that worked yesterday starts returning an error or, worse, gets redirected to a successor that behaves differently. For an agent that handles support, triage or analysis every day, this is a production incident with a date and advance notice — and it still tends to be treated as a surprise.</p>
+<p>The topic moved out of the documentation footer in 2026. Labs&#39; release pace has shortened the life cycle of each version, and notice windows are short next to the timeline of a corporate AI project.</p>
+<h2>The calendar nobody put on the agenda</h2>
+<p>Anthropic&#39;s deprecations page <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">commits to at least 60 days&#39; notice</a> before retiring public models on the company&#39;s own API; on partner clouds such as Amazon Bedrock and Google Cloud, the calendar is different and set by them. In practice the notice sits close to the floor: according to <a href="https://mixed-news.com/en/anthropic-deprecates-claude-sonnet-4-5-61-days-notice/">Mixed&#39;s coverage</a>, Claude Sonnet 4.5 was marked deprecated on September 30 with retirement scheduled for November 30, 2026 — 61 days.</p>
+<p>OpenAI keeps <a href="https://platform.openai.com/docs/deprecations">a public deprecations page</a> with dates per model. Older snapshots of the GPT-5 and o3 families go on December 11, 2026, and several legacy GPT-4 and GPT-3.5 snapshots shut down on October 23, 2026. Third-party summaries point to longer minimum notice for generally available models (six months), but we did not locate the policy in the provider&#39;s own wording, and notice tends to be shorter for previews and specialized variants.</p>
+<p>Two points matter more than the exact date. First, 60 days is less than a quarter: in a company with change cycles, security approvals and deploy windows, the deadline disappears into process before anyone opens the code. Second, the calendar belongs to each vendor — whoever uses three models from two providers tracks at least three dates.</p>
+<blockquote>
+<p>A model retirement is no surprise: it is the only part of an agent&#39;s life cycle that comes with written notice.</p>
+</blockquote>
+<h2>What breaks when the model changes</h2>
+<p>The costliest mistake is treating migration as a version update. In traditional software, a minor release preserves the contract; with a language model, the successor is a different system with the same family name. Four categories of change show up regularly:</p>
+<ol>
+<li><strong>Output format.</strong> The new model is stricter or looser with JSON and schemas, adds a sentence before the structured block or reorders fields. The parser that read the response breaks silently, with no API error.</li>
+<li><strong>Instruction weight.</strong> A system prompt calibrated over months is obeyed differently. Rules the old model followed by inertia stop holding, and constraints it ignored start being applied to the letter.</li>
+<li><strong>Length and tone.</strong> Responses get longer or shorter, more cautious or more assertive. In customer service, that changes the product without anyone touching a line of code.</li>
+<li><strong>Cost and latency.</strong> The successor may have a different price per token and use more reasoning tokens for the same task. The bill changes at the same volume, which reopens the conversation on <a href="/blog/en/custos-reais-de-inferencia.html">real inference costs</a>.</li>
+</ol>
+<p>The most dangerous case is the alias: pointing to a generic name, with no pinned version, means the provider can swap the model underneath without notice. Nothing breaks loudly; behavior drifts. Pinning the version prevents the silent swap but only postpones the problem — every pinned snapshot has an end date.</p>
+<h2>The routine that makes retirement boring</h2>
+<p>A specialized consultancy in agents ends up recommending the same discipline, and it has to exist <em>before</em> the notice email. Six practices cover the essentials:</p>
+<ol>
+<li><strong>Model inventory.</strong> A spreadsheet with every model identifier in use, the system that calls it, the provider, the announced retirement date and an owner. It sounds trivial and almost no team has one.</li>
+<li><strong>Pinned version in production.</strong> Generic aliases only in development. In production the version is explicit and changing it is a recorded decision.</li>
+<li><strong>Continuous evaluation suite.</strong> A set of real cases, with pass criteria, running against the current model. Without that baseline there is no way to say whether the successor is better, equal or worse — only whether it &quot;looks fine&quot;. It is the same reasoning as <a href="/blog/en/avaliacao-de-agentes.html">evaluating agents with the metric nobody wants to publish</a>, applied at the moment of the switch.</li>
+<li><strong>Migration target 30 days before the final date.</strong> If the notice is 60 days, half the window is slack for the unexpected, not margin to postpone.</li>
+<li><strong>Staged rollout.</strong> Shadow traffic first, then a small slice of users, with a rollback trigger defined by metric — not by impression.</li>
+<li><strong>Fallback model on the same calendar.</strong> A second model, from another provider or family, already tested against the suite. When the final date arrives before the migration is done, there is a real plan B.</li>
+</ol>
+<p>Item 3 is what separates teams. Whoever runs the evaluation for the first time inside the notice window is building the instrument and taking the measurement at the same time, under deadline pressure.</p>
+<h2>Architecture that makes switching easier</h2>
+<p>Part of the migration cost is architectural. When the model name is scattered across twenty files and each prompt was written for the quirks of one version, any switch becomes a renovation. Three design decisions reduce that cost:</p>
+<p><strong>A routing layer.</strong> A single place that decides which model serves each task. It is the same mechanism that underpins <a href="/blog/en/slm-pipeline-de-agentes.html">using small models in the agent pipeline</a>: if switching models is a configuration change, retirement stops being a project.</p>
+<p><strong>Prompts versioned with the model.</strong> The prompt is part of the contract. Store each one with the identifier of the model it was calibrated for and the result of the latest evaluation.</p>
+<p><strong>Validated structured output.</strong> A schema validator between the model and the rest of the system turns a format change into a visible error, not corrupted data.</p>
+<p>There is a portability argument here too. Retirement is one of the most concrete forms of <a href="/blog/en/lock-in-plataforma-de-agentes.html">lock-in on an agent platform</a>: the more the prompt, the flow and the tools depend on one model&#39;s particularities, the costlier it is to leave when it is discontinued. That does not call for total abstraction — it calls for knowing, for each agent, what switching costs.</p>
+<h2>Questions that keep coming back</h2>
+<p>To close, the most common questions from teams with AI agents or applications in production.</p>
+<h2>What is LLM model retirement?</h2>
+<p>LLM model retirement is the scheduled shutdown, by the provider, of a specific model version offered through an API. After the final date, calls to that version fail or are redirected, and the application must migrate to a successor. The provider usually announces the date in advance; Anthropic, for example, commits to at least 60 days&#39; notice for public models.</p>
+<h2>Does pinning the model version solve the problem?</h2>
+<p>It solves half of it. Pinning the version stops the provider from changing behavior underneath you without notice, which is the hardest kind of regression to detect. But a pinned snapshot still has an end date, so the migration is only postponed. The full practice combines a pinned version, a continuous evaluation suite and a calendar with the retirement date of every model in use.</p>
+<h2>How long does it take to migrate an agent to a new model?</h2>
+<p>It depends more on evaluation maturity than on the size of the agent. In our experience, with a test suite ready and versioned prompts, a simple migration takes from a few days to two weeks, including staged rollout; without a suite, the same agent can burn the whole 60-day window just building the baseline. This is our estimate, not a market benchmark.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/en/pilares/ia/">
+              <div class="explore-kind">Practice · Applied AI</div>
+              <p>How we deliver Applied AI in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=ai">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 03 · AI</span>
+                <span class="post-date">2 Dec 2026</span>
+              </div>
+              <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 03 · AI</span>
+                <span class="post-date">24 Nov 2026</span>
+              </div>
+              <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 03 · AI</span>
+                <span class="post-date">11 Nov 2026</span>
+              </div>
+              <h3>Human in the loop for AI agents: approving everything approves nothing</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

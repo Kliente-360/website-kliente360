@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Identidade de agente de IA: o login emprestado é o maior risco | Kliente 360</title>
+  <meta name="description" content="Identidade de agente de IA é a credencial própria, com escopo e dono, que cada agente precisa ter — e a maioria opera hoje com login emprestado de humano." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/identidade-agente-ia-credencial-propria.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/identidade-agente-ia-credencial-propria.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/identidade-agente-ia-credencial-propria.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/identidade-agente-ia-credencial-propria.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/identidade-agente-ia-credencial-propria.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Identidade de agente de IA: o login emprestado é o maior risco | Kliente 360" />
+  <meta property="og:description" content="Identidade de agente de IA é a credencial própria, com escopo e dono, que cada agente precisa ter — e a maioria opera hoje com login emprestado de humano." />
+  <meta property="og:url" content="https://kliente360.com/blog/identidade-agente-ia-credencial-propria.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/identidade-agente-ia-credencial-propria-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-30" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Identidade de agente de IA: o login emprestado é o maior risco | Kliente 360" />
+  <meta name="twitter:description" content="Identidade de agente de IA é a credencial própria, com escopo e dono, que cada agente precisa ter — e a maioria opera hoje com login emprestado de humano." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Identidade de agente de IA: o login emprestado é o maior risco",
+  "description": "Identidade de agente de IA é a credencial própria, com escopo e dono, que cada agente precisa ter — e a maioria opera hoje com login emprestado de humano.",
+  "datePublished": "2026-09-30",
+  "dateModified": "2026-11-19",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/identidade-agente-ia-credencial-propria-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/identidade-agente-ia-credencial-propria.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "identidade de agente de IA",
+    "identidade não humana",
+    "menor privilégio",
+    "credenciais de agentes",
+    "governança de agentes",
+    "Salesforce"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Identidade de agente de IA: o login emprestado é o maior risco",
+      "item": "https://kliente360.com/blog/identidade-agente-ia-credencial-propria.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Identidade própria ou delegação do usuário?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Há um caso legítimo em que o agente age <em>em nome de</em> uma pessoa: o assistente que resume os e-mails de um vendedor, por exemplo. A regra segura é que o agente atue com a <strong>interseção</strong> das duas permissões — o que o agente pode fazer e o que aquele usuário pode ver — e nunca com a soma. Delegação sem essa trava é o padrão que <a href=\"/blog/arquitetura-servidor-mcp.html\">descrevemos em servidores MCP como &quot;confused deputy&quot;</a>: o agente herda permissões que o usuário nunca teria concedido a uma máquina.\n\nNo ecossistema Salesforce, o ponto de atenção prático é o usuário de integração. Num projeto de agente, é tentador reaproveitar o usuário que já conecta o ERP ao CRM. Ele costuma acumular permission sets de anos de integrações, e o agente passa a herdar todos. Quanto mais antiga a org, maior a chance de o escopo real superar o necessário, e o mesmo vale para <a href=\"/blog/seguranca-connected-apps-salesforce.html\">os tokens OAuth de connected apps esquecidas</a>. Criar um usuário dedicado ao agente, com permission sets mínimos e revisáveis, custa um dia de trabalho; descobrir o excesso depois de um incidente custa bem mais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que é identidade de agente de IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Identidade de agente de IA é a credencial própria de um agente — conta, token ou certificado — com escopo de acesso definido, prazo de validade e um responsável nomeado. Ela permite atribuir cada ação ao agente certo, revogar um agente sem afetar os outros e limitar o que ele alcança nos sistemas da empresa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O agente pode usar a credencial do usuário que o acionou?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pode, quando a delegação é explícita e limitada: o agente age com a interseção entre o que ele tem permissão de fazer e o que aquele usuário pode acessar. O que não deve acontecer é o agente herdar a credencial completa de uma pessoa, porque então ele passa a agir com privilégios que ninguém aprovou para uma máquina e a trilha de auditoria deixa de distinguir humano e agente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto tempo leva para regularizar agentes que já estão em produção?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende mais do número de credenciais compartilhadas do que do número de agentes. Pela nossa experiência, o inventário leva de uma a duas semanas, a separação de identidades e o corte de escopo mais uma a três, e a rotação automática depende do que cada plataforma suporta. É estimativa nossa, não benchmark de mercado: o que muda o prazo é a existência de um dono para cada credencial."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Identidade de agente de IA: o login emprestado é o maior risco</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-30">30 set 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Atualizado em <time datetime="2026-11-19">19 nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Identidade de agente de IA é a credencial própria — com escopo mínimo, prazo de validade e um dono nomeado — que permite a um agente acessar sistemas sem se passar por uma pessoa ou por um usuário de integração genérico. Em 2026, só 16% das empresas dizem governar bem o acesso de IA a sistemas centrais como Salesforce e SAP, e menos de um quarto trata o agente como identidade distinta. O risco não está no modelo: está no login emprestado com que o agente entra no CRM, no ERP e no data warehouse.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Todo</strong> agente de IA que abre o Salesforce, consulta o ERP ou lê o data warehouse entra por uma porta — e, na maioria dos pilotos, essa porta é a credencial de outra pessoa. Um token pessoal do desenvolvedor que montou o protótipo, um usuário de integração compartilhado com perfil largo, uma chave de API única que serve a todos os agentes. Funciona no piloto, passa na demonstração e vira o maior risco silencioso da operação quando o agente ganha volume. A identidade de agente de IA — a credencial própria de cada agente — é o controle que separa um piloto que escala de um incidente esperando data.</p>
+<p>Os números de 2026 mostram o tamanho do buraco. O <em>2026 CISO AI Risk Report</em>, da Cybersecurity Insiders com a Saviynt, ouviu 235 líderes de segurança de grandes empresas dos EUA e do Reino Unido e <a href="https://securityledger.com/2026/04/the-ungoverned-workforce-cybersecurity-insiders-finds-92-lack-visibility-into-ai-identities/">encontrou um descompasso</a>: 71% dizem que ferramentas de IA já acessam sistemas centrais como Salesforce e SAP, mas só 16% governam esse acesso de forma efetiva. Além disso, 92% não têm visibilidade completa das identidades de IA e apenas 5% confiam que conseguiriam conter um agente comprometido.</p>
+<h2>O agente é uma identidade, não uma funcionalidade</h2>
+<p>Uma identidade não humana é qualquer entidade que se autentica em um sistema sem ser uma pessoa: conta de serviço, chave de API, robô de integração. Agentes de IA entram nessa categoria, com uma diferença que muda o cálculo de risco — decidem o que fazer em tempo de execução. Uma conta de serviço tradicional executa um script previsível; um agente escolhe qual ferramenta chamar e com que parâmetros, e por isso o perímetro do que ele <em>pode</em> fazer precisa ser definido antes, não descoberto depois.</p>
+<p>O State of AI Agent Security 2026, da Gravitee, ouviu 919 profissionais e apontou o mesmo padrão pelo ângulo da engenharia: só 21,9% das organizações tratam agentes como entidades com identidade própria, e 45,6% ainda usam chaves de API compartilhadas para autenticação entre agentes. O modelo mental dominante continua sendo &quot;o agente é uma feature do sistema&quot;, quando ele funciona, para efeito de segurança, como um funcionário novo que ninguém contratou formalmente.</p>
+<blockquote>
+<p>Agente sem identidade própria não tem trilha de auditoria, não tem escopo e não tem botão de desligar — só tem o acesso de quem emprestou a senha.</p>
+</blockquote>
+<h2>Os quatro atalhos de credencial que aparecem em todo piloto</h2>
+<p>Em projetos que acompanhamos, os atalhos se repetem com pouca variação. Nenhum nasce de má-fé; todos nascem da pressa de mostrar resultado:</p>
+<ol>
+<li><strong>Token pessoal de quem construiu o protótipo.</strong> O agente age com as permissões de uma pessoa específica — e deixa de funcionar, ou pior, continua funcionando com acesso indevido, quando essa pessoa muda de área ou sai da empresa.</li>
+<li><strong>Usuário de integração compartilhado com perfil largo.</strong> Um único usuário, muitas vezes com perfil de administrador &quot;para não travar o teste&quot;, serve a três agentes e a duas integrações legadas. No log, tudo parece a mesma pessoa.</li>
+<li><strong>Chave de API única entre agentes.</strong> Um vazamento compromete todos ao mesmo tempo, e revogar a chave derruba a operação inteira — o que, na prática, faz ninguém revogar.</li>
+<li><strong>Credencial sem prazo de validade.</strong> O segredo criado para a demonstração fica anos em produção, num repositório ou numa variável de ambiente que ninguém audita.</li>
+</ol>
+<p>O efeito comum é a perda de atribuição. Quando algo dá errado — um registro apagado, um dado sensível enviado ao lugar errado —, o log mostra uma conta genérica e a investigação começa por descobrir <em>qual</em> agente, <em>qual</em> execução e <em>quem</em> autorizou. Esse é o mesmo problema de fundo que <a href="/blog/observabilidade-de-agentes.html">a observabilidade de agentes</a> tenta resolver depois do fato; com identidade própria, boa parte dele deixa de existir.</p>
+<h2>Como é uma identidade decente de agente</h2>
+<p>Consultoria especializada em agentes acaba repetindo o mesmo conjunto de regras. Seis delas cobrem a grande maioria dos casos:</p>
+<ol>
+<li><strong>Uma identidade por agente, nunca por equipe.</strong> Cada agente tem credencial própria, nomeada de forma legível (<code>agente-triagem-rh</code>, não <code>svc-integracao-02</code>). Isso dá atribuição e permite revogar um sem derrubar os outros.</li>
+<li><strong>Menor privilégio por tarefa, não por conveniência.</strong> O escopo nasce do que o agente precisa fazer: ler contas, mas não excluí-las; criar casos, mas não alterar contratos. Perfil de administrador para agente é exceção que exige justificativa escrita.</li>
+<li><strong>Credencial de curta duração.</strong> Tokens que expiram em minutos ou horas, renovados automaticamente, limitam a janela de dano de um vazamento. Segredo estático de longa vida é o padrão a evitar.</li>
+<li><strong>Dono nomeado.</strong> Toda identidade de agente tem uma pessoa responsável por ela — o mesmo raciocínio de <a href="/blog/dono-do-agente-cargo-2026.html">ter um dono do agente</a>, aplicado à credencial. Sem dono, ninguém renova, ninguém revisa, ninguém desliga.</li>
+<li><strong>Revogação testada.</strong> Desligar um agente comprometido precisa levar minutos, e a empresa precisa ter ensaiado isso pelo menos uma vez. Só 5% confiam que conseguiriam conter um agente, segundo o relatório citado acima; ensaiar é o que muda esse número.</li>
+<li><strong>Log atribuível.</strong> Cada ação do agente registrada com o identificador do agente, a execução e a origem do pedido — o que também sustenta auditoria e conformidade.</li>
+</ol>
+<h2>Identidade própria ou delegação do usuário?</h2>
+<p>Há um caso legítimo em que o agente age <em>em nome de</em> uma pessoa: o assistente que resume os e-mails de um vendedor, por exemplo. A regra segura é que o agente atue com a <strong>interseção</strong> das duas permissões — o que o agente pode fazer e o que aquele usuário pode ver — e nunca com a soma. Delegação sem essa trava é o padrão que <a href="/blog/arquitetura-servidor-mcp.html">descrevemos em servidores MCP como &quot;confused deputy&quot;</a>: o agente herda permissões que o usuário nunca teria concedido a uma máquina.</p>
+<p>No ecossistema Salesforce, o ponto de atenção prático é o usuário de integração. Num projeto de agente, é tentador reaproveitar o usuário que já conecta o ERP ao CRM. Ele costuma acumular permission sets de anos de integrações, e o agente passa a herdar todos. Quanto mais antiga a org, maior a chance de o escopo real superar o necessário, e o mesmo vale para <a href="/blog/seguranca-connected-apps-salesforce.html">os tokens OAuth de connected apps esquecidas</a>. Criar um usuário dedicado ao agente, com permission sets mínimos e revisáveis, custa um dia de trabalho; descobrir o excesso depois de um incidente custa bem mais.</p>
+<h2>Por onde começar em 30 dias</h2>
+<p>Regularizar agentes já em operação não exige projeto grande. Uma sequência enxuta, em ordem de retorno:</p>
+<ol>
+<li><strong>Inventariar.</strong> Listar todo agente e toda credencial que ele usa, incluindo chaves em repositórios e variáveis de ambiente. É a etapa que mais surpreende, porque a lista real quase sempre passa da lista oficial.</li>
+<li><strong>Separar as credenciais compartilhadas.</strong> Quebrar cada chave ou usuário compartilhado em uma identidade por agente.</li>
+<li><strong>Cortar escopo.</strong> Começar pelas identidades com perfil de administrador e reduzir até o que o agente realmente usa nos últimos 30 dias de log.</li>
+<li><strong>Colocar prazo de validade e dono.</strong> Rotação automática onde a plataforma permite; revisão trimestral onde não permite.</li>
+</ol>
+<p>Esse trabalho é o pré-requisito silencioso de tudo o que vem depois. <a href="/blog/seguranca-de-agentes-piloto-nao-testa.html">Uma auditoria de segurança do piloto</a> que testa prompt injection, mas ignora com que credencial o agente age, mede a parte menos perigosa do problema.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Fechando, as dúvidas mais comuns sobre identidade e acesso de agentes de IA.</p>
+<h2>O que é identidade de agente de IA?</h2>
+<p>Identidade de agente de IA é a credencial própria de um agente — conta, token ou certificado — com escopo de acesso definido, prazo de validade e um responsável nomeado. Ela permite atribuir cada ação ao agente certo, revogar um agente sem afetar os outros e limitar o que ele alcança nos sistemas da empresa.</p>
+<h2>O agente pode usar a credencial do usuário que o acionou?</h2>
+<p>Pode, quando a delegação é explícita e limitada: o agente age com a interseção entre o que ele tem permissão de fazer e o que aquele usuário pode acessar. O que não deve acontecer é o agente herdar a credencial completa de uma pessoa, porque então ele passa a agir com privilégios que ninguém aprovou para uma máquina e a trilha de auditoria deixa de distinguir humano e agente.</p>
+<h2>Quanto tempo leva para regularizar agentes que já estão em produção?</h2>
+<p>Depende mais do número de credenciais compartilhadas do que do número de agentes. Pela nossa experiência, o inventário leva de uma a duas semanas, a separação de identidades e o corte de escopo mais uma a três, e a rotação automática depende do que cada plataforma suporta. É estimativa nossa, não benchmark de mercado: o que muda o prazo é a existência de um dono para cada credencial.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Como entregamos IA Aplicada na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=ai">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/ia-valor-trabalho-execucao-julgamento.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">7 dez 2026</span>
+              </div>
+              <h3>O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dez 2026</span>
+              </div>
+              <h3>Extração de documentos com LLM: a acurácia média esconde o erro caro</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

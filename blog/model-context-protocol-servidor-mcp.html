@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Model Context Protocol: o que muda quando toda ferramenta expõe um servidor MCP",
   "description": "MCP passou de curiosidade técnica a infraestrutura padrão em 2026 — mais de 10 mil servidores mudam como agentes acessam ferramentas e dados.",
   "datePublished": "2026-07-07",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-24",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/model-context-protocol-servidor-mcp-pt.png",
   "mainEntityOfPage": {
@@ -215,7 +215,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-09-24">24 set 2026</time></span>
           </div>
         </div>
       </header>
@@ -246,12 +246,13 @@
 <p>Não é decisão binária de &quot;todo mundo precisa&quot;. Três critérios ajudam a decidir se este é o momento de investir em expor — ou consumir — MCP:</p>
 <ol>
 <li><strong>Reuso real, não hipotético.</strong> Há hoje, ou em roadmap concreto de dois trimestres, mais de um agente ou framework que vai precisar acessar o mesmo sistema? Isso é a mesma lógica de <a href="/blog/quando-agente-e-resposta.html">validar se um agente é a resposta certa antes de multiplicar integrações</a> — antes de expor um servidor, vale confirmar que o processo por trás dele já está maduro. Se a resposta é &quot;só um agente, só um caso de uso&quot;, a integração direta ainda é mais simples e mais barata de manter.</li>
-<li><strong>Governança do lado certo.</strong> Expor via MCP move o controle de acesso pra dentro do servidor — quem pode chamar qual tool, com qual escopo. Se hoje esse controle não existe nem na API atual, adicionar MCP por cima não resolve o problema de governança; só muda onde ele aparece.</li>
+<li><strong>Governança do lado certo.</strong> Expor via MCP move o controle de acesso pra dentro do servidor — quem pode chamar qual tool, com qual escopo. Se hoje esse controle não existe nem na API atual, adicionar MCP por cima não resolve o problema de governança; só muda onde ele aparece. Esse controle formal também não substitui teste ativo contra os vetores que <a href="/blog/seguranca-de-agentes-piloto-nao-testa.html">um piloto de agente normalmente nunca simula</a>, como prompt injection e tool poisoning.</li>
 <li><strong>Capacidade de versionar sem quebrar cliente.</strong> Servidor MCP em produção precisa de contrato estável. Se o time responsável ainda muda schema de API sem aviso, publicar isso como servidor MCP multiplica o raio de quebra — de um cliente interno pra qualquer agente externo que descobriu a tool.</li>
 </ol>
 <p>Passando nos três, o investimento compensa. Falhando em dois ou mais, vale primeiro arrumar a casa antes de publicar isso como superfície pra terceiros.</p>
 <h2>O padrão que se forma agora é o que vai durar</h2>
 <p>A velocidade de adoção — de zero a 10 mil servidores enterprise em pouco mais de um ano — sugere que MCP virou o vocabulário comum entre agente e ferramenta, do mesmo jeito que REST virou vocabulário comum entre frontend e backend. Quem decide expor um sistema como servidor MCP hoje está, na prática, decidindo o contrato que vai valer pelos próximos anos de integração de agente. Vale o mesmo cuidado que qualquer API pública levaria — porque, efetivamente, é isso que está sendo publicado.</p>
+<p>Essa portabilidade recém-conquistada na conexão entre agente e ferramenta não elimina o aprisionamento — só <a href="/blog/lock-in-plataforma-de-agentes.html">desloca o lock-in pra outro andar do harness</a>, a orquestração e a memória de contexto, que seguem proprietárias por design em toda plataforma de agente.</p>
 <h2>Perguntas que sempre voltam</h2>
 <p>Três dúvidas práticas que aparecem em quase toda conversa sobre MCP — respondidas com o que este texto já argumentou.</p>
 <h2>Vale a pena adotar MCP agora ou ainda dá pra esperar?</h2>
@@ -302,28 +303,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/ia-valor-trabalho-execucao-julgamento.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">7 dez 2026</span>
               </div>
-              <h3>Arquitetura de um servidor MCP: transporte, autenticação e onde ele quebra</h3>
+              <h3>O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">2 dez 2026</span>
               </div>
-              <h3>Vector database não é obrigatório em RAG — quando o índice clássico ganha</h3>
+              <h3>Extração de documentos com LLM: a acurácia média esconde o erro caro</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/crm-dados-ia-engrenagem.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">9 jun 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>CRM, dados e IA não são projetos separados — são uma engrenagem</h3>
+              <h3>Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -382,7 +383,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

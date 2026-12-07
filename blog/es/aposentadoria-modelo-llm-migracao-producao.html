@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Retiro de modelo de LLM: el incidente de producción con fecha marcada | Kliente 360</title>
+  <meta name="description" content="El retiro de un modelo de LLM es el fin del acceso a una versión que usa tu agente. Mira el calendario, qué se rompe al cambiar y cómo migrar sin incidentes." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/aposentadoria-modelo-llm-migracao-producao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Retiro de modelo de LLM: el incidente de producción con fecha marcada | Kliente 360" />
+  <meta property="og:description" content="El retiro de un modelo de LLM es el fin del acceso a una versión que usa tu agente. Mira el calendario, qué se rompe al cambiar y cómo migrar sin incidentes." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/aposentadoria-modelo-llm-migracao-producao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/aposentadoria-modelo-llm-migracao-producao-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-13" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Retiro de modelo de LLM: el incidente de producción con fecha marcada | Kliente 360" />
+  <meta name="twitter:description" content="El retiro de un modelo de LLM es el fin del acceso a una versión que usa tu agente. Mira el calendario, qué se rompe al cambiar y cómo migrar sin incidentes." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Retiro de modelo de LLM: el incidente de producción con fecha marcada",
+  "description": "El retiro de un modelo de LLM es el fin del acceso a una versión que usa tu agente. Mira el calendario, qué se rompe al cambiar y cómo migrar sin incidentes.",
+  "datePublished": "2026-10-13",
+  "dateModified": "2026-10-13",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/aposentadoria-modelo-llm-migracao-producao-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/aposentadoria-modelo-llm-migracao-producao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "retiro de modelo de LLM",
+    "deprecación de modelos de IA",
+    "migración de modelo LLM",
+    "regresión de modelo",
+    "versionado de modelos",
+    "agentes de IA en producción"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Retiro de modelo de LLM: el incidente de producción con fecha marcada",
+      "item": "https://kliente360.com/blog/es/aposentadoria-modelo-llm-migracao-producao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es el retiro de un modelo de LLM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El retiro de un modelo de LLM es el apagado programado, por parte del proveedor, de una versión específica de modelo ofrecida por API. Pasada la fecha final, las llamadas a esa versión fallan o se redirigen, y la aplicación debe migrar a un sucesor. El proveedor suele anunciar la fecha con antelación; Anthropic, por ejemplo, se compromete a un mínimo de 60 días de aviso para modelos públicos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Fijar la versión del modelo resuelve el problema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Resuelve la mitad. Fijar la versión evita que el proveedor cambie el comportamiento por debajo sin aviso, que es la forma de regresión más difícil de detectar. Pero un snapshot fijado sigue teniendo fecha final, así que la migración solo se aplaza. La práctica completa combina versión fijada, suite de evaluación continua y un calendario con la fecha de retiro de cada modelo en uso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda migrar un agente a un nuevo modelo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende más de la madurez de la evaluación que del tamaño del agente. Por nuestra experiencia, con suite de pruebas lista y prompts versionados, una migración simple lleva de unos días a dos semanas, incluido el despliegue por etapas; sin suite, el mismo agente puede consumir toda la ventana de 60 días solo para armar la línea base. Es estimación nuestra, no un benchmark de mercado."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Retiro de modelo de LLM: el incidente de producción con fecha marcada</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-13">13 oct 2026</time>
+            <span class="sep">·</span>
+            <span>6 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>El retiro de un modelo de LLM es el apagado programado, por parte del proveedor, de una versión específica de modelo que tu aplicación llama por API. Llega con fecha — Anthropic se compromete a un mínimo de 60 días de aviso en modelos públicos — y cambiarlo por un sucesor nunca es solo modificar un identificador: formato de salida, tono, costo y comportamiento en casos extremos cambian. Quien mantiene inventario de modelos, una suite de evaluación corriendo y un plan de rollback convierte el retiro en tarea de rutina; quien no, descubre el problema dentro de la ventana del aviso.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Todo</strong> modelo de lenguaje usado en producción tiene una fecha de retiro — y aun así la mayoría de los equipos lo descubre cuando llega el correo del proveedor. El retiro de un modelo de LLM es el apagado programado de una versión específica: la llamada de API que funcionaba ayer pasa a devolver error o, peor, se redirige a un sucesor que se comporta distinto. Para un agente que atiende soporte, triaje o análisis todos los días, es un incidente de producción con fecha y aviso previo — y todavía suele tratarse como imprevisto.</p>
+<p>El tema salió del pie de la documentación en 2026. El ritmo de lanzamientos de los laboratorios acortó el ciclo de vida de cada versión, y las ventanas de aviso son cortas frente al plazo de un proyecto corporativo de IA.</p>
+<h2>El calendario que nadie puso en la agenda</h2>
+<p>La página de deprecaciones de Anthropic <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">se compromete a un mínimo de 60 días de aviso</a> antes de retirar modelos públicos en la API de la propia empresa; en nubes asociadas como Amazon Bedrock y Google Cloud, el calendario es otro y lo definen ellas. En la práctica, el plazo ronda el piso: según <a href="https://mixed-news.com/en/anthropic-deprecates-claude-sonnet-4-5-61-days-notice/">la cobertura de Mixed</a>, Claude Sonnet 4.5 fue marcado como deprecado el 30 de septiembre con retiro previsto para el 30 de noviembre de 2026 — 61 días.</p>
+<p>OpenAI mantiene <a href="https://platform.openai.com/docs/deprecations">una página pública de deprecaciones</a> con fechas por modelo. Los snapshots antiguos de las familias GPT-5 y o3 salen el 11 de diciembre de 2026, y varios snapshots heredados de GPT-4 y GPT-3.5 se apagan el 23 de octubre de 2026. Resúmenes de terceros indican plazos mínimos mayores para modelos de disponibilidad general (seis meses), pero no localizamos la política en la redacción del propio proveedor, y el plazo suele ser menor para versiones en preview y variantes especializadas.</p>
+<p>Dos puntos importan más que la fecha exacta. El primero es que 60 días es menos que un trimestre: en una empresa con ciclo de cambios, aprobación de seguridad y ventana de despliegue, el plazo se esfuma en trámites antes de que alguien abra el código. El segundo es que el calendario es de cada proveedor — quien usa tres modelos de dos proveedores sigue al menos tres fechas.</p>
+<blockquote>
+<p>El retiro de un modelo no es sorpresa: es la única parte del ciclo de vida del agente que viene con aviso por escrito.</p>
+</blockquote>
+<h2>Qué se rompe cuando el modelo cambia</h2>
+<p>El error más caro es tratar la migración como una actualización de versión. En software tradicional, un minor release preserva el contrato; en un modelo de lenguaje, el sucesor es otro sistema con el mismo nombre de familia. Cuatro categorías de cambio aparecen con regularidad:</p>
+<ol>
+<li><strong>Formato de salida.</strong> El nuevo modelo es más rígido o más laxo con JSON y esquemas, agrega una frase antes del bloque estructurado o cambia el orden de los campos. El parser que leía la respuesta se rompe en silencio, sin error de API.</li>
+<li><strong>Peso de las instrucciones.</strong> Un prompt de sistema calibrado durante meses pasa a obedecerse de otra forma. Reglas que el modelo anterior seguía por inercia dejan de valer, y restricciones que ignoraba pasan a aplicarse al pie de la letra.</li>
+<li><strong>Longitud y tono.</strong> Las respuestas quedan más largas o más cortas, más cautelosas o más asertivas. En atención al cliente, eso cambia el producto sin que nadie haya tocado una línea de código.</li>
+<li><strong>Costo y latencia.</strong> El sucesor puede tener otro precio por token y usar más tokens de razonamiento para la misma tarea. La factura cambia con el mismo volumen, lo que reabre la conversación sobre <a href="/blog/es/custos-reais-de-inferencia.html">costos reales de inferencia</a>.</li>
+</ol>
+<p>El caso más peligroso es el alias: apuntar a un nombre genérico, sin versión fijada, significa que el proveedor puede cambiar el modelo por debajo sin aviso. Nada se rompe con estruendo; el comportamiento deriva. Fijar la versión evita el cambio silencioso, pero solo aplaza el problema — todo snapshot fijado tiene fecha final.</p>
+<h2>La rutina que vuelve aburrido el retiro</h2>
+<p>Una consultoría especializada en agentes termina recomendando la misma disciplina, y tiene que existir <em>antes</em> del correo de aviso. Seis prácticas cubren lo esencial:</p>
+<ol>
+<li><strong>Inventario de modelos.</strong> Una planilla con cada identificador de modelo en uso, el sistema que lo llama, el proveedor, la fecha de retiro anunciada y un dueño. Parece trivial y casi ningún equipo la tiene.</li>
+<li><strong>Versión fijada en producción.</strong> Alias genérico solo en desarrollo. En producción, la versión es explícita y el cambio es una decisión registrada.</li>
+<li><strong>Suite de evaluación continua.</strong> Un conjunto de casos reales, con criterio de aprobación, corriendo contra el modelo actual. Sin esa línea base no hay forma de decir si el sucesor es mejor, igual o peor — solo si &quot;se ve bien&quot;. Es el mismo razonamiento de <a href="/blog/es/avaliacao-de-agentes.html">evaluar agentes con la métrica que nadie quiere publicar</a>, aplicado al momento del cambio.</li>
+<li><strong>Meta de migración 30 días antes de la fecha final.</strong> Si el aviso es de 60 días, la mitad del plazo es holgura para lo imprevisto, no margen para aplazar.</li>
+<li><strong>Despliegue por etapas.</strong> Tráfico sombra primero, después una porción pequeña de usuarios, con un disparador de rollback definido por métrica — no por impresión.</li>
+<li><strong>Modelo de contingencia en el mismo calendario.</strong> Un segundo modelo, de otro proveedor o de otra familia, ya probado contra la suite. Cuando llega la fecha final sin que la migración haya terminado, existe un plan B de verdad.</li>
+</ol>
+<p>El punto 3 es lo que separa a los equipos. Quien corre la evaluación por primera vez dentro de la ventana del aviso arma el instrumento y hace la medición al mismo tiempo, bajo presión de plazo.</p>
+<h2>Arquitectura que facilita el cambio</h2>
+<p>Parte del costo de la migración es arquitectónica. Cuando el nombre del modelo está esparcido en veinte archivos y cada prompt fue escrito para las manías de una versión específica, cualquier cambio se vuelve reforma. Tres decisiones de diseño reducen ese costo:</p>
+<p><strong>Una capa de enrutamiento.</strong> Un único punto donde se decide qué modelo atiende cada tarea. Es el mismo mecanismo que sostiene <a href="/blog/es/slm-pipeline-de-agentes.html">el uso de modelos pequeños en el pipeline de agentes</a>: si cambiar de modelo es cambiar una configuración, el retiro deja de ser un proyecto.</p>
+<p><strong>Prompts versionados junto con el modelo.</strong> El prompt es parte del contrato. Guarda cada uno con el identificador del modelo para el que fue calibrado y el resultado de la última evaluación.</p>
+<p><strong>Salida estructurada validada.</strong> Un validador de esquema entre el modelo y el resto del sistema convierte un cambio de formato en error visible, no en dato corrupto.</p>
+<p>Hay también un argumento de portabilidad. El retiro es una de las formas más concretas de <a href="/blog/es/lock-in-plataforma-de-agentes.html">lock-in en plataforma de agentes</a>: cuanto más dependen el prompt, el flujo y las herramientas de las particularidades de un modelo, más caro es salir cuando lo discontinúan. Eso no pide abstracción total — pide saber, en cada agente, cuánto cuesta cambiar.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Para cerrar, las dudas más frecuentes de equipos con agentes o aplicaciones de IA en producción.</p>
+<h2>¿Qué es el retiro de un modelo de LLM?</h2>
+<p>El retiro de un modelo de LLM es el apagado programado, por parte del proveedor, de una versión específica de modelo ofrecida por API. Pasada la fecha final, las llamadas a esa versión fallan o se redirigen, y la aplicación debe migrar a un sucesor. El proveedor suele anunciar la fecha con antelación; Anthropic, por ejemplo, se compromete a un mínimo de 60 días de aviso para modelos públicos.</p>
+<h2>¿Fijar la versión del modelo resuelve el problema?</h2>
+<p>Resuelve la mitad. Fijar la versión evita que el proveedor cambie el comportamiento por debajo sin aviso, que es la forma de regresión más difícil de detectar. Pero un snapshot fijado sigue teniendo fecha final, así que la migración solo se aplaza. La práctica completa combina versión fijada, suite de evaluación continua y un calendario con la fecha de retiro de cada modelo en uso.</p>
+<h2>¿Cuánto tarda migrar un agente a un nuevo modelo?</h2>
+<p>Depende más de la madurez de la evaluación que del tamaño del agente. Por nuestra experiencia, con suite de pruebas lista y prompts versionados, una migración simple lleva de unos días a dos semanas, incluido el despliegue por etapas; sin suite, el mismo agente puede consumir toda la ventana de 60 días solo para armar la línea base. Es estimación nuestra, no un benchmark de mercado.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dic 2026</span>
+              </div>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

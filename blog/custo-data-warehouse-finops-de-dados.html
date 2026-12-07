@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Custo de data warehouse: FinOps de dados começa no modelo, não na fatura | Kliente 360</title>
+  <meta name="description" content="A conta do data warehouse cresce mais rápido que o orçamento do time. Cinco alavancas de FinOps de dados que cortam custo sem travar o roadmap." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/custo-data-warehouse-finops-de-dados.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/custo-data-warehouse-finops-de-dados.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/custo-data-warehouse-finops-de-dados.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/custo-data-warehouse-finops-de-dados.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/custo-data-warehouse-finops-de-dados.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Custo de data warehouse: FinOps de dados começa no modelo, não na fatura | Kliente 360" />
+  <meta property="og:description" content="A conta do data warehouse cresce mais rápido que o orçamento do time. Cinco alavancas de FinOps de dados que cortam custo sem travar o roadmap." />
+  <meta property="og:url" content="https://kliente360.com/blog/custo-data-warehouse-finops-de-dados.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/custo-data-warehouse-finops-de-dados-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-20" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Custo de data warehouse: FinOps de dados começa no modelo, não na fatura | Kliente 360" />
+  <meta name="twitter:description" content="A conta do data warehouse cresce mais rápido que o orçamento do time. Cinco alavancas de FinOps de dados que cortam custo sem travar o roadmap." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Custo de data warehouse: FinOps de dados começa no modelo, não na fatura",
+  "description": "A conta do data warehouse cresce mais rápido que o orçamento do time. Cinco alavancas de FinOps de dados que cortam custo sem travar o roadmap.",
+  "datePublished": "2026-10-20",
+  "dateModified": "2026-10-20",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/custo-data-warehouse-finops-de-dados-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/custo-data-warehouse-finops-de-dados.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "FinOps de dados",
+    "custo de data warehouse",
+    "otimização de custo Snowflake",
+    "custo BigQuery",
+    "dbt incremental",
+    "showback"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Custo de data warehouse: FinOps de dados começa no modelo, não na fatura",
+      "item": "https://kliente360.com/blog/custo-data-warehouse-finops-de-dados.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é FinOps de dados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FinOps de dados é a prática de atribuir, medir e reduzir o custo de processamento e armazenamento de uma plataforma de dados, com responsabilidade distribuída entre engenharia, analytics e financeiro. Na prática, significa saber quanto cada modelo, consulta e time custa, e agir nas poucas alavancas que concentram o gasto, em vez de cortar orçamento de forma linear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como reduzir o custo do Snowflake ou do BigQuery sem perder desempenho?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Comece por atribuição, depois aplique cinco alavancas: rightsizing por teste de tempo, auto-suspend de 60 segundos, materialização incremental, revisão de consultas recorrentes e separação de cargas leves. No Snowflake o foco é crédito por execução; no BigQuery, o volume de dado lido, que particionamento e clusterização reduzem diretamente. Teste cada mudança contra a versão anterior para não trocar economia por dado errado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quando o aumento da conta do warehouse é saudável?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O aumento é saudável quando acompanha o uso que gera valor: mais usuários ativos, mais decisões apoiadas em dado, mais produtos de dados em produção. É sinal de desperdício quando a conta cresce mais rápido que o consumo útil, ou quando nenhum dono consegue explicar os dez maiores itens do mês. O teste é a pergunta de dono: quem responde por este gasto?"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Custo de data warehouse: FinOps de dados começa no modelo, não na fatura</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-20">20 out 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>FinOps de dados é a prática de atribuir e reduzir o custo de processamento do warehouse no nível do modelo e da consulta, não só na fatura mensal. A conta cresce porque o consumo escala com o uso e o orçamento do time não acompanha: em um levantamento da dbt Labs, 57% dos profissionais relatam gasto maior com warehouse e computação, contra 36% com orçamento maior de equipe. As alavancas que mais rendem são tag de custo por dono, rightsizing por teste de tempo, auto-suspend, materialização incremental e revisão de consultas recorrentes, nessa ordem.</p>
+          </aside>
+
+          <p class="post-intro"><strong>O</strong> custo de data warehouse é o item de infraestrutura de dados que mais cresce sem que ninguém tenha decidido que cresceria. Ninguém aprova um aumento de 40% na conta de Snowflake ou BigQuery: ele acontece, consulta a consulta, quando mais gente passa a usar o dado e mais modelos passam a rodar de hora em hora. Quando a fatura chega ao financeiro, a causa já está espalhada por centenas de objetos e de donos.</p>
+<p>A resposta de muitas empresas é cortar licença ou pausar projetos. Não resolve, porque o gasto raramente está onde o corte é fácil. Este texto trata de FinOps de dados como prática de engenharia: atribuir custo ao dono, medir por modelo e agir nas poucas alavancas que concentram o desperdício.</p>
+<h2>Por que a conta do warehouse cresce mais que o orçamento</h2>
+<p>O consumo de um warehouse cresce com a adoção, e a adoção é justamente o que a empresa quer. Mais dashboards, mais modelos, mais agentes consultando tabelas: tudo isso é custo variável. O orçamento do time de dados, por outro lado, é quase sempre fixo e definido uma vez por ano.</p>
+<p>O descompasso aparece nos números. Segundo o levantamento State of Analytics Engineering 2026 da dbt Labs (363 profissionais, abril de 2026), 57% relataram aumento de gasto com warehouse e computação, enquanto 36% relataram aumento de orçamento da equipe. Citamos o dado pela <a href="https://ecorpit.com/data-engineering-services/">análise da eCorpIT</a>, já que não conseguimos acessar o relatório original; trate-o como indicativo de direção, não como medida precisa.</p>
+<p>Dois fatores agravam. O primeiro é que o preço unitário parece pequeno: algo entre US$ 2 e US$ 4 por crédito no Snowflake, dependendo da edição, e US$ 6,25 por TiB lido no BigQuery sob demanda, segundo preços de lista de agosto de 2026. O segundo é que a conta deixou de ser só de warehouse. O custo agora inclui serverless, armazenamento, transferência e consumo de tokens de IA, e um painel que olha só os créditos do warehouse enxerga uma parte do total.</p>
+<blockquote>
+<p>Custo de warehouse não explode por uma consulta ruim: cresce porque ninguém é dono do gasto de cada modelo.</p>
+</blockquote>
+<h2>Atribuição primeiro: sem dono, não há otimização</h2>
+<p>A primeira alavanca não reduz um centavo e mesmo assim vem antes das outras. Sem saber quem gerou cada parcela do gasto, qualquer otimização vira negociação política. O time de dados corta o que ele acha caro, o time de negócio reclama da lentidão, e a conta continua subindo.</p>
+<p>A prática mínima de atribuição tem quatro passos:</p>
+<ol>
+<li><strong>Um warehouse (ou projeto) por carga de trabalho.</strong> Separar ingestão, transformação, BI e exploração ad hoc permite ver quanto cada um custa e dimensionar cada um do jeito certo.</li>
+<li><strong>Tag de custo por dono e por domínio.</strong> Todo warehouse, schema e job precisa de um responsável nomeado. Objeto sem tag é objeto sem dono.</li>
+<li><strong>Showback antes de chargeback.</strong> Mostrar ao time quanto ele gasta, sem cobrar, já muda comportamento. A cobrança interna só entra quando a atribuição está estável; a mesma lógica vale para <a href="/blog/finops-de-ia.html">a cobrança de inferência de IA, que discutimos em FinOps de IA</a>.</li>
+<li><strong>Revisão mensal de 30 minutos.</strong> Os dez modelos ou consultas mais caros do mês, com o dono presente. Quase sempre a lista repete de um mês para o outro, o que é boa notícia: o alvo é pequeno.</li>
+</ol>
+<p>Em projetos que acompanhamos, a distribuição costuma ser a de sempre: uma fração pequena dos modelos responde pela maior parte do gasto. É uma estimativa nossa, não um dado de mercado, e é o que torna a revisão mensal rentável.</p>
+<h2>As cinco alavancas que concentram a economia</h2>
+<p>Com a atribuição no lugar, a otimização deixa de ser achismo. Em ordem de esforço crescente, estas são as alavancas que mais rendem em warehouse de nuvem.</p>
+<p><strong>Rightsizing por teste de tempo.</strong> Warehouse maior não é só mais caro: só vale a pena se reduzir o tempo de execução na mesma proporção. O handbook de dados da GitLab usa um critério simples: descer um tamanho só é eficiente se o tempo de execução cair em pelo menos 40%. No exemplo deles, um ganho de 20% de velocidade custando 60% a mais é ineficiente. Teste cada carga de trabalho nos dois tamanhos e escolha pelo custo por execução.</p>
+<p><strong>Auto-suspend agressivo.</strong> O Snowflake cobra por segundo de execução, com mínimo de 60 segundos por ativação. Um warehouse de transformação que fica ligado entre uma execução e outra só queima crédito. Comece em 60 segundos e aumente apenas em cargas interativas, em que o cache quente compensa.</p>
+<p><strong>Materialização incremental.</strong> Um modelo que reprocessa a tabela inteira a cada execução é o desperdício mais comum em projeto com <a href="/blog/dbt-na-pratica.html">dbt</a>. Um caso publicado pela Hightouch relata que trocar um modelo de gargalo para incremental cortou cerca de 10 créditos por dia; combinado a um downsize, rendeu economia de milhares de dólares por mês. O ganho depende do projeto, mas a regra é geral: tabelas grandes com chave de data pedem carga incremental.</p>
+<p><strong>Revisão das consultas recorrentes.</strong> Dashboards que atualizam a cada 15 minutos para um público que olha uma vez por dia, e consultas com <code>SELECT *</code> sobre tabelas largas, são o equivalente analítico de luz acesa em sala vazia. No BigQuery, em que o custo é por dado lido, particionar e agrupar tabelas muda o gasto diretamente.</p>
+<p><strong>Separar o que precisa de warehouse do que não precisa.</strong> Nem toda transformação exige a computação mais cara. A dbt Labs anunciou no dbt Summit 2026 o Lake Compute, ainda em beta privado, justamente porque a maioria das empresas roda do modelo de staging simples ao join pesado no mesmo warehouse. Mesmo sem esse produto, <a href="/blog/apache-iceberg-table-format-lakehouse.html">formatos abertos como o Iceberg</a> permitem mover cargas leves para motores mais baratos.</p>
+<h2>Como começar sem travar o roadmap</h2>
+<p>FinOps de dados falha quando vira projeto paralelo, com time próprio e prazo de seis meses. Funciona quando entra no ritmo normal do time de analytics. Uma sequência que cabe em um mês:</p>
+<ol>
+<li><strong>Semana 1:</strong> separar warehouses por carga de trabalho e aplicar tags de dono.</li>
+<li><strong>Semana 2:</strong> levantar os dez modelos e as dez consultas mais caras do último mês, com dono ao lado de cada um.</li>
+<li><strong>Semana 3:</strong> aplicar rightsizing e auto-suspend nas três cargas de maior gasto; migrar para incremental os modelos candidatos.</li>
+<li><strong>Semana 4:</strong> publicar o primeiro showback e agendar a revisão mensal.</li>
+</ol>
+<p>Há um limite importante: otimizar custo sem <a href="/blog/observabilidade-de-dados.html">observabilidade dos pipelines</a> é arriscado. Um modelo que passa a rodar de forma incremental e erra a lógica de merge economiza crédito e entrega dado errado. Toda mudança de materialização precisa de teste de equivalência contra a versão anterior.</p>
+<p>O critério que usamos para decidir quanto investir nisso é prático. Se o gasto com warehouse cresce mais rápido que o uso que ele sustenta, existe desperdício estrutural. Se cresce na mesma proporção, o problema é de orçamento, não de eficiência, e a conversa certa é com o financeiro, não com o time de engenharia.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Três dúvidas aparecem em quase toda conversa sobre custo de warehouse.</p>
+<h2>O que é FinOps de dados?</h2>
+<p>FinOps de dados é a prática de atribuir, medir e reduzir o custo de processamento e armazenamento de uma plataforma de dados, com responsabilidade distribuída entre engenharia, analytics e financeiro. Na prática, significa saber quanto cada modelo, consulta e time custa, e agir nas poucas alavancas que concentram o gasto, em vez de cortar orçamento de forma linear.</p>
+<h2>Como reduzir o custo do Snowflake ou do BigQuery sem perder desempenho?</h2>
+<p>Comece por atribuição, depois aplique cinco alavancas: rightsizing por teste de tempo, auto-suspend de 60 segundos, materialização incremental, revisão de consultas recorrentes e separação de cargas leves. No Snowflake o foco é crédito por execução; no BigQuery, o volume de dado lido, que particionamento e clusterização reduzem diretamente. Teste cada mudança contra a versão anterior para não trocar economia por dado errado.</p>
+<h2>Quando o aumento da conta do warehouse é saudável?</h2>
+<p>O aumento é saudável quando acompanha o uso que gera valor: mais usuários ativos, mais decisões apoiadas em dado, mais produtos de dados em produção. É sinal de desperdício quando a conta cresce mais rápido que o consumo útil, ou quando nenhum dono consegue explicar os dez maiores itens do mês. O teste é a pergunta de dono: quem responde por este gasto?</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">1 dez 2026</span>
+              </div>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">10 nov 2026</span>
+              </div>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

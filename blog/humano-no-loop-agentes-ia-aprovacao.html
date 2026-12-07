@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Humano no loop em agentes de IA: aprovar tudo é não aprovar nada | Kliente 360</title>
+  <meta name="description" content="Humano no loop só protege quando a aprovação é rara e informada. Como decidir onde o agente pede aval, onde age sozinho e como medir carimbo automático." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Humano no loop em agentes de IA: aprovar tudo é não aprovar nada | Kliente 360" />
+  <meta property="og:description" content="Humano no loop só protege quando a aprovação é rara e informada. Como decidir onde o agente pede aval, onde age sozinho e como medir carimbo automático." />
+  <meta property="og:url" content="https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/humano-no-loop-agentes-ia-aprovacao-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-11" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Humano no loop em agentes de IA: aprovar tudo é não aprovar nada | Kliente 360" />
+  <meta name="twitter:description" content="Humano no loop só protege quando a aprovação é rara e informada. Como decidir onde o agente pede aval, onde age sozinho e como medir carimbo automático." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Humano no loop em agentes de IA: aprovar tudo é não aprovar nada",
+  "description": "Humano no loop só protege quando a aprovação é rara e informada. Como decidir onde o agente pede aval, onde age sozinho e como medir carimbo automático.",
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-11-11",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/humano-no-loop-agentes-ia-aprovacao-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "humano no loop",
+    "human-in-the-loop",
+    "agentes de IA",
+    "aprovação humana",
+    "viés de automação",
+    "governança de agentes"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Humano no loop em agentes de IA: aprovar tudo é não aprovar nada",
+      "item": "https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é humano no loop em agentes de IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Humano no loop (human-in-the-loop) é o ponto do fluxo em que o agente de IA para e espera uma pessoa aprovar, corrigir ou recusar uma ação antes de executá-la. Ele é diferente de humano <em>on the loop</em>, em que o agente age e a pessoa revisa depois, com poder de corrigir. Os dois são controles válidos, para faixas de risco diferentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Toda ação de um agente precisa de aprovação humana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não, e exigir aprovação em tudo costuma reduzir a segurança em vez de aumentá-la. A aprovação prévia faz sentido para ações irreversíveis e de alto impacto; ações reversíveis ou de baixo impacto ficam melhor com limites técnicos, revisão posterior por amostragem e observabilidade. Concentrar a aprovação no que importa é o que mantém o revisor atento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como saber se a aprovação humana virou carimbo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Acompanhe a taxa de rejeição ou edição das ações submetidas e insira periodicamente casos propositalmente errados na fila. Se a taxa fica perto de zero e os casos de teste passam aprovados, a revisão virou carimbo. Se os casos de teste são recusados e a taxa segue baixa, a ação pode descer de faixa e ganhar autonomia."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Humano no loop em agentes de IA: aprovar tudo é não aprovar nada</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-11">11 nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Humano no loop é o ponto em que um agente de IA para e espera uma pessoa aprovar, corrigir ou recusar uma ação antes de executá-la. Ele só reduz risco quando é raro, informado e reservado para ações caras ou irreversíveis; aprovação em toda ação vira carimbo automático por fadiga e viés de automação. O desenho certo classifica cada ação por reversibilidade e impacto, dá ao revisor contexto para decidir e mede a taxa de rejeição para saber se a revisão ainda é real.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Humano no loop</strong> virou a resposta padrão para qualquer dúvida sobre agentes de IA. O agente pode errar? Coloca um humano aprovando. O jurídico ficou desconfortável? Humano aprovando. O problema é que essa resposta costuma ser desenhada como um botão de &quot;aprovar&quot; em cada ação, e um botão apertado 200 vezes por dia deixa de ser controle. Vira ritual. A pessoa aprova porque o agente quase sempre acerta, e no dia em que ele erra, ela aprova também.</p>
+<p>O mercado está descobrindo isso na prática. Uma <a href="https://venturebeat.com/orchestration/the-share-of-enterprises-trusting-ai-agents-to-make-production-changes-on-their-own-has-fallen-from-75-to-56-vb-intelligence-finds">pesquisa da VentureBeat Intelligence</a> publicada em outubro de 2026, com 140 respondentes, mostrou que a fatia de empresas com agentes em produção que esperam manter revisão humana no futuro previsível subiu de 20% em julho para 42% em agosto. Na mesma amostra, 61% de quem usa avaliação pré-produção relatou ao menos uma falha visível ao cliente depois de o agente passar nos testes internos. As empresas querem mais humano no loop. A questão é se esse humano vai decidir alguma coisa.</p>
+<h2>Por que aprovação em toda ação vira carimbo</h2>
+<p>Aprovar tudo parece o desenho mais seguro, e é o que mais falha. Três mecanismos explicam.</p>
+<p><strong>Fadiga de aprovação.</strong> Quando 98% das solicitações estão certas, o revisor aprende que aprovar é o comportamento correto. Depois de algumas semanas, ele lê o título, não o conteúdo. A revisão continua registrada no log, mas a atenção saiu dela. É o mesmo fenômeno de alarme de hospital que toca demais: ninguém mais corre.</p>
+<p><strong>Viés de automação.</strong> Pessoas tendem a aceitar o que um sistema automatizado propõe, sobretudo quando ele soa confiante e bem formatado. Um agente que escreve a justificativa com tom seguro torna a rejeição socialmente mais cara para quem revisa. A <a href="https://www.techtarget.com/searchcio/feature/Human-in-the-loop-shouldnt-rubber-stamp-decisions">matéria da TechTarget de junho de 2026</a> sobre o tema resume o diagnóstico de analistas ouvidos: revisar grande volume de saída de IA não engaja cognitivamente ninguém.</p>
+<p><strong>Revisor sem contexto.</strong> Muitas telas de aprovação mostram a ação (&quot;enviar e-mail ao cliente X&quot;, &quot;aplicar desconto de 12%&quot;) sem mostrar o porquê: que dados o agente usou, que política ele invocou, o que acontece se a ação estiver errada. Sem isso, o humano não tem como discordar com fundamento. Ele só pode confiar ou travar tudo.</p>
+<blockquote>
+<p>Uma aprovação que nunca é recusada não é controle; é um atraso com assinatura.</p>
+</blockquote>
+<h2>Onde o humano precisa entrar no loop de um agente</h2>
+<p>A pergunta útil não é &quot;o agente precisa de humano?&quot;, e sim &quot;quais ações precisam?&quot;. Dois eixos resolvem a maior parte dos casos: <strong>reversibilidade</strong> (dá para desfazer em minutos e sem custo?) e <strong>impacto</strong> (quanto custa o erro em dinheiro, cliente ou compliance?).</p>
+<p>Cruzando os dois, saem quatro faixas de tratamento:</p>
+<ol>
+<li><strong>Reversível e baixo impacto: agente age sozinho.</strong> Classificar ticket, rascunhar resposta interna, atualizar campo de status. O controle aqui é observabilidade e amostragem posterior, não aprovação prévia.</li>
+<li><strong>Reversível e alto impacto: agente age, humano revisa depois.</strong> Reagendar entrega, alterar prioridade de caso. O agente executa, a ação entra numa fila de revisão com prazo, e o humano corrige se precisar. Isso é o que alguns chamam de <em>human on the loop</em>.</li>
+<li><strong>Irreversível e baixo impacto: agente age dentro de limite fixo.</strong> Enviar uma mensagem padrão, emitir um cupom de valor pequeno. O controle é um teto codificado (valor, quantidade, frequência), não um humano.</li>
+<li><strong>Irreversível e alto impacto: humano aprova antes.</strong> Estorno acima de um valor, alteração contratual, exclusão de dados, comunicação fora do template. Só aqui a aprovação prévia faz sentido, e justamente por ser rara ela tende a ser lida.</li>
+</ol>
+<p>É a mesma lógica que usamos ao discutir <a href="/blog/agentforce-commerce-vender-sem-humano.html">quando o Agentforce Commerce pode vender sem humano no loop</a>: ticket baixo e SKU padrão toleram autonomia; exceção de preço e contrato pedem aval. O critério muda de domínio, mas a matriz se repete.</p>
+<p>Um ponto que costuma passar batido: o limite da faixa 3 só existe de verdade se o agente não tiver permissão técnica para ultrapassá-lo. Teto escrito no prompt é sugestão. Teto aplicado na credencial e no escopo da ferramenta é controle, como detalhamos ao tratar de <a href="/blog/identidade-agente-ia-credencial-propria.html">identidade própria para agente de IA em vez de login emprestado</a>.</p>
+<h2>Como desenhar uma aprovação que alguém de fato lê</h2>
+<p>Depois de decidir onde a aprovação entra, o desenho da própria aprovação define se ela funciona. A sequência que aplicamos em projetos:</p>
+<ol>
+<li><strong>Mostre a decisão, não só a ação.</strong> A tela de aprovação traz o que o agente quer fazer, os dados que usou, a regra ou política em que se baseou e o efeito se estiver errado. Se o revisor precisa abrir três sistemas para entender, ele vai aprovar sem abrir.</li>
+<li><strong>Torne a recusa barata.</strong> Recusar precisa ser tão rápido quanto aprovar, com motivo de um clique (&quot;dado desatualizado&quot;, &quot;fora da política&quot;, &quot;cliente sensível&quot;). Recusa cara vira aprovação por cansaço.</li>
+<li><strong>Limite o volume por revisor.</strong> Se um analista recebe mais aprovações por dia do que consegue ler com atenção, o desenho falhou. Uma referência prática nossa (estimativa, não benchmark de mercado): acima de 30 a 50 aprovações por pessoa por dia, a qualidade da revisão cai visivelmente.</li>
+<li><strong>Nomeie quem aprova o quê.</strong> Aprovação de estorno é do financeiro; de comunicação ao cliente, do dono do processo. Fila genérica &quot;para o time&quot; não tem dono e acumula.</li>
+<li><strong>Defina o que acontece no silêncio.</strong> Se ninguém aprova em X horas, a ação expira, escala ou segue? Para ações da faixa 4, silêncio nunca deve significar &quot;aprovado&quot;.</li>
+<li><strong>Insira casos de teste.</strong> De tempos em tempos, coloque na fila uma ação propositalmente errada e veja se ela é recusada. É a forma mais direta de saber se o revisor está lendo.</li>
+</ol>
+<h2>Taxa de rejeição: a métrica que mostra se a revisão é real</h2>
+<p>Todo fluxo com humano no loop deveria publicar um número: <strong>a taxa de rejeição ou edição</strong> das ações submetidas. Ela diz mais sobre a saúde do controle do que qualquer política escrita.</p>
+<p>Taxa perto de zero por semanas seguidas tem duas leituras possíveis. Ou o agente está tão bom naquela ação que a aprovação prévia virou desperdício e ela deve descer de faixa, ou o revisor parou de olhar. Os casos de teste do passo 6 separam uma leitura da outra. Taxa alta e estável indica o oposto: o agente não está pronto para aquela ação, e o humano está fazendo o trabalho que o agente deveria fazer.</p>
+<p>O movimento saudável é a ação descer de faixa com o tempo, com evidência. Começa na faixa 4, acumula semanas de histórico com taxa de rejeição baixa e casos de teste capturados, passa para a faixa 2 com revisão posterior por amostragem. Esse histórico é o argumento para dar mais autonomia ao agente, e ele só existe se a revisão foi medida desde o começo. É o mesmo princípio de <a href="/blog/llm-como-juiz-validar-o-avaliador.html">reservar o humano para os casos de fronteira quando um LLM avalia outro</a>: atenção humana é recurso escasso, e deve ir para onde a máquina hesita ou o erro custa caro.</p>
+<blockquote>
+<p>Autonomia de agente se ganha ação por ação, com histórico de revisão medido, nunca por decreto.</p>
+</blockquote>
+<h2>O que muda na governança do agente</h2>
+<p>Tratar humano no loop como desenho, e não como botão, tem consequência organizacional. Alguém precisa ser dono da matriz de faixas, revisá-la quando o agente ganha ferramentas novas e responder pela taxa de rejeição como responde por qualquer indicador operacional. Sem isso, a matriz congela no dia do go-live e o agente ganha permissões sem que nenhuma ação mude de faixa.</p>
+<p>O ganho é duplo. O risco cai nas ações que importam, porque a atenção humana deixa de ser diluída em centenas de aprovações triviais. E o agente entrega mais valor, porque as ações de baixo risco param de esperar numa fila que ninguém lê com atenção. O humano no loop bem desenhado decide menos vezes e decide de verdade.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Dúvidas comuns de quem está colocando agentes de IA em produção com aprovação humana.</p>
+<h2>O que é humano no loop em agentes de IA?</h2>
+<p>Humano no loop (human-in-the-loop) é o ponto do fluxo em que o agente de IA para e espera uma pessoa aprovar, corrigir ou recusar uma ação antes de executá-la. Ele é diferente de humano <em>on the loop</em>, em que o agente age e a pessoa revisa depois, com poder de corrigir. Os dois são controles válidos, para faixas de risco diferentes.</p>
+<h2>Toda ação de um agente precisa de aprovação humana?</h2>
+<p>Não, e exigir aprovação em tudo costuma reduzir a segurança em vez de aumentá-la. A aprovação prévia faz sentido para ações irreversíveis e de alto impacto; ações reversíveis ou de baixo impacto ficam melhor com limites técnicos, revisão posterior por amostragem e observabilidade. Concentrar a aprovação no que importa é o que mantém o revisor atento.</p>
+<h2>Como saber se a aprovação humana virou carimbo?</h2>
+<p>Acompanhe a taxa de rejeição ou edição das ações submetidas e insira periodicamente casos propositalmente errados na fila. Se a taxa fica perto de zero e os casos de teste passam aprovados, a revisão virou carimbo. Se os casos de teste são recusados e a taxa segue baixa, a ação pode descer de faixa e ganhar autonomia.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Como entregamos IA Aplicada na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=ai">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/ia-valor-trabalho-execucao-julgamento.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">7 dez 2026</span>
+              </div>
+              <h3>O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dez 2026</span>
+              </div>
+              <h3>Extração de documentos com LLM: a acurácia média esconde o erro caro</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

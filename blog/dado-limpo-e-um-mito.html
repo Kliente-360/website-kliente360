@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Dado limpo é um mito: convivendo com qualidade imperfeita",
   "description": "Esperar dado 100% limpo pra começar é o jeito mais elegante de nunca entregar. O que separa empresas que andam das que ficam em projeto eterno de qualidade.",
   "datePublished": "2026-01-07",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-17",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/dado-limpo-e-um-mito-pt.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-09-17">17 set 2026</time></span>
           </div>
         </div>
       </header>
@@ -242,7 +242,7 @@
 <p>Não confundir o argumento. Há casos em que limpeza upfront é necessária e vale o custo.</p>
 <p><strong>Migração de sistema.</strong> Trocar de CRM, consolidar dois ERPs após fusão, mover de planilha pra warehouse. Aqui a limpeza é parte da migração — você não quer carregar lixo histórico pro sistema novo e ressuscitar problemas mortos. Mas mesmo aqui, &quot;limpo&quot; significa <em>limpo pra esse uso</em> — registros que vão operar dali em diante, não os 15 anos de histórico que ninguém vai abrir.</p>
 <p><strong>Identidade de cliente.</strong> Quando o problema é genuinamente de identidade — &quot;esse cliente é o mesmo do outro sistema?&quot; — vale projeto sério de master data com regras de matching, deduplicação, golden record. Sem isso, todo caso de uso downstream sofre, do dashboard ao agente. Mas isso é uma exceção, não a regra. A maioria das empresas não precisa de MDM completo; precisa de regras de matching boas em 3–5 entidades críticas.</p>
-<p><strong>Regulatório.</strong> Setor financeiro, saúde, dado pessoal sensível. Aqui não tem escolha — qualidade é compliance, e compliance não negocia. Mas o escopo é estreito: os campos que o regulador olha. O resto da base segue a regra do &quot;bom o suficiente&quot;.</p>
+<p><strong>Regulatório.</strong> Setor financeiro, saúde, dado pessoal sensível. Aqui não tem escolha — qualidade é compliance, e compliance não negocia. Mas o escopo é estreito: os campos que o regulador olha. O resto da base segue a regra do &quot;bom o suficiente&quot;. É também onde <a href="/blog/dados-sinteticos-acelera-ou-engana.html">dado sintético promete acelerar teste sem tocar no dado pessoal real — mas só se o gerador for auditado contra reversão, não apenas aprovado pela métrica de privacidade padrão</a>.</p>
 <p>Fora desses três contextos, projeto de limpeza universal é quase sempre fuga da decisão de fazer.</p>
 <h2>O custo invisível de esperar</h2>
 <p>A conta que ninguém faz na reunião de governança: enquanto o projeto de limpeza roda, <em>as decisões continuam sendo tomadas</em>. Não param porque o dado está sujo. Apenas migram pro Excel paralelo do gerente, pro relatório que o estagiário monta na mão, pra intuição do diretor com 20 anos de empresa.</p>
@@ -301,28 +301,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/lakehouse-vs-warehouse.html">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">1 jul 2026</span>
+                <span class="post-date">1 dez 2026</span>
               </div>
-              <h3>Lakehouse não é silver bullet: quando warehouse simples ainda ganha</h3>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/observabilidade-de-dados.html">
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">30 jun 2026</span>
+                <span class="post-date">18 nov 2026</span>
               </div>
-              <h3>Observabilidade de dados: detectar falhas antes do stakeholder</h3>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/customer-data-platform-commodity.html">
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">24 jun 2026</span>
+                <span class="post-date">10 nov 2026</span>
               </div>
-              <h3>Customer Data Platform virou commodity — o que sobrou</h3>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -381,7 +381,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

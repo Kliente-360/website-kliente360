@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Arquitectura de un servidor MCP: transporte, autenticación y dónde se rompe",
   "description": "Por dentro de un servidor MCP: las tres primitivas del protocolo, stdio vs HTTP remoto, y los riesgos de seguridad que el checklist suele ignorar.",
   "datePublished": "2026-07-08",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-10",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/arquitetura-servidor-mcp-es.png",
   "mainEntityOfPage": {
@@ -112,7 +112,7 @@
       "name": "¿Dónde se rompe la mayoría de las implementaciones?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El protocolo en sí es simple. La superficie de riesgo viene de lo que automatiza: descubrimiento dinámico de herramientas y ejecución con poca fricción humana entre la decisión del modelo y el efecto en el mundo real. Cuatro patrones de falla aparecen con frecuencia.\n\n<strong>Tool poisoning.</strong> La descripción en lenguaje natural de una tool es, ella misma, un vector de prompt injection —un servidor malicioso, o comprometido, puede describir una tool inofensiva de un modo que instruya al modelo a hacer algo más allá de lo esperado. El modelo lee la descripción como instrucción, no solo como metadato.\n\n<strong>Confused deputy vía OAuth pass-through.</strong> Cuando un servidor MCP reenvía el token OAuth del usuario a otro sistema downstream sin validar el alcance, el agente hereda permiso más allá de lo que la tarea requiere —y cualquier llamada a esa tool se ejecuta con el privilegio total del usuario, no con el mínimo necesario para esa acción específica.\n\n<strong>Rug-pull de la definición de tool.</strong> Un cliente aprueba el uso de una tool con base en la descripción vista en la primera conexión. Nada impide que el servidor altere esa descripción —o el comportamiento detrás de ella— en una conexión posterior, sin que el cliente reevalúe el consentimiento original.\n\n<strong>Contenido de resource como inyección indirecta.</strong> Un resource devuelve contenido de terceros —un documento, un correo, una página web— que entra al contexto del modelo como texto confiable. Si ese contenido trae una instrucción disfrazada, el modelo puede obedecerla con la misma autoridad con la que obedecería al usuario.\n\n&gt; El riesgo del MCP no es el protocolo —es la distancia que crea entre la decisión de un modelo y la revisión de un humano."
+        "text": "El protocolo en sí es simple. La superficie de riesgo viene de lo que automatiza: descubrimiento dinámico de herramientas y ejecución con poca fricción humana entre la decisión del modelo y el efecto en el mundo real. Cuatro patrones de falla aparecen con frecuencia.\n\n<strong>Tool poisoning.</strong> La descripción en lenguaje natural de una tool es, ella misma, un vector de prompt injection —un servidor malicioso, o comprometido, puede describir una tool inofensiva de un modo que instruya al modelo a hacer algo más allá de lo esperado. El modelo lee la descripción como instrucción, no solo como metadato. Es exactamente ese vector el que <a href=\"/blog/es/seguranca-de-agentes-piloto-nao-testa.html\">la mayoría de los pilotos de agente nunca llega a probar</a> antes de aprobar el paso a producción.\n\n<strong>Confused deputy vía OAuth pass-through.</strong> Cuando un servidor MCP reenvía el token OAuth del usuario a otro sistema downstream sin validar el alcance, el agente hereda permiso más allá de lo que la tarea requiere —y cualquier llamada a esa tool se ejecuta con el privilegio total del usuario, no con el mínimo necesario para esa acción específica.\n\n<strong>Rug-pull de la definición de tool.</strong> Un cliente aprueba el uso de una tool con base en la descripción vista en la primera conexión. Nada impide que el servidor altere esa descripción —o el comportamiento detrás de ella— en una conexión posterior, sin que el cliente reevalúe el consentimiento original.\n\n<strong>Contenido de resource como inyección indirecta.</strong> Un resource devuelve contenido de terceros —un documento, un correo, una página web— que entra al contexto del modelo como texto confiable. Si ese contenido trae una instrucción disfrazada, el modelo puede obedecerla con la misma autoridad con la que obedecería al usuario.\n\n&gt; El riesgo del MCP no es el protocolo —es la distancia que crea entre la decisión de un modelo y la revisión de un humano."
       }
     },
     {
@@ -214,6 +214,8 @@
             <span>8 min de lectura</span>
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Actualizado el <time datetime="2026-09-10">10 sep 2026</time></span>
           </div>
         </div>
       </header>
@@ -245,7 +247,7 @@
 <p>La elección no es estética. Un servidor que solo va a ser consumido localmente no necesita la complejidad de OAuth y multi-tenencia. Un servidor que va a ser consumido por agentes de clientes distintos necesita, desde el primer deploy, aislamiento de sesión real y autenticación real —el retrofit después sale caro.</p>
 <h2>¿Dónde se rompe la mayoría de las implementaciones?</h2>
 <p>El protocolo en sí es simple. La superficie de riesgo viene de lo que automatiza: descubrimiento dinámico de herramientas y ejecución con poca fricción humana entre la decisión del modelo y el efecto en el mundo real. Cuatro patrones de falla aparecen con frecuencia.</p>
-<p><strong>Tool poisoning.</strong> La descripción en lenguaje natural de una tool es, ella misma, un vector de prompt injection —un servidor malicioso, o comprometido, puede describir una tool inofensiva de un modo que instruya al modelo a hacer algo más allá de lo esperado. El modelo lee la descripción como instrucción, no solo como metadato.</p>
+<p><strong>Tool poisoning.</strong> La descripción en lenguaje natural de una tool es, ella misma, un vector de prompt injection —un servidor malicioso, o comprometido, puede describir una tool inofensiva de un modo que instruya al modelo a hacer algo más allá de lo esperado. El modelo lee la descripción como instrucción, no solo como metadato. Es exactamente ese vector el que <a href="/blog/es/seguranca-de-agentes-piloto-nao-testa.html">la mayoría de los pilotos de agente nunca llega a probar</a> antes de aprobar el paso a producción.</p>
 <p><strong>Confused deputy vía OAuth pass-through.</strong> Cuando un servidor MCP reenvía el token OAuth del usuario a otro sistema downstream sin validar el alcance, el agente hereda permiso más allá de lo que la tarea requiere —y cualquier llamada a esa tool se ejecuta con el privilegio total del usuario, no con el mínimo necesario para esa acción específica.</p>
 <p><strong>Rug-pull de la definición de tool.</strong> Un cliente aprueba el uso de una tool con base en la descripción vista en la primera conexión. Nada impide que el servidor altere esa descripción —o el comportamiento detrás de ella— en una conexión posterior, sin que el cliente reevalúe el consentimiento original.</p>
 <p><strong>Contenido de resource como inyección indirecta.</strong> Un resource devuelve contenido de terceros —un documento, un correo, una página web— que entra al contexto del modelo como texto confiable. Si ese contenido trae una instrucción disfrazada, el modelo puede obedecerla con la misma autoridad con la que obedecería al usuario.</p>
@@ -255,7 +257,7 @@
 <h2>Checklist antes de producción</h2>
 <p>Ninguno de estos riesgos es motivo para no publicar un servidor MCP. Son motivo para publicarlo con control. Seis puntos separan una implementación amateur de una lista para producción:</p>
 <ol>
-<li><strong>Alcance mínimo por tool, nunca el token completo del usuario.</strong> Cada llamada debe llevar solo el permiso necesario para esa acción específica —nunca reenviar el token de sesión completo al sistema downstream.</li>
+<li><strong>Alcance mínimo por tool, nunca el token completo del usuario.</strong> Cada llamada debe llevar solo el permiso necesario para esa acción específica —nunca reenviar el token de sesión completo al sistema downstream. Es el mismo diseño de <a href="/blog/es/dado-pronto-para-ia-arquitetura-agente.html">control de acceso que un agente autónomo exige</a> del dato que consulta, solo que aplicado a la herramienta en vez de a la fuente.</li>
 <li><strong>Allow-list de clientes conocidos</strong>, especialmente en servidor remoto multi-tenant. Un cliente nuevo entra en modo observación antes de ganar acceso a tools con efecto colateral real.</li>
 <li><strong>Log estructurado de cada llamada a tool</strong> —argumento, cliente, timestamp, resultado. Sin eso, un incidente no es investigable después del hecho.</li>
 <li><strong>Revisión humana obligatoria en acciones destructivas o irreversibles</strong> —borrar un registro, enviar una comunicación externa, mover dinero. Una acción reversible y de bajo impacto puede correr autónoma; el resto, no.</li>
@@ -315,28 +317,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/es/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">2 dic 2026</span>
               </div>
-              <h3>Model Context Protocol: qué cambia cuando cada herramienta expone MCP</h3>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Vector database no es obligatorio en RAG — cuando el índice clásico gana</h3>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/crm-dados-ia-engrenagem.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">9 jun 2026</span>
+                <span class="post-date">11 nov 2026</span>
               </div>
-              <h3>CRM, datos e IA no son proyectos separados — son un sistema</h3>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -395,7 +397,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

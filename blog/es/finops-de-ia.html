@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "FinOps de IA: cómo cobrar inferencia de LLM al cliente interno sin pelear con TI",
   "description": "Inferencia de LLM tiene costo variable y atribución difusa. Sin modelo de cobro, se vuelve factura de TI a fin de mes. Cuatro modelos de FinOps de IA que funcionan.",
   "datePublished": "2026-05-24",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-08-13",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/finops-de-ia-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-08-13">13 ago 2026</time></span>
           </div>
         </div>
       </header>
@@ -232,9 +232,9 @@
 <h2>Cuatro modelos de FinOps de IA</h2>
 <p>Cuatro arquitecturas de cobro interno que vimos funcionar. Cada una es trade-off entre simplicidad contable y precisión de atribución.</p>
 <p><strong>Modelo 1 — Pool central con showback.</strong> La factura sigue llegando a TI, pero todos los meses un reporte muestra cuánto consumió cada equipo (tokens, llamadas, costo en USD). No hay débito real, pero hay visibilidad. Funciona como puente: crea conciencia sin crear proceso financiero nuevo. Limitación: showback sin chargeback raramente cambia comportamiento — es información sin consecuencia.</p>
-<p><strong>Modelo 2 — Chargeback proporcional basado en volumen.</strong> Costo total del mes se divide entre equipos proporcionalmente al volumen de tokens consumido. Fácil de implementar (sólo necesita logs con tag de team) y da señal real. Limitación: equipo que usa modelo caro (GPT-4o, Claude Opus) paga lo mismo por-token que equipo que usa modelo barato (GPT-4o-mini, Haiku). No premia la elección de modelo eficiente.</p>
+<p><strong>Modelo 2 — Chargeback proporcional basado en volumen.</strong> Costo total del mes se divide entre equipos proporcionalmente al volumen de tokens consumido. Fácil de implementar (sólo necesita logs con tag de team) y da señal real. Limitación: equipo que usa modelo caro (GPT-4o, Claude Opus) paga lo mismo por-token que equipo que usa modelo barato (GPT-4o-mini, Haiku). No premia la elección de modelo eficiente. Ese es exactamente el incentivo que falta para adoptar <a href="/blog/es/slm-pipeline-de-agentes.html">SLM como default en el pipeline de agentes</a> — sin señal de costo diferenciada por modelo, el equipo no tiene motivo para cambiar tarea repetitiva por el modelo pequeño que costaría 10 a 30x menos.</p>
 <p><strong>Modelo 3 — Chargeback por costo real, con markup.</strong> Cada llamada se loguea con modelo, input tokens, output tokens, y costo calculado en USD. El equipo es debitado por el costo real + markup de 10–20% para cubrir infra y gobierno (gateway, observabilidad, vault de claves). Es el modelo más justo y más caro de operar — exige gateway de inferencia centralizado con billing por requisición. Cuando funciona, premia al equipo que elige el modelo correcto, optimiza prompts y usa cache.</p>
-<p><strong>Modelo 4 — Budget asignado upfront por caso de uso.</strong> Cada caso de uso aprobado recibe budget mensual de inferencia (ej.: USD 2.000/mes para el agente de atención, USD 800/mes para el asistente interno de ventas). Equipo consume libremente dentro del límite; superó, necesita aprobación o throttle automático. Funciona bien en empresas con cultura fuerte de presupuesto por iniciativa. Limitación: budget mal calibrado se vuelve o freno al crecimiento o cheque en blanco.</p>
+<p><strong>Modelo 4 — Budget asignado upfront por caso de uso.</strong> Cada caso de uso aprobado recibe budget mensual de inferencia (ej.: USD 2.000/mes para el agente de atención, USD 800/mes para el asistente interno de ventas). Equipo consume libremente dentro del límite; superó, necesita aprobación o throttle automático. Funciona bien en empresas con cultura fuerte de presupuesto por iniciativa. Limitación: budget mal calibrado se vuelve o freno al crecimiento o cheque en blanco. Es la misma lógica presupuestaria que sostiene a un <a href="/blog/es/dono-do-agente-cargo-2026.html">dueño de agente con autoridad real</a> — sin presupuesto nombrado por caso de uso, el nombramiento se vuelve cargo decorativo.</p>
 <h2>Cómo elegir entre los cuatro</h2>
 <p>La elección no es estética. Depende de tres variables.</p>
 <p><strong>Madurez de la operación de IA.</strong> Empresa con 1–3 casos de uso en producción y factura &lt; USD 10k/mes: modelo 1 (showback) es suficiente. Por arriba de eso, showback se vuelve teatro. Empresa con 10+ casos de uso o factura &gt; USD 50k/mes necesita modelo 3 (costo real) o 4 (budget) — caso contrario, la distorsión compensatoria crece.</p>
@@ -302,28 +302,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/es/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">2 dic 2026</span>
               </div>
-              <h3>Arquitectura de un servidor MCP: transporte, autenticación y dónde se rompe</h3>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Model Context Protocol: qué cambia cuando cada herramienta expone MCP</h3>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">11 nov 2026</span>
               </div>
-              <h3>Vector database no es obligatorio en RAG — cuando el índice clásico gana</h3>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -382,7 +382,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

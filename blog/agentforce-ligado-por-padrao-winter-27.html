@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Agentforce ligado por padrão: o que o admin precisa decidir no Winter &#39;27 | Kliente 360</title>
+  <meta name="description" content="No Winter &#39;27 a Salesforce liga o Agentforce sozinha nas edições elegíveis. Nenhum agente roda, mas quem pode construir um passa a ser decisão sua." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/agentforce-ligado-por-padrao-winter-27.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/agentforce-ligado-por-padrao-winter-27.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/agentforce-ligado-por-padrao-winter-27.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/agentforce-ligado-por-padrao-winter-27.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/agentforce-ligado-por-padrao-winter-27.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Agentforce ligado por padrão: o que o admin precisa decidir no Winter &#39;27 | Kliente 360" />
+  <meta property="og:description" content="No Winter &#39;27 a Salesforce liga o Agentforce sozinha nas edições elegíveis. Nenhum agente roda, mas quem pode construir um passa a ser decisão sua." />
+  <meta property="og:url" content="https://kliente360.com/blog/agentforce-ligado-por-padrao-winter-27.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/agentforce-ligado-por-padrao-winter-27-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-06" />
+  <meta property="article:section" content="Salesforce" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agentforce ligado por padrão: o que o admin precisa decidir no Winter &#39;27 | Kliente 360" />
+  <meta name="twitter:description" content="No Winter &#39;27 a Salesforce liga o Agentforce sozinha nas edições elegíveis. Nenhum agente roda, mas quem pode construir um passa a ser decisão sua." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Agentforce ligado por padrão: o que o admin precisa decidir no Winter '27",
+  "description": "No Winter '27 a Salesforce liga o Agentforce sozinha nas edições elegíveis. Nenhum agente roda, mas quem pode construir um passa a ser decisão sua.",
+  "datePublished": "2026-10-06",
+  "dateModified": "2026-10-06",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/agentforce-ligado-por-padrao-winter-27-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/agentforce-ligado-por-padrao-winter-27.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Salesforce",
+  "keywords": [
+    "Agentforce Winter '27",
+    "auto-habilitação Agentforce",
+    "Manage AI Agents",
+    "governança Salesforce",
+    "Salesforce release",
+    "Agentforce admin"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salesforce",
+      "item": "https://kliente360.com/pilares/salesforce/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Agentforce ligado por padrão: o que o admin precisa decidir no Winter '27",
+      "item": "https://kliente360.com/blog/agentforce-ligado-por-padrao-winter-27.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Agentforce vai ser cobrado só porque foi ligado automaticamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A Salesforce afirma que a auto-habilitação não tem custo adicional e não altera os contratos de cobrança existentes. O consumo começa quando um agente é construído, ativado e executa trabalho, como resolver um caso ou qualificar um lead. Por isso o ponto de atenção não é a habilitação em si, mas quem consegue ativar um agente e se há alguém acompanhando o consumo de crédito."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dá para desligar o Agentforce depois da auto-habilitação?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A configuração de Einstein, na página de Setup, continua funcionando como interruptor mestre e desativa a plataforma inteira. Em geral é mais útil manter a plataforma ligada e restringir a permissão Manage AI Agents, que controla quem pode construir agentes, mas a opção de desligar existe e pode ser a escolha certa enquanto a empresa define sua política."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Preciso fazer algo antes da janela de upgrade do Winter '27?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Precisa, e pouca coisa: confirmar a data da sua org no Salesforce Trust, revisar quem tem a permissão Manage AI Agents, conferir a segurança em nível de campo dos dados sensíveis e testar a release no sandbox de preview. Nenhum desses passos exige projeto, mas todos são mais baratos antes da janela do que depois que alguém já construiu o primeiro agente."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="sf" data-pagefind-body data-pagefind-filter="pillar:sf">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 01 · Salesforce</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Agentforce ligado por padrão: o que o admin precisa decidir no Winter &#39;27</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-06">6 out 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Auto-habilitação do Agentforce é a mudança do Winter &#39;27 em que a Salesforce ativa a plataforma de agentes por padrão nas edições Enterprise, Performance, Unlimited e Agentforce 1, sem ação do administrador e sem custo adicional. Ligar a plataforma não coloca nenhum agente em operação nem gera consumo: o que muda é que quem tiver a permissão Manage AI Agents passa a poder construir agentes sobre os dados da org. A decisão que sobra pro admin é de governança — quem constrói, sobre quais dados e com qual dono — e ela precisa ser tomada antes da janela de upgrade, não depois.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Agentforce</strong> deixou de ser algo que o administrador liga. Na release Winter &#39;27, a Salesforce habilita a plataforma de agentes sozinha nas orgs elegíveis, e o interruptor correspondente sai do Setup. Para quem administra uma org Enterprise, Performance, Unlimited ou Agentforce 1, a pergunta deixou de ser &quot;vamos adotar?&quot; e virou &quot;quem pode construir um agente a partir de agora?&quot;.</p>
+<p>O assunto gerou mais ruído do que a mudança merece, nos dois sentidos. Há quem trate como o início da IA descontrolada na org, e há quem diga que não muda nada. Nenhuma das duas leituras está certa. A mudança é pequena na técnica e grande na governança, porque tira da frente o último ponto em que alguém precisava decidir de propósito.</p>
+<h2>O que a auto-habilitação liga — e o que deixa desligado</h2>
+<p>A Salesforce vem aplicando a mudança de forma gradual desde o início de setembro de 2026, com as ondas de produção do Winter &#39;27 indo até meados de outubro. A data da sua org está na aba de manutenção do Salesforce Trust, não numa lista pública. Segundo a cobertura da <a href="https://www.salesforceben.com/salesforce-to-auto-enable-agentforce-in-winter-27-what-that-means-for-you/">Salesforce Ben</a> e de parceiros que testaram o preview, o que acontece e o que não acontece é bem delimitado:</p>
+<ol>
+<li><strong>Liga:</strong> a plataforma Agentforce fica disponível, e o Agentforce Builder abre para quem já tem permissão de construir, em orgs onde a IA generativa da Einstein já estava ativa.</li>
+<li><strong>Não liga nenhum agente:</strong> cada agente continua inativo até alguém construí-lo e ativá-lo. Nenhum agente passa a responder cliente sozinho.</li>
+<li><strong>Não ativa canais:</strong> nada é publicado em chat, WhatsApp ou e-mail por causa da mudança.</li>
+<li><strong>Não altera permissões de usuário nem cobrança:</strong> a Salesforce afirma que a habilitação não tem custo adicional. O consumo começa quando um agente de fato executa trabalho.</li>
+</ol>
+<p>Tudo isso é verdade e tranquilizador. O que a lista não diz é que o gargalo de adoção sai de lugar. Antes, &quot;nunca ligamos&quot; funcionava como política informal de governança. Agora essa política deixa de existir sem que ninguém a tenha revogado.</p>
+<blockquote>
+<p>Quando a plataforma vem ligada por padrão, a ausência de decisão vira uma decisão — tomada pela Salesforce, não por você.</p>
+</blockquote>
+<h2>Onde a decisão passa a morar</h2>
+<p>Com o interruptor fora do caminho, o controle real se distribui em três camadas, e é nelas que um administrador deve olhar:</p>
+<p><strong>O interruptor mestre.</strong> A configuração de Einstein, na página de Setup correspondente, continua desligando a plataforma inteira. Para a maioria das empresas, desligar tudo não é a resposta certa, mas vale saber que a saída existe e que ela é deliberada.</p>
+<p><strong>A permissão Manage AI Agents.</strong> Ela define quem, além dos administradores, pode construir agentes. É a camada mais importante e a mais negligenciada: em muita org, permissões criadas em ciclos anteriores foram distribuídas por perfil sem revisão. Quem a tem pode montar um agente que lê e age sobre os dados que o próprio usuário enxerga.</p>
+<p><strong>A ativação, agente por agente.</strong> Nenhum agente funciona sem ser ativado, e é aí que a governança de verdade acontece, porque cada ativação é um evento que pode exigir aprovação, dono e critério de aceite.</p>
+<p>Há um quarto ponto fácil de esquecer: o agente padrão que acompanha a plataforma. Convém abrir e conferir o estado dele antes da janela, em vez de descobrir depois.</p>
+<h2>A lista de seis itens para antes da janela de upgrade</h2>
+<p>Consultorias e parceiros publicaram checklists parecidos nas últimas semanas. A versão que usamos com clientes cabe em seis passos, na ordem em que costumam render mais:</p>
+<ol>
+<li><strong>Descubra a data real da sua org</strong> no Salesforce Trust e trate essa data como prazo de governança, não de TI.</li>
+<li><strong>Revise quem tem Manage AI Agents</strong> e reduza a lista a quem você aceitaria ver construindo um agente em produção. Se ninguém tem esse perfil hoje, a resposta é uma só pessoa nomeada, não &quot;o time de admins&quot;.</li>
+<li><strong>Decida sua posição, por escrito:</strong> &quot;ligamos e controlamos pela permissão&quot; ou &quot;mantemos desligado até existir um primeiro caso de uso&quot;. As duas são defensáveis; a indefinição não.</li>
+<li><strong>Reabra a segurança em nível de campo</strong> dos campos sensíveis. Um agente herda o acesso de quem o constrói e do contexto em que roda, então um campo de CPF ou de margem que &quot;ninguém olhava&quot; passa a ter um leitor automático.</li>
+<li><strong>Teste no sandbox de preview</strong> o que mudou, incluindo as outras atualizações obrigatórias da release que não têm nada a ver com IA, como a nova exigência de permissão para autenticação via SOAP em usuários de integração.</li>
+<li><strong>Escolha o primeiro caso de uso com dono nomeado</strong> antes que alguém escolha por conta própria. Um agente sem dono é o ponto de partida do que descrevemos em <a href="/blog/dono-do-agente-cargo-2026.html">dono do agente</a>.</li>
+</ol>
+<h2>O custo que a mudança não mostra</h2>
+<p>A afirmação de que ligar não custa nada é correta e incompleta. Habilitar não gera consumo, mas o consumo de Agentforce existe e a conta cresce com o uso, não com a licença. Empresas que já têm <a href="/blog/salesforce-foundations-o-que-cobre-de-verdade.html">Salesforce Foundations e acesso gratuito a parte do Agentforce</a> sabem como o crédito inicial some rápido, e a <a href="/blog/agentforce-pricing-seis-modelos.html">diversidade de modelos de preço do Agentforce</a> torna difícil prever o gasto de um agente que ninguém planejou.</p>
+<p>O risco concreto da auto-habilitação não é a fatura de outubro. É um administrador entusiasmado, ou um parceiro de implantação com acesso, construindo um agente de teste que fica ativo, consumindo crédito e lendo dados, sem que o orçamento ou a segurança tenham sido consultados. Pelo mesmo motivo, vale monitorar o consumo de crédito de IA já no primeiro mês, mesmo que a expectativa seja zero.</p>
+<h2>Decisão boa não precisa ser rápida, precisa ser consciente</h2>
+<p>Nada aqui pede pânico, e nada pede ignorar. Em empresas médias, o que funciona é tratar o Winter &#39;27 como um prazo para uma conversa curta e específica entre TI, segurança e a área dona do processo, e sair dela com três respostas: quem constrói, sobre quais dados e quem responde pelo resultado. Uma hora de reunião e uma revisão de permissões evitam a maior parte dos problemas que a mudança poderia trazer.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>As dúvidas mais comuns de quem está se preparando para a auto-habilitação do Agentforce.</p>
+<h2>O Agentforce vai ser cobrado só porque foi ligado automaticamente?</h2>
+<p>Não. A Salesforce afirma que a auto-habilitação não tem custo adicional e não altera os contratos de cobrança existentes. O consumo começa quando um agente é construído, ativado e executa trabalho, como resolver um caso ou qualificar um lead. Por isso o ponto de atenção não é a habilitação em si, mas quem consegue ativar um agente e se há alguém acompanhando o consumo de crédito.</p>
+<h2>Dá para desligar o Agentforce depois da auto-habilitação?</h2>
+<p>Sim. A configuração de Einstein, na página de Setup, continua funcionando como interruptor mestre e desativa a plataforma inteira. Em geral é mais útil manter a plataforma ligada e restringir a permissão Manage AI Agents, que controla quem pode construir agentes, mas a opção de desligar existe e pode ser a escolha certa enquanto a empresa define sua política.</p>
+<h2>Preciso fazer algo antes da janela de upgrade do Winter &#39;27?</h2>
+<p>Precisa, e pouca coisa: confirmar a data da sua org no Salesforce Trust, revisar quem tem a permissão Manage AI Agents, conferir a segurança em nível de campo dos dados sensíveis e testar a release no sandbox de preview. Nenhum desses passos exige projeto, mas todos são mais baratos antes da janela do que depois que alguém já construiu o primeiro agente.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="sf" href="/pilares/salesforce/">
+              <div class="explore-kind">Pilar · Salesforce</div>
+              <p>Como entregamos Salesforce na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=sf">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="sf" href="/blog/migrar-salesforce-cpq-revenue-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">25 nov 2026</span>
+              </div>
+              <h3>Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/seguranca-connected-apps-salesforce.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">17 nov 2026</span>
+              </div>
+              <h3>Connected apps no Salesforce: o token OAuth esquecido é a porta aberta</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/dreamforce-2026-agentforce-ga-beta-piloto.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">4 nov 2026</span>
+              </div>
+              <h3>Dreamforce 2026: o que é GA, beta e piloto no Agentforce</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Data Governance as Code: the End of the Manual Compliance Checklist | Kliente 360</title>
+  <meta name="description" content="A compliance checklist reviewed once a quarter can&#39;t keep up with a pipeline that changes daily — DataGovOps automates the audit trail." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/governanca-dados-como-codigo.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/governanca-dados-como-codigo.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/governanca-dados-como-codigo.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/governanca-dados-como-codigo.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/governanca-dados-como-codigo.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Data Governance as Code: the End of the Manual Compliance Checklist | Kliente 360" />
+  <meta property="og:description" content="A compliance checklist reviewed once a quarter can&#39;t keep up with a pipeline that changes daily — DataGovOps automates the audit trail." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/governanca-dados-como-codigo.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/governanca-dados-como-codigo-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-08-18" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data Governance as Code: the End of the Manual Compliance Checklist | Kliente 360" />
+  <meta name="twitter:description" content="A compliance checklist reviewed once a quarter can&#39;t keep up with a pipeline that changes daily — DataGovOps automates the audit trail." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Data Governance as Code: the End of the Manual Compliance Checklist",
+  "description": "A compliance checklist reviewed once a quarter can't keep up with a pipeline that changes daily — DataGovOps automates the audit trail.",
+  "datePublished": "2026-08-18",
+  "dateModified": "2026-09-10",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/governanca-dados-como-codigo-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/governanca-dados-como-codigo.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "data governance as code",
+    "DataGovOps",
+    "automated lineage",
+    "audit trail",
+    "data compliance",
+    "zero-trust data governance"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Data Governance as Code: the End of the Manual Compliance Checklist",
+      "item": "https://kliente360.com/blog/en/governanca-dados-como-codigo.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is data governance as code (DataGovOps)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Data governance as code is the practice of turning compliance rules, quality tests, and audit trails into automation executed inside the data pipeline itself, instead of a manual process with meetings, checklists, and committee sign-off. The term DataGovOps, popularized by DataKitchen, describes specifically this application of DataOps discipline to governance: the rule becomes versioned code, tested and executed on every run, and the result — including lineage and compliance evidence — is generated automatically as a byproduct of execution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does governance as code replace the governance team or committee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It changes what the team does, not whether it exists. Instead of gathering evidence by hand and reviewing a checklist once a quarter, the governance team shifts to defining the rule that becomes an automated test, deciding what counts as a critical violation versus a warning, and investigating what the automation flags. The committee still decides policy; what disappears is the manual work of proving, under pressure, that the policy was followed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this only make sense for large companies with data at scale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily, but the payoff grows with volume. A small company with few pipelines and infrequent change feels less pain from a manual checklist — the gap between what the checklist describes and what&#39;s running is small because the system changes little. The pain shows up when the number of sources, models, and agents querying data grows faster than the governance team can track manually — the point every company, regardless of size, eventually reaches sooner or later."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Data Governance as Code: the End of the Manual Compliance Checklist</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-08-18">18 Aug 2026</time>
+            <span class="sep">·</span>
+            <span>8 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Updated <time datetime="2026-09-10">10 Sep 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Data governance as code (DataGovOps) is the practice of turning compliance rules, quality tests, and audit trails into automation that runs inside the data pipeline itself, instead of a manual checklist reviewed by committee every quarter. Lineage and the audit trail become a side effect of every pipeline run — not a report produced under pressure when an auditor asks for evidence. Gartner projects that by 2028 half of organizations will adopt a zero-trust posture for data governance because of the growth of unverified AI-generated data, which makes periodic checklists insufficient by definition. The question that decides adoption isn&#39;t whether the company has a governance committee — it&#39;s whether it can prove, in seconds, what happened to any piece of data at any moment.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Every data</strong> compliance audit follows the same script: someone exports a controls spreadsheet, gathers evidence by hand, screenshots a configuration, and hands over a signed checklist — describing the pipeline from three months ago. The audited system has already changed ten times since then: a new source connected, a model republished, an agent querying a table that didn&#39;t exist at the last round. The checklist accurately describes a system that no longer exists.</p>
+<p>That mismatch isn&#39;t a discipline failure by the governance team — it&#39;s the wrong architecture for the problem. A quarterly checklist works when the system changes once a quarter. A modern data pipeline changes every day, and treating governance as a periodic event reviewed by committee applies the cadence of a static system to an environment that never stands still.</p>
+<h2>The symptom: the compliance checklist always arrives late</h2>
+<p>The pattern repeats in any company that has gone through a real data audit: the auditor asks for the lineage of a specific table — where it came from, who touched it, what transformation it went through — and the answer depends on someone remembering, or digging through an outdated document. A survey by the State of Context Management Report 2026 found that 53% of companies face compliance problems frequently or very frequently due to lack of data provenance — not for lack of a written rule, but for lack of an automatic trail of who generated what.</p>
+<p>The most common diagnostic mistake is assuming the problem is an outdated checklist. The problem is the format: a checklist is a static artifact produced by a manual process, and a manual process doesn&#39;t scale alongside a pipeline that ships change every day. The faster the data changes, the wider the gap between what the checklist describes and what&#39;s actually running — and that gap is where compliance risk lives.</p>
+<p><a href="/blog/en/observabilidade-de-dados.html">The five axes of data observability already include lineage as its own category</a> — not by accident: knowing the data is correct and knowing where it came from are two faces of the same problem. A company that instruments observability without treating lineage as an automatic output of the pipeline itself solves the wrong half of the problem — it detects the deviation but still lacks an audit trail ready for when the auditor asks.</p>
+<h2>What data governance as code is — and what it replaces</h2>
+<p>Data governance as code, a term popularized by DataKitchen under the name DataGovOps, is the practice of turning compliance rules into automated tests inside the pipeline itself — instead of meetings, checklists, manual sign-off, and recurring follow-up. The business rule that today lives in a committee&#39;s meeting minutes or a controls spreadsheet moves into versioned code, executed on every pipeline run, with the result logged automatically.</p>
+<p>In practice, that means statistical process control tests, source-to-destination balance checks, business rule validation, and schema tests running alongside the pipeline&#39;s normal execution — not as a separate audit step. Every run already produces, as a byproduct, the artifact that documents what happened: what ran, when, with what result, against which version of the data.</p>
+<p>The mindset shift is the same one <a href="/blog/en/data-contracts.html">data contracts already applied at the schema level</a>: taking discipline out of someone&#39;s head and putting it into code that is executed, versioned, and tested like any other engineering artifact. A data contract guarantees the schema doesn&#39;t change without notice; governance as code guarantees that the compliance rule and the compliance evidence don&#39;t depend on someone remembering to generate the report before the auditor asks.</p>
+<blockquote>
+<p>A checklist audits what already happened. A pipeline as code audits what&#39;s happening right now.</p>
+</blockquote>
+<h2>The audit trail isn&#39;t a report — it&#39;s a side effect of the pipeline</h2>
+<p>The easiest practical difference to feel is where the audit trail is born. In the checklist model, the trail is produced on demand: someone receives the auditor&#39;s request and assembles the evidence retroactively, hoping to remember the right details. In the governance-as-code model, the trail already exists before any request — it&#39;s generated automatically on every run, as a structured log of test, result, and decision.</p>
+<p>That shift explains why adoption of data observability platforms jumped from under 20% of companies with distributed architectures in 2024 to a projected 50% in 2026. It isn&#39;t tool fashion — it&#39;s recognition that a manual checklist doesn&#39;t survive the volume and pace of change in production data. When lineage and the trail are an automatic artifact of execution, the question &quot;what happened to this data in March&quot; has an answer in seconds, queryable, not a memory reconstruction from whoever was on the team back then.</p>
+<blockquote>
+<p>An audit trail shouldn&#39;t be born when the auditor asks — it should already exist before the question.</p>
+</blockquote>
+<p>The gain isn&#39;t just faster response to external audits. The same trail that would serve an auditor also serves to debug an incident when something goes wrong — a wrong number in an executive report, an agent querying stale data. Governance as code solves two problems with the same infrastructure, where before there were two separate processes.</p>
+<h2>Why zero-trust changes the bar by 2028</h2>
+<p>The pressure to automate governance doesn&#39;t come only from traditional auditing. In January 2026, Gartner projected that by 2028 half of organizations will adopt a zero-trust posture for data governance, driven by the growth of AI-generated data mixed with human-generated data with no simple way to tell one from the other. The firm&#39;s recommendation includes appointing a formal AI governance leader, working alongside the data team to make sure systems and data are ready to handle synthetic content at scale. That&#39;s the same structural question behind <a href="/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html">the debate over whether that AI governance deserves its own program or should live inside data governance</a>, already open at the Gartner Data &amp; Analytics Summit 2026.</p>
+<p>Zero-trust in data means not automatically assuming a record is trustworthy just because it&#39;s in the right table — it means authenticating and verifying the source before treating the data as fact. That standard is incompatible with a quarterly checklist by definition: zero-trust verification needs to happen on every query, not on every audit. Only automation embedded in the pipeline can run at that cadence without growing the governance team proportionally to the volume of data.</p>
+<p>In Brazil, that bar already has a concrete regulatory component. <a href="/blog/en/anpd-fiscalizacao-ia-brasil.html">ANPD named human review of automated decisions as one of its priority enforcement axes for 2026–2027</a>, and meeting that requirement defensibly depends on proving, with a logged trail, that the review happened — not on declaring in internal policy that it should have happened. A company that already treats the audit trail as an automatic side effect of the pipeline arrives at that enforcement with evidence ready; a company that treats it as a report produced under pressure risks not being able to reconstruct what it did.</p>
+<h2>Five questions to know if your governance should already be code</h2>
+<p>None of the five, alone, forces the migration — but answering &quot;I don&#39;t know&quot; to two or more is a sign the cost of staying manual is rising faster than it looks.</p>
+<ol>
+<li><strong>How long does it take to reconstruct the lineage of a specific table today?</strong> If the answer involves asking the right person instead of querying a system, the trail doesn&#39;t exist reliably — it exists as luck of having the right person available.</li>
+<li><strong>Is the compliance rule in versioned code, or in a policy document reviewed once a year?</strong> A rule in a document doesn&#39;t execute; a rule in code runs on every pipeline and fails visibly when violated.</li>
+<li><strong>How many people would the governance team need to hire if the data volume doubled?</strong> If the answer is proportional to volume, the model is manual disguised as process — real automation doesn&#39;t scale linearly with data size.</li>
+<li><strong>Does an AI agent already query data that flows through your pipeline today?</strong> If so, Gartner&#39;s zero-trust bar already applies to your operation, whether or not you&#39;ve formalized it.</li>
+<li><strong>Has an auditor already asked for evidence your company couldn&#39;t produce in time?</strong> That&#39;s the most expensive symptom — and the easiest to eliminate, because the fix isn&#39;t more discipline, it&#39;s changing where the evidence is generated.</li>
+</ol>
+<h2>The checklist becomes a test — not less rigor</h2>
+<p>The most common objection to this shift is that automating governance softens control — trades a serious meeting for a script nobody reviews. It&#39;s the opposite: a checklist reviewed once a quarter covers one instant and pretends it represents the next ninety days. An automated test that runs on every execution covers every execution, not a sample.</p>
+<p>The migration doesn&#39;t eliminate the governance team&#39;s role — it changes what the team does. Instead of gathering evidence by hand, the team defines the rule that becomes a test, decides what counts as a critical violation versus a warning, and investigates what the automation flags. That&#39;s higher-level work, not less work.</p>
+<h2>Questions that keep coming back</h2>
+<p>To close, the most common questions about data governance as code.</p>
+<h2>What is data governance as code (DataGovOps)?</h2>
+<p>Data governance as code is the practice of turning compliance rules, quality tests, and audit trails into automation executed inside the data pipeline itself, instead of a manual process with meetings, checklists, and committee sign-off. The term DataGovOps, popularized by DataKitchen, describes specifically this application of DataOps discipline to governance: the rule becomes versioned code, tested and executed on every run, and the result — including lineage and compliance evidence — is generated automatically as a byproduct of execution.</p>
+<h2>Does governance as code replace the governance team or committee?</h2>
+<p>No. It changes what the team does, not whether it exists. Instead of gathering evidence by hand and reviewing a checklist once a quarter, the governance team shifts to defining the rule that becomes an automated test, deciding what counts as a critical violation versus a warning, and investigating what the automation flags. The committee still decides policy; what disappears is the manual work of proving, under pressure, that the policy was followed.</p>
+<h2>Does this only make sense for large companies with data at scale?</h2>
+<p>Not necessarily, but the payoff grows with volume. A small company with few pipelines and infrequent change feels less pain from a manual checklist — the gap between what the checklist describes and what&#39;s running is small because the system changes little. The pain shows up when the number of sources, models, and agents querying data grows faster than the governance team can track manually — the point every company, regardless of size, eventually reaches sooner or later.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Real inference cost: how to avoid the end-of-month USD surprise",
   "description": "POC cost USD 200/month. Production hit USD 18,000 in the third month. The difference rarely is volume — it's architecture nobody calibrated.",
   "datePublished": "2026-03-24",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-07-30",
   "inLanguage": "en-US",
   "image": "https://kliente360.com/assets/img/og/custos-reais-de-inferencia-en.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>By Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Updated <time datetime="2026-07-08">8 Jul 2026</time></span>
+            <span>Updated <time datetime="2026-07-30">30 Jul 2026</time></span>
           </div>
         </div>
       </header>
@@ -238,7 +238,7 @@
 <p>The controls separating projects that scale economically from projects that bleed. They don&#39;t require new tools — they require architectural discipline from the start.</p>
 <ol>
 <li><strong>Context size under hard rule.</strong> Every input token costs. Serious systems calibrate: fixed context (system prompt) ≤ 500 tokens, dynamic context (RAG, history) ≤ 2,000 tokens, with explicit truncation. Without truncation, context grows to the model limit, and the bill does too.</li>
-<li><strong>Model choice by use case, not global.</strong> Using GPT-4o or Claude Sonnet to classify intent is waste. For complex response generation, worth it. For short summarization, a mid-tier model (Haiku, GPT-4o mini) delivers 90% of the quality at 10% of the price. Systems using the same model for everything pay 5–10× more than systems with routing.</li>
+<li><strong>Model choice by use case, not global.</strong> Using GPT-4o or Claude Sonnet to classify intent is waste. For complex response generation, worth it. For short summarization, a mid-tier model (Haiku, GPT-4o mini) delivers 90% of the quality at 10% of the price. Systems using the same model for everything pay 5–10× more than systems with routing. Taken to the extreme, that routing is <a href="/blog/en/slm-pipeline-de-agentes.html">SLM as the default in an agent pipeline</a>: reserve the frontier model for tasks that need generalization and use a small model — 10 to 30x cheaper — for everything repetitive.</li>
 <li><strong>Aggressive caching where applicable.</strong> Prompt cache (Anthropic, OpenAI) cuts input cost by 90% for repeated context. RAG cached for frequent questions eliminates the LLM call entirely. Implementing caching before production is 2 weeks of work that pays back 50% of the bill.</li>
 <li><strong>Batching in async workflows.</strong> Batch API (Anthropic, OpenAI) charges half. Workflows that don&#39;t need real time (nightly reports, queue classification, log summarization) should use batch — automatic 50% savings. Almost nobody uses it because they &quot;forget to implement&quot;.</li>
 <li><strong>Smart retry protocol.</strong> Blind retry on failure doubles cost. Smart retry (only on transient failure, with backoff, with attempt limit) controls. Combined with <a href="/blog/en/avaliacao-de-agentes.html">rigorous quality eval to detect when retry pays</a>, separates controlled cost from a silently exploding bill.</li>
@@ -315,28 +315,28 @@
         <div class="container">
           <h2>Further reading</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/en/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">8 Jul 2026</span>
+                <span class="post-date">2 Dec 2026</span>
               </div>
-              <h3>Architecture of an MCP server: transport, authentication, and where it breaks</h3>
+              <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">7 Jul 2026</span>
+                <span class="post-date">24 Nov 2026</span>
               </div>
-              <h3>Model Context Protocol: what changes when every tool exposes an MCP server</h3>
+              <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">17 Jun 2026</span>
+                <span class="post-date">11 Nov 2026</span>
               </div>
-              <h3>Vector database is not mandatory in RAG — when the classic index wins</h3>
+              <h3>Human in the loop for AI agents: approving everything approves nothing</h3>
               <div class="read">Read →</div>
             </a>
           </div>
@@ -395,7 +395,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

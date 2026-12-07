@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dívida técnica no Salesforce: a automação sobreposta é a conta | Kliente 360</title>
+  <meta name="description" content="A dívida técnica no Salesforce mora menos no Apex e mais em automação sobreposta. Como achar, priorizar e pagar sem parar a operação nem refazer a org." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/divida-tecnica-salesforce-automacao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/divida-tecnica-salesforce-automacao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/divida-tecnica-salesforce-automacao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/divida-tecnica-salesforce-automacao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/divida-tecnica-salesforce-automacao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Dívida técnica no Salesforce: a automação sobreposta é a conta | Kliente 360" />
+  <meta property="og:description" content="A dívida técnica no Salesforce mora menos no Apex e mais em automação sobreposta. Como achar, priorizar e pagar sem parar a operação nem refazer a org." />
+  <meta property="og:url" content="https://kliente360.com/blog/divida-tecnica-salesforce-automacao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/divida-tecnica-salesforce-automacao-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-14" />
+  <meta property="article:section" content="Salesforce" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dívida técnica no Salesforce: a automação sobreposta é a conta | Kliente 360" />
+  <meta name="twitter:description" content="A dívida técnica no Salesforce mora menos no Apex e mais em automação sobreposta. Como achar, priorizar e pagar sem parar a operação nem refazer a org." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dívida técnica no Salesforce: a automação sobreposta é a conta",
+  "description": "A dívida técnica no Salesforce mora menos no Apex e mais em automação sobreposta. Como achar, priorizar e pagar sem parar a operação nem refazer a org.",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-11-19",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/divida-tecnica-salesforce-automacao-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/divida-tecnica-salesforce-automacao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Salesforce",
+  "keywords": [
+    "dívida técnica Salesforce",
+    "Workflow Rules Process Builder fim de suporte",
+    "migrar para Flow",
+    "limpeza de org Salesforce",
+    "automação Salesforce",
+    "Salesforce Flow"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salesforce",
+      "item": "https://kliente360.com/pilares/salesforce/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dívida técnica no Salesforce: a automação sobreposta é a conta",
+      "item": "https://kliente360.com/blog/divida-tecnica-salesforce-automacao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Workflow Rules e Process Builder pararam de funcionar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Segundo o que a Salesforce comunicou, as automações existentes continuam executando depois de 31 de dezembro de 2025. O que acabou foi o suporte: bugs não são corrigidos e casos de suporte sobre essas ferramentas não são atendidos. O risco é gerenciar uma automação crítica sem apoio do fornecedor, não uma interrupção imediata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vale migrar tudo para Flow de uma vez?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Raramente. Migrar tudo de uma vez congela o roadmap e concentra o risco em um único corte. O caminho mais seguro é priorizar por objeto e por risco, consolidar a lógica em vez de traduzi-la regra por regra e migrar em ondas, testando cada uma em sandbox. Automação de baixo uso e sem sobreposição pode esperar sem prejuízo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como medir se a dívida técnica diminuiu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meça o custo de mudança, não a contagem de componentes. Três indicadores bastam: tempo médio entre pedir e publicar uma alteração rotineira, número de erros de limite por mês em objetos críticos e percentual de automações com dono e descrição. Se os dois primeiros caem e o terceiro sobe, a dívida está diminuindo, mesmo que o total de Flows não mude."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="sf" data-pagefind-body data-pagefind-filter="pillar:sf">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 01 · Salesforce</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Dívida técnica no Salesforce: a automação sobreposta é a conta</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-14">14 out 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Atualizado em <time datetime="2026-11-19">19 nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Dívida técnica no Salesforce é o acúmulo de configuração, automação e código que funciona hoje mas encarece cada mudança de amanhã. Na prática, ela se concentra em automação sobreposta — Workflow Rules, Process Builder, Flows e Apex disparando no mesmo objeto sem ordem definida — e não em código mal escrito. A pesquisa de 2026 da Salesforce Ben aponta a dívida técnica como a tarefa mais difícil para 56,3% dos admins, e o fim do suporte a Workflow Rules e Process Builder em 31/12/2025 tirou o prazo da mesa e deixou só o risco. Pagar a dívida é um trabalho de inventário, priorização por risco e migração em ondas, não um projeto de reescrita.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Dívida técnica no Salesforce</strong> quase nunca aparece como um problema de código. Aparece como uma frase repetida no comitê: &quot;mexer nisso é arriscado&quot;. Um campo obrigatório novo quebra uma integração que ninguém lembrava existir, e que ainda pode guardar <a href="/blog/seguranca-connected-apps-salesforce.html">um token OAuth com acesso aberto à org</a>. Uma mudança de fase da oportunidade dispara três automações, duas delas de 2019. O admin que sabia como tudo funcionava saiu, e a org passou a ser administrada por tentativa e erro.</p>
+<p>A pesquisa de 2026 da <a href="https://www.salesforceben.com/top-10-insights-from-sf-bens-mega-2026-salesforce-admin-survey/">Salesforce Ben com mais de 1.100 admins</a> mostra que isso não é exceção: 56,3% apontam a dívida técnica como a responsabilidade mais difícil do cargo, cerca de 31% classificam a própria dívida como alta ou muito alta, e só 2% descrevem a org como limpa e bem mantida. O que a pesquisa não diz, e nossa experiência em projetos diz, é onde essa dívida costuma estar.</p>
+<h2>Onde a dívida de verdade se acumula</h2>
+<p>A imagem popular da dívida técnica é um Apex mal escrito. Existe, mas é a parte menor. Nas orgs que revisamos, a maior parte do custo vem de <strong>automação sobreposta</strong>: várias camadas de lógica reagindo ao mesmo evento no mesmo objeto, sem ninguém responsável pela ordem em que elas rodam.</p>
+<p>A anatomia é conhecida. Uma Workflow Rule criada em 2016 atualiza um campo. Um Process Builder de 2019 lê esse campo e cria uma tarefa. Um Flow de 2023 faz uma checagem parecida porque quem o construiu não sabia do processo. Um trigger de Apex, de um parceiro anterior, recalcula o campo depois de tudo. Cada peça faz sentido isolada. Juntas, produzem um comportamento que só se prevê rodando, e cada alteração vira uma aposta.</p>
+<p>Três sinais indicam que a sua org já está nesse ponto:</p>
+<ol>
+<li><strong>Ninguém consegue dizer o que acontece ao salvar uma oportunidade.</strong> Se a resposta exige abrir cinco telas de Setup, a ordem de execução é conhecimento tribal.</li>
+<li><strong>Erros intermitentes de limite</strong> (CPU, muitas consultas, atualização em loop) que somem quando se tenta reproduzir. São o efeito de várias automações somando custo na mesma transação.</li>
+<li><strong>Mudanças pequenas levam semanas.</strong> O gasto está no teste de regressão manual, porque ninguém confia em prever o impacto.</li>
+</ol>
+<blockquote>
+<p>Dívida técnica é o custo de cada mudança futura. Código feio sem ninguém tocando nele não custa nada; automação sobreposta em um objeto central custa toda semana.</p>
+</blockquote>
+<h2>O que mudou: o prazo virou risco</h2>
+<p>A Salesforce anunciou o fim de suporte a <strong>Workflow Rules e Process Builder em 31 de dezembro de 2025</strong>. Isso não desligou nada: as automações existentes continuam rodando. O que acabou foi a correção de bugs e o atendimento de casos de suporte sobre essas ferramentas. O desenvolvimento de automação declarativa da plataforma está concentrado no Flow.</p>
+<p>Para quem adiava a migração esperando o prazo, o efeito prático é desconfortável: o prazo passou, nada quebrou, e a dívida continua lá, agora sem rede de segurança. É o tipo de risco que não dispara alarme. Ele aparece no dia em que um comportamento inesperado cai em uma ferramenta sem suporte, justamente em um objeto crítico.</p>
+<p>O Winter &#39;27 também mexeu no mesmo terreno. Segundo a cobertura da comunidade, a release traz melhorias de gestão de Flows, como filtro de recursos não usados no Flow Manager, e entra com <a href="/blog/agentforce-ligado-por-padrao-winter-27.html">Agentforce ligado por padrão</a>. Esse segundo ponto importa para a dívida: um agente que lê e age sobre uma org com automação sobreposta herda toda a imprevisibilidade dela. Limpar antes é mais barato que depurar depois.</p>
+<h2>Como pagar sem parar a operação</h2>
+<p>Projeto de reescrita total costuma falhar: demora, congela o roadmap e entrega uma org nova com os mesmos vícios em dois anos. O que funciona é trabalhar em ondas curtas, com critério de risco. A sequência que usamos cabe em seis passos:</p>
+<ol>
+<li><strong>Inventarie tudo que dispara por objeto.</strong> Para cada objeto central (Lead, Conta, Oportunidade, Caso), liste Workflow Rules, Process Builders, Flows, triggers e validações ativos. Em Setup, ordenar a lista de Workflow Rules e Process Builder pela coluna de ativos já mostra o tamanho do problema.</li>
+<li><strong>Marque o que está ativo mas morto.</strong> Automações que não executam há meses, Flows inativos e versões antigas acumuladas. Desativar é reversível; apagar vem depois de um período de observação.</li>
+<li><strong>Priorize por risco, não por idade.</strong> O critério é: quanto custa errar neste objeto e quantas camadas se sobrepõem nele. Oportunidade com quatro camadas vem antes de um objeto de baixo uso com uma regra velha.</li>
+<li><strong>Migre por objeto, consolidando.</strong> O objetivo não é traduzir regra por regra, é chegar a um fluxo claro por objeto e por momento (antes de salvar, depois de salvar). A ferramenta Migrate to Flow ajuda nos casos simples, mas em automações complexas tende a gerar fluxos parciais que exigem ajuste manual e teste cuidadoso.</li>
+<li><strong>Teste em sandbox com dados que se parecem com produção.</strong> Aqui a disciplina de <a href="/blog/sandbox-strategy.html">sandbox strategy</a> decide se a migração é segura ou uma aposta com data marcada.</li>
+<li><strong>Documente a ordem de execução e nomeie um dono.</strong> Sem o último passo, a dívida volta a crescer em 12 a 18 meses, e esse prazo é uma estimativa nossa a partir dos projetos que acompanhamos.</li>
+</ol>
+<h2>Flow ou Apex: a escolha que evita a próxima dívida</h2>
+<p>Migrar para Flow não resolve a dívida se o Flow for construído como as ferramentas antigas: um por requisito, sem dono, sem convenção. Orgs com centenas de Flows inativos e nomes como &quot;Teste_2&quot; são a mesma dívida em formato novo. A regra de <a href="/blog/flow-vs-apex.html">quando código vale mais que clique</a> continua valendo: lógica com muitas ramificações, alto volume ou necessidade de teste automatizado pertence ao Apex, e o que é simples e visível para o negócio pertence ao Flow.</p>
+<p>Antes de decidir a ferramenta, convém voltar à origem do problema. Muita automação sobreposta nasce de processo mal definido, e <a href="/blog/mapear-processos-antes-do-salesforce.html">mapear o processo antes de configurar</a> evita construir três soluções para a mesma pergunta. Duas convenções baratas já reduzem boa parte da dívida futura: nomear Flows por objeto, momento e propósito, e exigir descrição preenchida antes de ativar.</p>
+<h2>Quanto custa e quando vale</h2>
+<p>A pergunta da diretoria é sempre quanto custa. Não existe número universal, mas o raciocínio é simples: a dívida se paga em horas de mudança. Se uma alteração rotineira em Oportunidade leva duas semanas por causa de regressão manual e deveria levar três dias, a diferença multiplicada pelo número de mudanças do ano é o custo da dívida, e é esse número que compara com o custo da limpeza. Em projetos médios, uma limpeza concentrada em dois ou três objetos críticos costuma caber em algumas semanas, uma estimativa nossa, e não em meses.</p>
+<p>Vale pagar antes de qualquer iniciativa grande sobre a org: um novo módulo, uma integração com o ERP, um agente de IA. Construir em cima de dívida é o caminho mais caro de todos.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>As dúvidas mais frequentes de quem decide o que fazer com Workflow Rules, Process Builder e a automação acumulada da org.</p>
+<h2>Workflow Rules e Process Builder pararam de funcionar?</h2>
+<p>Não. Segundo o que a Salesforce comunicou, as automações existentes continuam executando depois de 31 de dezembro de 2025. O que acabou foi o suporte: bugs não são corrigidos e casos de suporte sobre essas ferramentas não são atendidos. O risco é gerenciar uma automação crítica sem apoio do fornecedor, não uma interrupção imediata.</p>
+<h2>Vale migrar tudo para Flow de uma vez?</h2>
+<p>Raramente. Migrar tudo de uma vez congela o roadmap e concentra o risco em um único corte. O caminho mais seguro é priorizar por objeto e por risco, consolidar a lógica em vez de traduzi-la regra por regra e migrar em ondas, testando cada uma em sandbox. Automação de baixo uso e sem sobreposição pode esperar sem prejuízo.</p>
+<h2>Como medir se a dívida técnica diminuiu?</h2>
+<p>Meça o custo de mudança, não a contagem de componentes. Três indicadores bastam: tempo médio entre pedir e publicar uma alteração rotineira, número de erros de limite por mês em objetos críticos e percentual de automações com dono e descrição. Se os dois primeiros caem e o terceiro sobe, a dívida está diminuindo, mesmo que o total de Flows não mude.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="sf" href="/pilares/salesforce/">
+              <div class="explore-kind">Pilar · Salesforce</div>
+              <p>Como entregamos Salesforce na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=sf">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="sf" href="/blog/migrar-salesforce-cpq-revenue-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">25 nov 2026</span>
+              </div>
+              <h3>Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/seguranca-connected-apps-salesforce.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">17 nov 2026</span>
+              </div>
+              <h3>Connected apps no Salesforce: o token OAuth esquecido é a porta aberta</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/dreamforce-2026-agentforce-ga-beta-piloto.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">4 nov 2026</span>
+              </div>
+              <h3>Dreamforce 2026: o que é GA, beta e piloto no Agentforce</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Governance and Data Governance: One Program or Two? | Kliente 360</title>
+  <meta name="description" content="AI committees spring up alongside data governance — but most agent incidents trace back to poorly governed data." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="AI Governance and Data Governance: One Program or Two? | Kliente 360" />
+  <meta property="og:description" content="AI committees spring up alongside data governance — but most agent incidents trace back to poorly governed data." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/governanca-ia-governanca-dados-um-ou-dois-programas-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-08" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Governance and Data Governance: One Program or Two? | Kliente 360" />
+  <meta name="twitter:description" content="AI committees spring up alongside data governance — but most agent incidents trace back to poorly governed data." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Governance and Data Governance: One Program or Two?",
+  "description": "AI committees spring up alongside data governance — but most agent incidents trace back to poorly governed data.",
+  "datePublished": "2026-09-08",
+  "dateModified": "2026-11-12",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/governanca-ia-governanca-dados-um-ou-dois-programas-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "AI governance",
+    "data governance",
+    "AI governance committee",
+    "DataGovOps",
+    "data organizational structure",
+    "agent governance"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Governance and Data Governance: One Program or Two?",
+      "item": "https://kliente360.com/blog/en/governanca-ia-governanca-dados-um-ou-dois-programas.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are AI governance and data governance the same thing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Data governance covers data quality, access, and lineage; AI governance covers how a model or agent gets approved, monitored, and shut down — including risk that data alone doesn&#39;t cover, such as classification bias, prompt injection, and the decision to require human review before an action. They&#39;re distinct disciplines, but most incidents attributed to AI originate from a data problem the data program already had — or should have had — covered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an AI committee separate from the data committee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the company&#39;s maturity and regulatory exposure, but the bigger risk isn&#39;t having two committees — it&#39;s having two committees with no formal bridge between them. The more robust design treats AI governance as a second layer that mandatorily inherits the first: no agent goes to production without passing the AI-ready data attributes already audited by the existing program, with a single escalation path when something fails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should answer when an agent errs because of bad data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The named owner of that specific agent is the first operational point of contact, but the investigation needs to follow the right boundary: data first, model second. If the data program and the AI program never shared an audit trail, that investigation rebuilds from memory information that already existed, automated, somewhere else in the same company — the most common reason an incident takes weeks to explain instead of minutes."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">AI Governance and Data Governance: One Program or Two?</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-08">8 Sep 2026</time>
+            <span class="sep">·</span>
+            <span>7 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Updated <time datetime="2026-11-12">12 Nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>AI governance is the set of policy, committee, and control that decides how a model or agent gets approved, monitored, and shut down — a discipline distinct from data governance, which covers the quality, access, and lineage of the data feeding that same model. In 2026, 55% of companies already have a dedicated AI board or committee, often set up in parallel to a data program that already existed, and spending on AI governance platforms is projected to reach US$492 million this year — more than double 2024. The open debate at the Gartner Data &amp; Analytics Summit 2026 isn&#39;t whether AI needs governance — it&#39;s whether it deserves its own program, since most agent incidents originate in a data failure, not a model failure.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Two</strong> governance committees coexist today in most companies already running some AI agent in production: an older one, focused on data quality, access, and lineage; a newer one, set up in a hurry when the first generative AI pilot slipped out of control, focused on model risk, bias, and use-case approval. Both have similar mandates — decide what can run, under what control, under whose responsibility — but they rarely share a meeting, a risk spreadsheet, or a vocabulary.</p>
+<p>This layout wasn&#39;t planned. It came from speed: the data governance program had already existed for years when the autonomous-agent wave arrived too fast to wait for a committee with a full agenda to restructure itself. The result is two parallel structures — and a gray zone in the middle, where nobody decides who approves the agent acting on data the other committee already oversees.</p>
+<h2>The symptom: two committees, one gray zone in between</h2>
+<p>The pattern shows up as soon as an agent errs in production: the AI committee reviews the model, the prompt, the decision log — and concludes the model &quot;behaved as expected&quot; given what it received. The data committee never saw the case, because in everyone&#39;s mind it was &quot;an AI problem,&quot; not &quot;a data problem.&quot; The incident ends up with no real owner: each committee investigated the half of the problem that fit its own mandate.</p>
+<p>The numbers show the same fragmentation at scale. A 2026 McKinsey survey found that 70% of Fortune 500 companies already have an AI risk committee, and 41% built a dedicated AI governance team — almost always reporting outside the line that already owned data quality and access. A Gartner poll of more than 1,800 executives, from the same year, found 55% of companies with a formal AI oversight board or committee. The new structure grew fast; the question of how it fits into the old one got left for later.</p>
+<blockquote>
+<p>AI governance born alongside data governance solves the wrong problem twice — once in each committee.</p>
+</blockquote>
+<p>The accountability gap doesn&#39;t stop between committees — it climbs to the top. The same McKinsey survey found that only 28% of companies say the CEO takes direct responsibility for AI governance, and just 17% assign it to the board. Even with 62% of boards discussing AI regularly, only 27% formalized the topic in any committee&#39;s charter. There&#39;s debate about AI in nearly every boardroom — but rarely a single, formal owner who answers when the program fails.</p>
+<h2>Why it became an open debate in 2026</h2>
+<p>The spending confirms the question isn&#39;t academic. Gartner projects the AI governance platform market will move US$492 million in 2026 — more than double 2024 — and surpass US$1 billion by 2030, pushed by regulation expected to cover 75% of the world&#39;s economies by then. Companies that adopt one of these platforms are 3.4 times more likely to report high effectiveness in their own AI governance, according to a Gartner survey of 360 organizations in the second quarter of 2025 — but buying a tool doesn&#39;t resolve the structural question behind it.</p>
+<p>At the Gartner Data &amp; Analytics Summit 2026 — in Orlando, London, and Sydney — analysts like Sarah Turkaly and Anurag Raj presented the same thesis in dedicated sessions: companies have reached a tipping point where data and analytics governance can become the single point of failure for the entire AI strategy. The framing repeated across the three editions — &quot;governance of AI, by AI, and for AI&quot; — doesn&#39;t treat the two programs as separate worlds; it treats data governance as the foundation any AI governance needs to be built on, not as a sibling discipline evolving in parallel.</p>
+<h2>Most agent incidents start on the wrong side of the line</h2>
+<p><a href="/blog/en/dado-pronto-para-ia-arquitetura-agente.html">We&#39;ve already shown that an agent demands a stricter data standard than a dashboard</a> across four specific axes: freshness, business context, identity-based access control, and end-to-end traceability. When an AI committee investigates an agent that decided wrong and doesn&#39;t see those four axes as part of its own scope, it&#39;s evaluating the symptom without examining the most likely cause.</p>
+<blockquote>
+<p>Most incidents that look like model failure are, at the root, data failure nobody catalogued as such.</p>
+</blockquote>
+<p>The same holds on the automation side. <a href="/blog/en/governanca-dados-como-codigo.html">Data governance as code already solves, automatically, the traceability attribute</a> that any agent-incident investigation needs to check first — where the data came from, when it was updated, what business rule was applied. A company that treats this as the exclusive property of the data program, with no bridge to the AI committee, rebuilds from memory in every investigation a trail that already existed, automated, somewhere else in the same house.</p>
+<p>That doesn&#39;t mean AI governance is just data governance with a new name. Classification bias, prompt injection attacks, factual hallucination, and the decision of <a href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">when an agent acts without human review</a> are problems that traditional data instrumentation doesn&#39;t cover on its own. The right question isn&#39;t &quot;one program eliminates the other&quot; — it&#39;s where the boundary between them sits, and who crosses it when an incident doesn&#39;t respect the org chart&#39;s division.</p>
+<h2>One program, two layers: the design that closes the gap</h2>
+<p>The design that avoids the gray zone isn&#39;t merging both committees into a single meeting, nor keeping two programs that never talk. It&#39;s treating AI governance as a second layer that mandatorily inherits the first:</p>
+<ol>
+<li><strong>Foundation layer — data governance as an onboarding prerequisite.</strong> No agent goes to production without passing the four AI-ready data attributes already audited by the existing program. This eliminates the scenario where the AI committee approves a use case without knowing the data behind it was never evaluated against that standard.</li>
+<li><strong>AI-specific layer — risk that only exists because the consumer decides alone.</strong> Bias, explainability, adversarial testing, the policy for when to require human review before an action. This stays with the AI committee because it demands expertise the data team traditionally doesn&#39;t have — not because it&#39;s less important.</li>
+<li><strong>Single escalation, not double.</strong> When an agent errs, there&#39;s one investigation path that crosses both layers in the right order — data first, model second — instead of two parallel investigations that never meet.</li>
+<li><strong>A named owner per use case, not just per committee.</strong> <a href="/blog/en/dono-do-agente-cargo-2026.html">The agent-owner role already answers this at the operational level</a> — the same named-accountability logic needs to exist one level up, in deciding which committee approves what before an agent goes live.</li>
+<li><strong>Shared audit trail, not duplicated.</strong> The traceability that data governance as code already produces automatically becomes direct input for any AI investigation — without the AI committee having to rebuild the same information with its own tooling.</li>
+</ol>
+<p>Regulatory pressure pushes in the same direction. Brazil&#39;s ANPD already named AI an enforcement axis even with the legal framework stalled in Congress, and Gartner itself projects that, by 2030, half of companies will use autonomous agents to translate governance policy into machine-verifiable data contracts — the kind of automation that only works if both layers already speak the same language today.</p>
+<h2>The question isn&#39;t which committee wins — it&#39;s where the boundary sits</h2>
+<p>One program or two was never really an org-chart dispute on its own — it&#39;s a dispute over who examines what first when something goes wrong. A company that treats AI governance as an extension of data governance, with an explicit boundary and single escalation, enters every incident knowing where to start the investigation. A company that lets the two committees grow in parallel with no formal bridge only discovers the boundary after an incident lands right in the middle of it.</p>
+<h2>Questions that keep coming back</h2>
+<p>To close, the most common doubts about structuring AI governance and data governance.</p>
+<h2>Are AI governance and data governance the same thing?</h2>
+<p>No. Data governance covers data quality, access, and lineage; AI governance covers how a model or agent gets approved, monitored, and shut down — including risk that data alone doesn&#39;t cover, such as classification bias, prompt injection, and the decision to require human review before an action. They&#39;re distinct disciplines, but most incidents attributed to AI originate from a data problem the data program already had — or should have had — covered.</p>
+<h2>Do I need an AI committee separate from the data committee?</h2>
+<p>It depends on the company&#39;s maturity and regulatory exposure, but the bigger risk isn&#39;t having two committees — it&#39;s having two committees with no formal bridge between them. The more robust design treats AI governance as a second layer that mandatorily inherits the first: no agent goes to production without passing the AI-ready data attributes already audited by the existing program, with a single escalation path when something fails.</p>
+<h2>Who should answer when an agent errs because of bad data?</h2>
+<p>The named owner of that specific agent is the first operational point of contact, but the investigation needs to follow the right boundary: data first, model second. If the data program and the AI program never shared an audit trail, that investigation rebuilds from memory information that already existed, automated, somewhere else in the same company — the most common reason an incident takes weeks to explain instead of minutes.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

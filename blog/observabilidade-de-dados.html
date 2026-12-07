@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Observabilidade de dados: detectar falhas antes do stakeholder",
   "description": "Pipelines quebram em silêncio. A observabilidade de dados detecta falhas antes que o negócio descubra pelo relatório errado.",
   "datePublished": "2026-06-30",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-08-27",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/observabilidade-de-dados-pt.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-08-27">27 ago 2026</time></span>
           </div>
         </div>
       </header>
@@ -228,7 +228,7 @@
 <h2>Os cinco eixos de observabilidade de dados</h2>
 <p>O modelo mais disseminado, popularizado por empresas como Monte Carlo, organiza a observabilidade em cinco dimensões. São eixos independentes, instrumentados em ordem crescente de sofisticação:</p>
 <ol>
-<li><p><strong>Frescor (Freshness).</strong> O dado chegou quando deveria? Uma tabela que normalmente atualiza às 6h da manhã e às 9h ainda não mudou tem problema de frescor. É o eixo mais simples de instrumentar e o que detecta a maior fatia de falhas de pipeline — estimativas de times com instrumentação básica indicam que 50–60% dos incidentes são de latência ou ausência de dado, não de dado incorreto.</p>
+<li><p><strong>Frescor (Freshness).</strong> O dado chegou quando deveria? Uma tabela que normalmente atualiza às 6h da manhã e às 9h ainda não mudou tem problema de frescor. É o eixo mais simples de instrumentar e o que detecta a maior fatia de falhas de pipeline — estimativas de times com instrumentação básica indicam que 50–60% dos incidentes são de latência ou ausência de dado, não de dado incorreto. É também o primeiro atributo que separa dashboard revisado por humano de <a href="/blog/dado-pronto-para-ia-arquitetura-agente.html">o que um agente autônomo exige de frescor</a> — o agente decide sobre o dado que tem, sem o filtro de quem percebe o atraso.</p>
 </li>
 <li><p><strong>Volume.</strong> A tabela tem o número esperado de registros? Queda de 40% no volume de pedidos pode ser sinal de pipeline silenciosamente cortando dado — não de queda real nas vendas. Esse desvio raramente aparece em logs de execução: o job terminou, a tabela existe, mas está incompleta.</p>
 </li>
@@ -315,28 +315,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/lakehouse-vs-warehouse.html">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">1 jul 2026</span>
+                <span class="post-date">1 dez 2026</span>
               </div>
-              <h3>Lakehouse não é silver bullet: quando warehouse simples ainda ganha</h3>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/customer-data-platform-commodity.html">
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">24 jun 2026</span>
+                <span class="post-date">18 nov 2026</span>
               </div>
-              <h3>Customer Data Platform virou commodity — o que sobrou</h3>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/multi-cloud-mito-ou-estrategia.html">
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">16 jun 2026</span>
+                <span class="post-date">10 nov 2026</span>
               </div>
-              <h3>Multi-cloud: mito ou estratégia — critério honesto pra decidir</h3>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -395,7 +395,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lock-in en plataforma de agentes: el costo que nadie mide | Kliente 360</title>
+  <meta name="description" content="El lock-in en plataforma de agentes no aparece en la factura mensual — aparece solo al cambiar de proveedor y descubrir el precio real." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/lock-in-plataforma-de-agentes.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/lock-in-plataforma-de-agentes.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/lock-in-plataforma-de-agentes.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/lock-in-plataforma-de-agentes.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/lock-in-plataforma-de-agentes.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Lock-in en plataforma de agentes: el costo que nadie mide | Kliente 360" />
+  <meta property="og:description" content="El lock-in en plataforma de agentes no aparece en la factura mensual — aparece solo al cambiar de proveedor y descubrir el precio real." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/lock-in-plataforma-de-agentes.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/lock-in-plataforma-de-agentes-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-22" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lock-in en plataforma de agentes: el costo que nadie mide | Kliente 360" />
+  <meta name="twitter:description" content="El lock-in en plataforma de agentes no aparece en la factura mensual — aparece solo al cambiar de proveedor y descubrir el precio real." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Lock-in en plataforma de agentes: el costo que nadie mide",
+  "description": "El lock-in en plataforma de agentes no aparece en la factura mensual — aparece solo al cambiar de proveedor y descubrir el precio real.",
+  "datePublished": "2026-09-22",
+  "dateModified": "2026-09-22",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/lock-in-plataforma-de-agentes-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/lock-in-plataforma-de-agentes.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "lock-in de agentes de IA",
+    "Agentforce",
+    "vendor lock-in",
+    "harness de agentes",
+    "Model Context Protocol",
+    "trust vs lock-in"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Lock-in en plataforma de agentes: el costo que nadie mide",
+      "item": "https://kliente360.com/blog/es/lock-in-plataforma-de-agentes.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es el lock-in en plataforma de agentes de IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El lock-in en plataforma de agentes es la dependencia técnica y operativa acumulada en cuatro vectores — dependencia de API, captura del framework de orquestación, gravedad de datos de contexto y entrelazamiento con el resto del ecosistema — que hace que cambiar de proveedor cueste más de lo que sugiere el contrato original. No es una cláusula única en el contrato; es la suma de decisiones técnicas tomadas a lo largo del tiempo de uso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La confianza en el proveedor garantiza menos lock-in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Un mapeo de abril de 2026 cruzó ambos ejes y mostró que se mueven de forma independiente: proveedores con gobernanza de seguridad y postura regulatoria sólidas — confianza alta — pueden cargar un aprisionamiento igualmente alto cuando su integración con la nube, el CRM o la suite de productividad es profunda. Lo inverso también aplica: las opciones técnicamente más flexibles suelen levantar mayores dudas sobre gobernanza. Evaluar solo uno de los dos ejes deja la decisión incompleta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo medir el lock-in antes de firmar un contrato de agente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con cuatro preguntas objetivas: cuánto del harness (orquestación, guardrails, lógica de loop) es exportable sin reescritura; cuánto contexto acumulado — historial, embeddings, ajuste fino — queda atado al formato del proveedor; cuántas integraciones nativas con el resto del stack dependen específicamente de este agente; y cuál es el plazo real de una migración completa, incluyendo el sistema alrededor, no solo el agente aislado. Un proveedor que no sabe responder la cuarta pregunta, o la esquiva, es una señal de alerta."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Lock-in en plataforma de agentes: el costo que nadie mide</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-22">22 sep 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>El lock-in en plataforma de agentes de IA es el conjunto de dependencias técnicas y operativas — orquestación, memoria acumulada e integración con el resto del stack — que hace que cambiar de proveedor cueste más de lo que la propuesta comercial deja entender. Un análisis de abril de 2026 cruzó la confianza del proveedor con el grado de aprisionamiento y encontró los dos ejes moviéndose de forma independiente: no todo proveedor confiable es fácil de dejar, y no todo proveedor flexible es confiable. El modelo detrás del agente se volvió un producto intercambiable — la dependencia real subió a la capa de orquestación y memoria que lo rodea.</p>
+          </aside>
+
+          <p class="post-intro"><strong>La</strong> comparación que la mayoría de las empresas hace antes de firmar un contrato de plataforma de agente mira precio por conversación, límite de mensajes y SLA de respuesta. Ninguna de esas líneas mide lo que decide el costo real de la elección en los próximos cinco años: cuánto cuesta salir. En abril de 2026, el analista Kai Waehner publicó el mapeo más completo hasta ahora sobre ese punto ciego — cruzando confianza del proveedor con grado de aprisionamiento — y la conclusión incomoda a quien ya firmó: los proveedores más confiables no son, necesariamente, los más fáciles de dejar.</p>
+<p>La pregunta que toda propuesta comercial de plataforma de agente evita responder es simple: si la empresa quiere cambiar de proveedor dentro de tres años, ¿cuánto cuesta eso — en dinero, en tiempo, en contexto reconstruido desde cero? La respuesta nunca está en la tabla de precios. Está repartida en cuatro capas distintas, y cada una aprisiona de una forma diferente.</p>
+<h2>El mapa que separa confianza de aprisionamiento</h2>
+<p>El framework de Waehner cruza dos ejes que el mercado suele tratar como si fueran lo mismo: confianza — gobernanza de seguridad del modelo, tratamiento de datos, postura regulatoria — y lock-in — dependencia técnica que aumenta el costo de cambiar. Son ejes independientes. Según su clasificación, proveedores como Microsoft, Salesforce, AWS y SAP caen en el cuadrante de confianza más baja y aprisionamiento más alto — no porque el modelo sea peor, sino porque la integración con el resto del ecosistema (nube, CRM, suite de productividad) empuja el costo de salida hacia arriba, sin importar la calidad técnica del agente.</p>
+<blockquote>
+<p>Confiar en un proveedor de agente y quedar atrapado en él son decisiones distintas — tratarlas como la misma elección es el error que sale caro recién a los tres años de contrato.</p>
+</blockquote>
+<p>Del otro lado del mapa, las opciones técnicamente más abiertas cargan mayor duda sobre gobernanza y soberanía de datos. No existe proveedor que resuelva los dos ejes gratis — existe el proveedor que esconde mejor en qué cuadrante está, generalmente detrás de un discurso de integración que suena a conveniencia y funciona como candado.</p>
+<h2>Los cuatro vectores que aprisionan, no el proveedor que promete</h2>
+<p>El mapeo identifica cuatro mecanismos de aprisionamiento válidos para cualquier plataforma de agente, sin importar la marca en el contrato:</p>
+<ol>
+<li><strong>Dependencia de API.</strong> La arquitectura del agente se moldea a las decisiones de diseño del proveedor — formato de llamada, límites de contexto, comportamiento de reintento — y cada decisión técnica construida encima se vuelve reescritura cuando el proveedor cambia.</li>
+<li><strong>Captura de framework.</strong> La capa de orquestación propietaria — cómo el agente decide qué herramienta llamar, en qué orden, con qué guardrail — se acumula con el tiempo, sin una vía simple de exportación hacia otro motor.</li>
+<li><strong>Gravedad de datos.</strong> Contexto acumulado, historial de conversación, ajuste fino hecho sobre el agente: cuanto más invierte la empresa en dejar el agente &quot;calibrado&quot;, más caro resulta reconstruir ese aprendizaje en otro lugar.</li>
+<li><strong>Entrelazamiento de ecosistema.</strong> Integración nativa del agente con nube, CRM, ERP o suite de productividad — cambiar el agente deja de ser un proyecto aislado y se vuelve renegociación de todo lo que lo rodea.</li>
+</ol>
+<p>Son los mismos cuatro vectores, adaptados al mundo de los agentes, que <a href="/blog/es/databricks-snowflake-bigquery-lock-in.html">ya mapeamos entre Databricks, Snowflake y BigQuery</a> en el mundo de los data warehouses — la lógica de aprisionamiento se repite, solo cambia la capa donde vive.</p>
+<h2>El modelo se volvió commodity — el lock-in subió de piso</h2>
+<p>Un dato de mercado confirma que al menos un vector se está debilitando de verdad: según un relevamiento de Menlo Ventures, la participación de OpenAI en el gasto empresarial de API de LLM cayó de cerca del 50% en 2023 a 27% a fines de 2025, mientras Anthropic subió a casi 40% en el mismo período. Las empresas cambian de modelo con una frecuencia impensable hace dos años — el modelo, aislado, se volvió un ítem de configuración.</p>
+<p>El problema es que el lock-in no bajó junto con eso — subió de piso. En febrero de 2026, el término &quot;harness engineering&quot; entró al vocabulario común del sector, popularizado por Mitchell Hashimoto y la fórmula que LangChain ayudó a difundir: agente es igual a modelo más harness. El harness es todo lo que queda entre la llamada al modelo y el resultado de negocio — conexión con herramientas, memoria de contexto, lógica del loop del agente, guardrails, infraestructura de ejecución. Después de dieciocho meses de operación, el modelo se vuelve una línea de configuración; el harness se vuelve la arquitectura real — y ahí vive la capa más difícil de arrancar: la memoria de contexto acumulada.</p>
+<p><a href="/blog/es/arquitetura-servidor-mcp.html">Un servidor MCP bien diseñado</a> es hoy la fuerza que devuelve algo de portabilidad a la conexión entre agente y herramienta — la única capa del harness que camina hacia un estándar abierto en vez de un formato propietario. El resto — loop de decisión, guardrail, memoria — sigue siendo propietario por diseño, y ahí es donde cada proveedor de plataforma de agente apuesta su retención de clientes.</p>
+<h2>Cuatro preguntas antes de firmar un contrato de agente</h2>
+<p>Antes de cerrar un contrato anual de plataforma de agente, cuatro preguntas separan una decisión informada de una apuesta:</p>
+<ol>
+<li><strong>¿Cuánto del harness es exportable sin reescritura?</strong> Orquestación, guardrails y lógica de loop propietarios se vuelven reescritura completa cuando el proveedor cambia — pedir esa estimación antes de firmar, no después.</li>
+<li><strong>¿Cuánto contexto acumulado queda atado al formato del proveedor?</strong> Historial de conversación, embeddings y ajuste fino hechos dentro de la plataforma rara vez se exportan en un formato que otro motor pueda leer.</li>
+<li><strong>¿Cuántas integraciones nativas con el resto del stack dependen específicamente de este agente?</strong> Si el agente está entrelazado con el CRM, ERP o suite de productividad de la propia empresa, cambiar el agente significa cambiar todo el entorno alrededor.</li>
+<li><strong>¿Cuál es el plazo real de una migración completa — incluyendo el sistema alrededor, no solo el agente?</strong> La propuesta comercial mide tiempo de implementación; rara vez mide tiempo de salida.</li>
+</ol>
+<p>En el caso de Agentforce, <a href="/blog/es/agentforce-pricing-seis-modelos.html">los seis modelos de precios que no se mezclan entre sí</a> ya funcionan, por sí solos, como un vector de aprisionamiento adicional — cambiar de plataforma de agente ahí significa también reconstruir toda la lógica de presupuesto, no solo la integración técnica.</p>
+<h2>El aprisionamiento que nadie está precificando</h2>
+<p>El costo de salida rara vez es abstracto — suele venir incluido en otro proyecto que la empresa ni llamaría &quot;cambiar de agente&quot;. Dejar Agentforce, por ejemplo, implica evaluar una migración simultánea de CRM — proyecto que típicamente dura entre 18 y 36 meses, según un análisis de switching cost publicado en 2026. Del otro lado, la penetración de Copilot se ubicó en cerca del 3,3% de las licencias corporativas de Microsoft 365 en el tercer trimestre fiscal de 2026 — un número leído, a primera vista, como adopción estancada. En la práctica, esconde una dependencia de flujo de trabajo que se acumula sin importar el volumen de uso: cada automatización construida sobre Copilot Studio, cada dato corporativo indexado, profundiza el vector de ecosistema aun con adopción formal baja.</p>
+<blockquote>
+<p>El pico de exposición al lock-in rara vez es general — es específico de la cuenta, y nadie dentro de la empresa es formalmente dueño de sumarlo antes de que se renueve el contrato.</p>
+</blockquote>
+<p>Buena parte de los pilotos de agente ni siquiera llega a ese punto: una investigación del MIT encontró en 2025 que el 95% de los pilotos empresariales de IA fracasa en escalar, con apenas el 5% entregando impacto de ganancia medible. El detalle que pasa desapercibido es que ese 5% que escala rara vez auditó el lock-in antes de firmar — el éxito técnico hace crecer la exposición junto con el uso, no la reduce. Una consultoría especializada, sin incentivo de reventa de ningún lado, es quien puede hacer esa auditoría mirando los cuatro vectores — no el discurso comercial del proveedor que está del otro lado de la mesa.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Para cerrar, las dudas más comunes sobre lock-in en plataforma de agentes de IA.</p>
+<h2>¿Qué es el lock-in en plataforma de agentes de IA?</h2>
+<p>El lock-in en plataforma de agentes es la dependencia técnica y operativa acumulada en cuatro vectores — dependencia de API, captura del framework de orquestación, gravedad de datos de contexto y entrelazamiento con el resto del ecosistema — que hace que cambiar de proveedor cueste más de lo que sugiere el contrato original. No es una cláusula única en el contrato; es la suma de decisiones técnicas tomadas a lo largo del tiempo de uso.</p>
+<h2>¿La confianza en el proveedor garantiza menos lock-in?</h2>
+<p>No. Un mapeo de abril de 2026 cruzó ambos ejes y mostró que se mueven de forma independiente: proveedores con gobernanza de seguridad y postura regulatoria sólidas — confianza alta — pueden cargar un aprisionamiento igualmente alto cuando su integración con la nube, el CRM o la suite de productividad es profunda. Lo inverso también aplica: las opciones técnicamente más flexibles suelen levantar mayores dudas sobre gobernanza. Evaluar solo uno de los dos ejes deja la decisión incompleta.</p>
+<h2>¿Cómo medir el lock-in antes de firmar un contrato de agente?</h2>
+<p>Con cuatro preguntas objetivas: cuánto del harness (orquestación, guardrails, lógica de loop) es exportable sin reescritura; cuánto contexto acumulado — historial, embeddings, ajuste fino — queda atado al formato del proveedor; cuántas integraciones nativas con el resto del stack dependen específicamente de este agente; y cuál es el plazo real de una migración completa, incluyendo el sistema alrededor, no solo el agente aislado. Un proveedor que no sabe responder la cuarta pregunta, o la esquiva, es una señal de alerta.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dic 2026</span>
+              </div>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

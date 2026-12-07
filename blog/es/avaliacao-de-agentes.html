@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Evaluación de agentes: la métrica que nadie quiere publicar",
   "description": "Los pilotos de IA agéntica mueren por falta de evaluación seria. No mueren por bug — mueren porque nadie quiso medir la tasa real de acierto.",
   "datePublished": "2026-02-03",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-17",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/avaliacao-de-agentes-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-09-17">17 sep 2026</time></span>
           </div>
         </div>
       </header>
@@ -219,7 +219,7 @@
             <p>La mayoría de los proyectos de agente que fallan en producción fallaron en la evaluación mucho antes. El equipo mide satisfacción subjetiva y CSAT del canal — no la métrica incómoda: porcentaje de respuestas correctas en el caso de uso definido. Tres métricas, dos protocolos, una regla cultural para frenar el piloto eterno.</p>
           </aside>
 
-          <p class="post-intro">En casi todo proyecto de agente que veo trabado después del piloto, la historia es la misma: el equipo tiene satisfacción alta en las encuestas a usuarios, buenas métricas de uso, y ningún número sobre la tasa real de acierto. Pregunto &quot;¿en qué porcentaje de interacciones el agente respondió correctamente?&quot;, y la respuesta es silencio, o una estimación suelta — &quot;como 80%, creo&quot;. Y ahí el proyecto no escala. No porque la tecnología no dé — porque nadie sabe si está dando, y eso impide tomar decisión sobre expansión, gobernanza o precio.</p>
+          <p class="post-intro">En casi todo proyecto de agente que veo trabado después del piloto, la historia es la misma: el equipo tiene satisfacción alta en las encuestas a usuarios, buenas métricas de uso, y ningún número sobre la tasa real de acierto. Pregunto &quot;¿en qué porcentaje de interacciones el agente respondió correctamente?&quot;, y la respuesta es silencio, o una estimación suelta — &quot;como 80%, creo&quot;. Y ahí el proyecto no escala. No porque la tecnología no dé — porque nadie sabe si está dando, y eso impide tomar decisión sobre expansión, gobernanza o precio. Es el mismo patrón que aparece, con números públicos, en <a href="/blog/es/piloto-agentforce-producao.html">pilotos de Agentforce que nunca llegan a producción</a>: menos del 10% de los clientes escala más allá de la fase de prueba, porque medir la tasa de acierto rara vez entra en el alcance original del piloto.</p>
 <p>La métrica que nadie quiere publicar es el porcentaje de acierto en casos reales. Este texto va sobre por qué desaparece, cómo construirla, y cómo convivir con el número que va a mostrar.</p>
 <h2>Por qué nadie quiere publicar</h2>
 <p>La razón es política, no técnica. Cuando un piloto de IA se vende a la dirección, la promesa suele ser implícita: &quot;va a salir bien&quot;. Publicar la métrica real es asumir que puede salir mal — y eso amenaza el presupuesto que costó política levantar. Es más fácil mostrar gráfico de uso (&quot;crecimos 40% en el mes&quot;), NPS del usuario (&quot;90% le gustó la experiencia&quot;), tiempo de respuesta (&quot;3 segundos promedio&quot;). Todo eso es verdad y ninguno de esos números dice si el agente está respondiendo bien.</p>
@@ -229,7 +229,7 @@
 <p>Las métricas de agente se dividen en tres familias. Cada una responde a una pregunta distinta, y la mayoría de los proyectos solo mide una.</p>
 <p><strong>Acertividad de la respuesta (task success rate).</strong> De los N casos en que el agente respondió, ¿en cuántos la respuesta fue correcta según un juez humano competente? Es la métrica que nadie quiere. Exige juez que conoce el dominio, protocolo de revisión, muestra estadísticamente significativa. Todo eso es trabajo — y es exactamente el trabajo que cataliza al resto.</p>
 <p><strong>Cobertura (resolution rate sin escalamiento).</strong> De los N casos que llegaron al agente, ¿en cuántos resolvió sin necesidad de escalar a humano? Ese número es más fácil de obtener — sale del log del sistema. Pero aislado engaña: el agente puede estar &quot;resolviendo&quot; respondiendo mal y el usuario desistiendo, lo cual cuenta como cobertura alta con baja acertividad.</p>
-<p><strong>Costo por interacción resuelta.</strong> Costo total (inferencia + infra + gobernanza) dividido por interacciones con acertividad confirmada. En proyectos con volumen, es el número que define si la unidad económica cierra. <a href="/blog/es/quando-agente-e-resposta.html">Sin esta métrica, se puede escalar un piloto que pierde plata en cada llamada</a> — común cuando el equipo solo mira cobertura.</p>
+<p><strong>Costo por interacción resuelta.</strong> Costo total (inferencia + infra + gobernanza) dividido por interacciones con acertividad confirmada. En proyectos con volumen, es el número que define si la unidad económica cierra. <a href="/blog/es/quando-agente-e-resposta.html">Sin esta métrica, se puede escalar un piloto que pierde plata en cada llamada</a> — común cuando el equipo solo mira cobertura. Es la misma unidad económica que <a href="/blog/es/roi-agente-ia-metricas-board.html">decide si la dirección acepta el ROI de un agente</a> — sin ella, sobra métrica de vanidad disfrazada de resultado.</p>
 <p>Acertividad × cobertura × costo = proyecto sustentable. Falta uno de los tres y el proyecto se vuelve hobby caro.</p>
 <blockquote>
 <p>Cobertura sin acertividad es la forma más barata de mentir en un dashboard de IA. El agente &quot;resolvió&quot; todos los casos — y respondió mal en la mitad.</p>
@@ -237,7 +237,7 @@
 <h2>Los dos protocolos que destraban</h2>
 <p>Medir acertividad parece pesado, pero se hace con disciplina. Dos protocolos cubren el 90% de los casos.</p>
 <p><strong>Eval set fijo, corrido en cada release.</strong> Curar 50–200 preguntas representativas del caso de uso, con ground truth (respuesta correcta) revisado por especialista. Cada vez que el sistema cambia — prompt nuevo, modelo nuevo, RAG ajustado — correr el eval set y comparar contra el baseline. Ese protocolo captura regresión. Costo: alto para armar (una a dos semanas), trivial para correr. Es la inversión técnica más rentable de cualquier proyecto de IA.</p>
-<p><strong>Muestreo ad-hoc de producción, revisión humana.</strong> Seleccionar aleatoriamente 50–100 interacciones reales por semana. El especialista revisa cada una y la marca como correcta, parcialmente correcta o equivocada. Se calcula tasa de acierto por categoría de pregunta. Ese protocolo captura <em>drift</em> — cuando el sistema funciona en el laboratorio y degrada en producción (distribución de preguntas reales distinta del eval set, cambio de comportamiento del modelo, decay del corpus en <a href="/blog/es/rag-na-pratica.html">RAG</a>).</p>
+<p><strong>Muestreo ad-hoc de producción, revisión humana.</strong> Seleccionar aleatoriamente 50–100 interacciones reales por semana. El especialista revisa cada una y la marca como correcta, parcialmente correcta o equivocada. Se calcula tasa de acierto por categoría de pregunta. Ese protocolo captura <em>drift</em> — cuando el sistema funciona en el laboratorio y degrada en producción (distribución de preguntas reales distinta del eval set, cambio de comportamiento del modelo, decay del corpus en <a href="/blog/es/rag-na-pratica.html">RAG</a>). Ese protocolo mide si la respuesta estaba bien; no mide el camino que el agente recorrió para llegar a ella —esa segunda mitad es lo que cubre la <a href="/blog/es/observabilidade-de-agentes.html">observabilidad de agentes</a>, con trace de cada llamada a herramienta.</p>
 <p>Los dos juntos cubren prueba y operación. Equipo que hace solo el eval set captura regresión en el release pero pierde drift. Equipo que hace solo muestreo en producción capta drift pero no aísla causa. Los dos protocolos juntos son la parte aburrida y necesaria de la operación seria de IA.</p>
 <h2>La regla cultural — el juez no es el equipo que construyó</h2>
 <p>Detalle que mata la métrica: si el equipo que construyó el agente es el mismo que evalúa, el número queda sesgado. No por mala fe — por sesgo cognitivo predecible. El constructor mira respuesta parcialmente correcta y tiende a marcarla como correcta (&quot;en el fondo está bien&quot;). El constructor sabe qué preguntó y completa mentalmente lo que el agente no dijo.</p>
@@ -300,28 +300,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/es/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">2 dic 2026</span>
               </div>
-              <h3>Arquitectura de un servidor MCP: transporte, autenticación y dónde se rompe</h3>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Model Context Protocol: qué cambia cuando cada herramienta expone MCP</h3>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">11 nov 2026</span>
               </div>
-              <h3>Vector database no es obligatorio en RAG — cuando el índice clásico gana</h3>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -380,7 +380,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

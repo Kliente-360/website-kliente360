@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Databricks vs Snowflake vs BigQuery: lock-in, custos de saída e o que o parceiro oficial não fala",
   "description": "Os três warehouses entregam performance equivalente. A diferença real está no que cada um custa pra abandonar — e nenhum parceiro oficial vai te contar isso na proposta.",
   "datePublished": "2026-05-06",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-24",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/databricks-snowflake-bigquery-lock-in-pt.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-09-24">24 set 2026</time></span>
           </div>
         </div>
       </header>
@@ -221,6 +221,7 @@
 
           <p class="post-intro"><strong>A</strong> pergunta que toda empresa faz antes de escolher warehouse é &quot;qual é melhor?&quot;. A pergunta que ninguém faz, mas devia, é &quot;qual é mais caro de abandonar?&quot;. Em 2026, com Databricks, Snowflake e BigQuery em paridade técnica ampla, a diferença prática que vai pesar nos próximos 5–10 anos é lock-in — e cada um dos três tem padrão de aprisionamento diferente, com custo de saída diferente, e camada de marketing diferente pra obscurecer isso.</p>
 <p>Esse texto enumera os três vetores de lock-in que importam, mostra como cada warehouse pontua em cada um, e explica por que comparativo de parceiro oficial é, por definição, parcial. Não porque o parceiro mente — porque ele só consegue ver bem a tecnologia que entrega.</p>
+<p>Os mesmos três vetores, adaptados pra outra camada de decisão, <a href="/blog/lock-in-plataforma-de-agentes.html">reaparecem quase idênticos na escolha de plataforma de agente de IA</a> — muda o produto, não a lógica de aprisionamento.</p>
 <h2>O viés estrutural do parceiro oficial</h2>
 <p>Antes de entrar nos vetores, vale entender por que comparativos de parceiros são problemáticos. Parceiro Databricks Gold ganha receita treinando time em Spark, otimizando Delta Lake, vendendo Unity Catalog. Parceiro Snowflake Premier ganha receita estruturando warehouses Snowflake, otimizando warehouses de cluster, vendendo Streamlit. Parceiro Google Cloud ganha receita em BigQuery + Looker + Vertex AI.</p>
 <p>Nenhum dos três pode honestamente recomendar que o cliente saia da sua plataforma — não por má-fé, mas porque a expertise está toda concentrada num lado da escolha. Pedir a um parceiro Databricks pra comparar com Snowflake é pedir a um treinador de futebol pra recomendar academia de natação. A resposta pode ser tecnicamente correta na superfície e estruturalmente enviesada na conclusão.</p>
@@ -230,7 +231,7 @@
 </blockquote>
 <h2>Vetor 1 — Formato de armazenamento</h2>
 <p>Aqui mora o lock-in mais antigo e mais sério. Quando dado está em formato proprietário fechado, migrar exige reescrever, reprocessar, e validar tudo.</p>
-<p><strong>Snowflake</strong> usa formato proprietário interno (FDN — Flexible Data Network). Cliente Snowflake puro tem todos os dados num formato que só Snowflake lê. Recentemente, Snowflake passou a suportar Iceberg (formato aberto) como mesa externa, mas a operação default ainda é interna. Saída plena exige <code>COPY INTO</code> de todas as tabelas pra S3 em Parquet, depois reingestão em outro warehouse. Em volume de 50TB, projeto de migração reversa custa US$ 200k–500k em consultoria especializada.</p>
+<p><strong>Snowflake</strong> usa formato proprietário interno (FDN — Flexible Data Network). Cliente Snowflake puro tem todos os dados num formato que só Snowflake lê. Recentemente, Snowflake passou a suportar Iceberg (formato aberto) como mesa externa, mas a operação default ainda é interna. Saída plena exige <code>COPY INTO</code> de todas as tabelas pra S3 em Parquet, depois reingestão em outro warehouse. Em volume de 50TB, projeto de migração reversa custa US$ 200k–500k em consultoria especializada. Essa convergência em torno do Iceberg, aliás, <a href="/blog/apache-iceberg-table-format-lakehouse.html">já deslocou onde o lock-in de fato mora — do formato de tabela pro catálogo que o gerencia</a>, o que reforça esse vetor sem eliminar os outros dois.</p>
 <p><strong>Databricks</strong> com Delta Lake usa formato aberto (Delta) sobre storage do cliente (S3/ADLS/GCS). Dado fica no cloud storage do cliente, em formato que Spark, DuckDB, Trino e outros leem. Migração reversa pra outro engine processador é trivial — basta apontar engine novo pro mesmo bucket. Lock-in do Databricks está em outro lugar (próximo vetor), não no formato.</p>
 <p><strong>BigQuery</strong> usa formato proprietário (Capacitor). Suporta exportação pra Parquet em GCS, mas dado interno é fechado. Saída plena exige extração completa via export jobs, similar ao Snowflake. Diferença vs Snowflake: BigQuery Storage Read API permite leitura externa sem exportação intermediária — facilita stack híbrido, mas não elimina lock-in.</p>
 <p>Pontuação prática:</p>
@@ -251,7 +252,7 @@
 <li><strong>BigQuery</strong>: lock-in médio-alto (SQL próximo do padrão, BQML e funções específicas não).</li>
 </ol>
 <h2>Vetor 3 — Integração com ecossistema da cloud</h2>
-<p>O lock-in mais subestimado: quanto o warehouse está costurado com outros serviços da mesma cloud.</p>
+<p>O lock-in mais subestimado: quanto o warehouse está costurado com outros serviços da mesma cloud. O zero-ETL é o exemplo mais recente desse padrão: <a href="/blog/zero-etl-mito-ou-realidade.html">cada integração nativa entre banco e warehouse</a> aumenta o custo de trocar de provedor, porque só funciona dentro da fronteira de quem construiu as duas pontas.</p>
 <p><strong>BigQuery</strong> vive dentro do Google Cloud. Integração nativa com Looker, Vertex AI, Pub/Sub, Dataflow, Cloud Storage. Migração reversa não é só warehouse — é renegociar todo o stack de dados que ficou em torno. Empresa com Looker + BigQuery + Vertex AI tem que migrar três produtos juntos. Custo de saída cresce exponencialmente com tempo dentro do GCP.</p>
 <p><strong>Snowflake</strong> roda multi-cloud (AWS, Azure, GCP). Esse é o argumento de marketing principal — &quot;Snowflake é neutro entre clouds&quot;. É verdade no compute — mas <a href="/blog/multi-cloud-mito-ou-estrategia.html">arquitetura multi-cloud intencional tem overhead operacional que vai muito além de escolher warehouse neutro de cloud</a>. Não é verdade em integrações: Snowflake Native Apps, Snowpark Container Services, Streamlit, Cortex são exclusivos. Time que adota essas camadas re-cria lock-in em outro nível.</p>
 <p><strong>Databricks</strong> roda em AWS, Azure e GCP nativamente. Tem integrações profundas com cada uma (especialmente Azure, via Microsoft partnership), mas o motor é portável entre clouds — workspace em AWS migra pra Azure com custo menor que outras opções. Lock-in real está em Unity Catalog (camada de governança) e Workflows (orquestração) — esses se migram com refatoração, não com simples export.</p>
@@ -328,28 +329,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/lakehouse-vs-warehouse.html">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">1 jul 2026</span>
+                <span class="post-date">1 dez 2026</span>
               </div>
-              <h3>Lakehouse não é silver bullet: quando warehouse simples ainda ganha</h3>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/observabilidade-de-dados.html">
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">30 jun 2026</span>
+                <span class="post-date">18 nov 2026</span>
               </div>
-              <h3>Observabilidade de dados: detectar falhas antes do stakeholder</h3>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/customer-data-platform-commodity.html">
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">24 jun 2026</span>
+                <span class="post-date">10 nov 2026</span>
               </div>
-              <h3>Customer Data Platform virou commodity — o que sobrou</h3>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -408,7 +409,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Human in the loop for AI agents: approving everything approves nothing | Kliente 360</title>
+  <meta name="description" content="Human in the loop only protects when approvals are rare and informed. How to decide where an agent asks, where it acts alone and how to spot rubber-stamping." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/humano-no-loop-agentes-ia-aprovacao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Human in the loop for AI agents: approving everything approves nothing | Kliente 360" />
+  <meta property="og:description" content="Human in the loop only protects when approvals are rare and informed. How to decide where an agent asks, where it acts alone and how to spot rubber-stamping." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/humano-no-loop-agentes-ia-aprovacao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/humano-no-loop-agentes-ia-aprovacao-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-11" />
+  <meta property="article:section" content="Applied AI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Human in the loop for AI agents: approving everything approves nothing | Kliente 360" />
+  <meta name="twitter:description" content="Human in the loop only protects when approvals are rare and informed. How to decide where an agent asks, where it acts alone and how to spot rubber-stamping." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Human in the loop for AI agents: approving everything approves nothing",
+  "description": "Human in the loop only protects when approvals are rare and informed. How to decide where an agent asks, where it acts alone and how to spot rubber-stamping.",
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-11-11",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/humano-no-loop-agentes-ia-aprovacao-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/humano-no-loop-agentes-ia-aprovacao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Applied AI",
+  "keywords": [
+    "human in the loop",
+    "human-in-the-loop",
+    "AI agents",
+    "human approval",
+    "automation bias",
+    "agent governance"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Applied AI",
+      "item": "https://kliente360.com/en/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Human in the loop for AI agents: approving everything approves nothing",
+      "item": "https://kliente360.com/blog/en/humano-no-loop-agentes-ia-aprovacao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is human in the loop for AI agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Human in the loop is the point in a workflow where the AI agent stops and waits for a person to approve, correct or reject an action before executing it. It differs from human <em>on</em> the loop, where the agent acts and the person reviews afterwards, with the power to correct. Both are valid controls, for different risk tiers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does every agent action need human approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and requiring approval on everything tends to reduce safety rather than increase it. Prior approval makes sense for irreversible, high-impact actions; reversible or low-impact actions are better served by technical limits, sampled after-the-fact review and observability. Concentrating approval on what matters is what keeps the reviewer attentive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you tell whether human approval has become rubber-stamping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Track the rejection or edit rate of submitted actions and periodically insert deliberately wrong cases into the queue. If the rate stays near zero and the test cases get approved, review has become rubber-stamping. If the test cases are rejected and the rate stays low, the action can move down a tier and gain autonomy."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 03 · AI</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Human in the loop for AI agents: approving everything approves nothing</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-11">11 Nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Human in the loop is the point where an AI agent stops and waits for a person to approve, correct or reject an action before executing it. It only reduces risk when it is rare, informed and reserved for costly or irreversible actions; approval on every action turns into rubber-stamping through fatigue and automation bias. The right design classifies each action by reversibility and impact, gives the reviewer context to decide and tracks the rejection rate to know whether review is still real.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Human in the loop</strong> has become the default answer to any question about AI agents. Can the agent make mistakes? Add a human approving. Legal is uncomfortable? Human approving. The problem is that this answer is usually designed as an &quot;approve&quot; button on every action, and a button pressed 200 times a day stops being a control. It becomes ritual. The person approves because the agent is almost always right, and on the day it is wrong, they approve that too.</p>
+<p>The market is learning this in practice. A <a href="https://venturebeat.com/orchestration/the-share-of-enterprises-trusting-ai-agents-to-make-production-changes-on-their-own-has-fallen-from-75-to-56-vb-intelligence-finds">VentureBeat Intelligence survey</a> published in October 2026, with 140 respondents, showed that the share of companies with agents in production expecting to keep human review for the foreseeable future rose from 20% in July to 42% in August. In the same sample, 61% of those using pre-deployment evaluation reported at least one customer-facing failure after the agent passed internal tests. Companies want more human in the loop. The question is whether that human will decide anything.</p>
+<h2>Why approval on every action becomes rubber-stamping</h2>
+<p>Approving everything looks like the safest design, and it is the one that fails most. Three mechanisms explain it.</p>
+<p><strong>Approval fatigue.</strong> When 98% of requests are correct, the reviewer learns that approving is the right behavior. After a few weeks, they read the title, not the content. The review is still recorded in the log, but attention has left it. It is the same phenomenon as a hospital alarm that rings too often: nobody runs anymore.</p>
+<p><strong>Automation bias.</strong> People tend to accept what an automated system proposes, especially when it sounds confident and well formatted. An agent that writes its justification in an assured tone makes rejection socially more expensive for the reviewer. The <a href="https://www.techtarget.com/searchcio/feature/Human-in-the-loop-shouldnt-rubber-stamp-decisions">TechTarget piece from June 2026</a> on the topic sums up the analysts it heard: reviewing large volumes of AI output is not cognitively engaging for anyone.</p>
+<p><strong>Reviewer without context.</strong> Many approval screens show the action (&quot;send email to customer X&quot;, &quot;apply a 12% discount&quot;) without showing the why: what data the agent used, which policy it invoked, what happens if the action is wrong. Without that, the human has no grounds to disagree. They can only trust or block everything.</p>
+<blockquote>
+<p>An approval that is never rejected is not a control; it is a delay with a signature.</p>
+</blockquote>
+<h2>Where the human needs to enter an agent&#39;s loop</h2>
+<p>The useful question is not &quot;does the agent need a human?&quot; but &quot;which actions do?&quot;. Two axes settle most cases: <strong>reversibility</strong> (can it be undone in minutes, at no cost?) and <strong>impact</strong> (how much does a mistake cost in money, customers or compliance?).</p>
+<p>Crossing the two gives four treatment tiers:</p>
+<ol>
+<li><strong>Reversible and low impact: the agent acts alone.</strong> Classifying a ticket, drafting an internal reply, updating a status field. The control here is observability and after-the-fact sampling, not prior approval.</li>
+<li><strong>Reversible and high impact: the agent acts, a human reviews afterwards.</strong> Rescheduling a delivery, changing a case priority. The agent executes, the action enters a review queue with a deadline, and the human corrects it if needed. This is what some call <em>human on the loop</em>.</li>
+<li><strong>Irreversible and low impact: the agent acts within a fixed limit.</strong> Sending a standard message, issuing a small-value coupon. The control is a coded ceiling (value, quantity, frequency), not a human.</li>
+<li><strong>Irreversible and high impact: a human approves first.</strong> A refund above a threshold, a contract change, data deletion, communication outside the template. Only here does prior approval make sense, and precisely because it is rare it tends to get read.</li>
+</ol>
+<p>It is the same logic we used when discussing <a href="/blog/en/agentforce-commerce-vender-sem-humano.html">when Agentforce Commerce can sell without a human in the loop</a>: low ticket and standard SKUs tolerate autonomy; price exceptions and contracts call for sign-off. The criterion changes by domain, but the matrix repeats.</p>
+<p>One point that often goes unnoticed: the tier 3 limit only really exists if the agent lacks the technical permission to exceed it. A ceiling written in the prompt is a suggestion. A ceiling enforced on the credential and on the tool&#39;s scope is a control, as we detailed when covering <a href="/blog/en/identidade-agente-ia-credencial-propria.html">giving an AI agent its own identity instead of a borrowed login</a>.</p>
+<h2>How to design an approval someone actually reads</h2>
+<p>Once you decide where approval goes, the design of the approval itself determines whether it works. The sequence we apply in projects:</p>
+<ol>
+<li><strong>Show the decision, not just the action.</strong> The approval screen shows what the agent wants to do, the data it used, the rule or policy it relied on and the effect if it is wrong. If the reviewer has to open three systems to understand it, they will approve without opening them.</li>
+<li><strong>Make rejection cheap.</strong> Rejecting must be as fast as approving, with a one-click reason (&quot;stale data&quot;, &quot;outside policy&quot;, &quot;sensitive customer&quot;). Expensive rejection becomes approval by exhaustion.</li>
+<li><strong>Cap the volume per reviewer.</strong> If an analyst gets more approvals a day than they can read carefully, the design has failed. A practical reference of ours (an estimate, not a market benchmark): above 30 to 50 approvals per person per day, review quality drops visibly.</li>
+<li><strong>Name who approves what.</strong> Refund approval belongs to finance; customer communication, to the process owner. A generic &quot;for the team&quot; queue has no owner and piles up.</li>
+<li><strong>Define what happens on silence.</strong> If nobody approves within X hours, does the action expire, escalate or proceed? For tier 4 actions, silence should never mean &quot;approved&quot;.</li>
+<li><strong>Insert test cases.</strong> From time to time, put a deliberately wrong action in the queue and see whether it gets rejected. It is the most direct way to know whether the reviewer is reading.</li>
+</ol>
+<h2>Rejection rate: the metric that shows whether review is real</h2>
+<p>Every human-in-the-loop flow should publish one number: <strong>the rejection or edit rate</strong> of submitted actions. It says more about the health of the control than any written policy.</p>
+<p>A rate near zero for weeks on end has two possible readings. Either the agent is so good at that action that prior approval has become waste and it should move down a tier, or the reviewer has stopped looking. The test cases from step 6 tell one reading from the other. A high, stable rate means the opposite: the agent is not ready for that action, and the human is doing the work the agent should be doing.</p>
+<p>The healthy movement is for the action to move down tiers over time, with evidence. It starts in tier 4, builds weeks of history with a low rejection rate and caught test cases, and moves to tier 2 with sampled after-the-fact review. That history is the argument for giving the agent more autonomy, and it only exists if review was measured from the start. It is the same principle as <a href="/blog/en/llm-como-juiz-validar-o-avaliador.html">reserving the human for borderline cases when one LLM evaluates another</a>: human attention is scarce and should go where the machine hesitates or the error is expensive.</p>
+<blockquote>
+<p>Agent autonomy is earned action by action, with a measured review history, never by decree.</p>
+</blockquote>
+<h2>What changes in agent governance</h2>
+<p>Treating human in the loop as design, not as a button, has organizational consequences. Someone has to own the tier matrix, revise it when the agent gains new tools and answer for the rejection rate like any other operational indicator. Without that, the matrix freezes on go-live day and the agent gains permissions without any action changing tier.</p>
+<p>The gain is twofold. Risk drops on the actions that matter, because human attention is no longer diluted across hundreds of trivial approvals. And the agent delivers more value, because low-risk actions stop waiting in a queue nobody reads carefully. A well-designed human in the loop decides less often and decides for real.</p>
+<h2>Questions that keep coming back</h2>
+<p>Common questions from teams putting AI agents into production with human approval.</p>
+<h2>What is human in the loop for AI agents?</h2>
+<p>Human in the loop is the point in a workflow where the AI agent stops and waits for a person to approve, correct or reject an action before executing it. It differs from human <em>on</em> the loop, where the agent acts and the person reviews afterwards, with the power to correct. Both are valid controls, for different risk tiers.</p>
+<h2>Does every agent action need human approval?</h2>
+<p>No, and requiring approval on everything tends to reduce safety rather than increase it. Prior approval makes sense for irreversible, high-impact actions; reversible or low-impact actions are better served by technical limits, sampled after-the-fact review and observability. Concentrating approval on what matters is what keeps the reviewer attentive.</p>
+<h2>How do you tell whether human approval has become rubber-stamping?</h2>
+<p>Track the rejection or edit rate of submitted actions and periodically insert deliberately wrong cases into the queue. If the rate stays near zero and the test cases get approved, review has become rubber-stamping. If the test cases are rejected and the rate stays low, the action can move down a tier and gain autonomy.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/en/pilares/ia/">
+              <div class="explore-kind">Practice · Applied AI</div>
+              <p>How we deliver Applied AI in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=ai">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 03 · AI</span>
+                <span class="post-date">2 Dec 2026</span>
+              </div>
+              <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 03 · AI</span>
+                <span class="post-date">24 Nov 2026</span>
+              </div>
+              <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/en/llm-como-juiz-validar-o-avaliador.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 03 · AI</span>
+                <span class="post-date">3 Nov 2026</span>
+              </div>
+              <h3>LLM as a judge: consistency is not validity — validate the evaluator</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

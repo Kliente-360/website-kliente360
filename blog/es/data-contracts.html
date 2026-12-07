@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Data contracts: la forma menos dolorosa de no romper producción",
   "description": "El pipeline se rompe el miércoles a las 17h porque un ingeniero de backend renombró un campo el lunes. Los data contracts existen para cerrar ese loop — y casi nadie los implementa.",
   "datePublished": "2026-02-25",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-08-20",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/data-contracts-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-08-20">20 ago 2026</time></span>
           </div>
         </div>
       </header>
@@ -224,7 +224,7 @@
 <h2>El problema que el data contract resuelve</h2>
 <p>En arquitectura tradicional, el dato fluye del sistema fuente (CRM, app, ERP) al warehouse sin ningún acuerdo formal sobre estructura. El ingeniero de backend asume que puede cambiar el schema libremente — &quot;es solo el banco de la aplicación&quot;. El equipo de datos se entera cuando algo se rompe. La relación queda en modo reactivo crónico.</p>
 <p>El data contract invierte esa dinámica. El equipo de datos (consumidor) declara explícitamente <em>de qué campos depende, con qué tipo, con qué semántica</em>. El equipo de backend (productor) se compromete a versionar cambios, dar aviso previo, y romper el contrato es una decisión consciente — no accidente.</p>
-<p>En la práctica, el contract vive en código: archivo YAML/JSON en un repositorio compartido, chequeado en CI, con versionado semántico. Cambio breaking exige major version + período de deprecation. Cambio aditivo es trivial. Quien intenta cambiar sin incrementar versión tiene el PR bloqueado.</p>
+<p>En la práctica, el contract vive en código: archivo YAML/JSON en un repositorio compartido, chequeado en CI, con versionado semántico. Cambio breaking exige major version + período de deprecation. Cambio aditivo es trivial. Quien intenta cambiar sin incrementar versión tiene el PR bloqueado. La misma lógica de sacar la disciplina de la cabeza de alguien y ponerla en código probado se aplica más allá del schema, en la <a href="/blog/es/governanca-dados-como-codigo.html">gobernanza de datos como código</a>: la regla de cumplimiento se vuelve prueba automatizada, no solo regla de schema.</p>
 <blockquote>
 <p>El data contract no es tecnología nueva. Es la vieja disciplina de API contract aplicada al dato — donde siempre debería haber estado, y nunca estuvo por inercia organizacional.</p>
 </blockquote>
@@ -318,28 +318,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/es/lakehouse-vs-warehouse.html">
+            <a class="card post-card" data-pillar="data" href="/blog/es/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">1 jul 2026</span>
+                <span class="post-date">1 dic 2026</span>
               </div>
-              <h3>Lakehouse no es la bala de plata: cuándo el warehouse sencillo sigue ganando</h3>
+              <h3>Datos en tiempo real: cuándo el streaming compensa y cuándo basta el batch</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/es/observabilidade-de-dados.html">
+            <a class="card post-card" data-pillar="data" href="/blog/es/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">30 jun 2026</span>
+                <span class="post-date">18 nov 2026</span>
               </div>
-              <h3>Observabilidad de datos: detectar fallos antes que el stakeholder</h3>
+              <h3>Postgres en la plataforma de datos: cuándo la base de la app se muda</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/es/customer-data-platform-commodity.html">
+            <a class="card post-card" data-pillar="data" href="/blog/es/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 02 · Data</span>
-                <span class="post-date">24 jun 2026</span>
+                <span class="post-date">10 nov 2026</span>
               </div>
-              <h3>Customer Data Platform se volvió commodity — qué queda</h3>
+              <h3>DuckDB y DuckLake: cuándo alcanza un warehouse de un solo nodo</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -398,7 +398,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

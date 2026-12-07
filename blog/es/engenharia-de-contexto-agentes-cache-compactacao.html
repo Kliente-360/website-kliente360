@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ingeniería de contexto para agentes: caché, compactación y costo de memoria | Kliente 360</title>
+  <meta name="description" content="La ingeniería de contexto decide qué ve el agente en cada llamada. Mira cómo caché, compactación y limpieza de herramientas controlan costo y calidad." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/engenharia-de-contexto-agentes-cache-compactacao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/engenharia-de-contexto-agentes-cache-compactacao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/engenharia-de-contexto-agentes-cache-compactacao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/engenharia-de-contexto-agentes-cache-compactacao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/engenharia-de-contexto-agentes-cache-compactacao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Ingeniería de contexto para agentes: caché, compactación y costo de memoria | Kliente 360" />
+  <meta property="og:description" content="La ingeniería de contexto decide qué ve el agente en cada llamada. Mira cómo caché, compactación y limpieza de herramientas controlan costo y calidad." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/engenharia-de-contexto-agentes-cache-compactacao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/engenharia-de-contexto-agentes-cache-compactacao-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-21" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ingeniería de contexto para agentes: caché, compactación y costo de memoria | Kliente 360" />
+  <meta name="twitter:description" content="La ingeniería de contexto decide qué ve el agente en cada llamada. Mira cómo caché, compactación y limpieza de herramientas controlan costo y calidad." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ingeniería de contexto para agentes: caché, compactación y costo de memoria",
+  "description": "La ingeniería de contexto decide qué ve el agente en cada llamada. Mira cómo caché, compactación y limpieza de herramientas controlan costo y calidad.",
+  "datePublished": "2026-10-21",
+  "dateModified": "2026-10-21",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/engenharia-de-contexto-agentes-cache-compactacao-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/engenharia-de-contexto-agentes-cache-compactacao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "ingeniería de contexto",
+    "prompt caching",
+    "compactación de contexto",
+    "memoria de agentes de IA",
+    "costo de agentes de IA",
+    "ventana de contexto"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ingeniería de contexto para agentes: caché, compactación y costo de memoria",
+      "item": "https://kliente360.com/blog/es/engenharia-de-contexto-agentes-cache-compactacao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es la ingeniería de contexto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La ingeniería de contexto es el diseño de lo que entra en la ventana del modelo en cada llamada de un agente: instrucciones, herramientas, historial, documentos recuperados y resultados anteriores. A diferencia de la ingeniería de prompts, que cuida la redacción de la instrucción, cuida la composición, el orden y el tamaño de todo lo que el modelo lee, y cuándo cada parte se cachea, se limpia o se resume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El prompt caching realmente reduce el costo de un agente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y más que en aplicaciones de una sola llamada, porque el agente reenvía el mismo prefijo muchas veces. En la documentación de Anthropic, leer del caché cuesta 0,1 veces el precio base de entrada en la mayoría de los modelos. La ganancia depende de mantener idéntico el comienzo del contexto entre llamadas; cualquier valor variable arriba del prompt anula el efecto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo compactar el historial de un agente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuando el contexto se acerca al límite de la ventana o la calidad empieza a caer en tareas largas, y después de haber reducido la salida de herramientas y activado el caché. Compactar demasiado pronto puede costar más, porque el resumen invalida parte del caché, y arriesga perder detalles que la tarea aún usa. Define qué nunca puede resumirse y mide antes y después."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Ingeniería de contexto para agentes: caché, compactación y costo de memoria</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-21">21 oct 2026</time>
+            <span class="sep">·</span>
+            <span>6 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>La ingeniería de contexto es el diseño de lo que entra en la ventana del modelo en cada llamada de un agente: instrucciones, herramientas, historial y resultados. Como el agente reenvía ese contexto completo en cada paso, domina tanto la factura como la calidad de la respuesta. Tres mecanismos lo controlan — caché de prefijo estable, limpieza de resultados de herramientas y compactación por resumen — y el orden en que se aplican importa más que la elección del proveedor.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Un</strong> agente de IA no tiene memoria: tiene un texto que crece. En cada paso del loop — llamar una herramienta, leer el resultado, decidir el siguiente movimiento — el historial completo vuelve al modelo como entrada. La ingeniería de contexto es el diseño de lo que entra en esa ventana en cada llamada: instrucciones, definiciones de herramientas, historial, documentos recuperados y salidas anteriores. En un chat de tres mensajes el detalle pasa inadvertido. En un agente que hace veinte llamadas para cerrar una tarea, es la mayor línea de la factura y la causa más común de una respuesta que &quot;se pierde&quot; a mitad de camino.</p>
+<p>El tema se volvió práctico en 2026 porque los proveedores empezaron a ofrecer las piezas como recursos de API — caché explícito, compactación en el servidor, limpieza de resultados por regla. Lo que no vino listo es el criterio de cuándo usar cada una.</p>
+<h2>Por qué el agente paga el contexto varias veces</h2>
+<p>El costo de un agente no viene de lo que escribe, sino de lo que relee. Un ejemplo con números nuestros, solo para dar orden de magnitud: un agente con prefijo fijo de 30 mil tokens (instrucciones, herramientas, documentos de referencia) que agrega 2 mil tokens por paso y corre 20 pasos envía, en total, cerca de 980 mil tokens de entrada. Lo que el modelo genera de salida es una fracción de eso.</p>
+<p>Dos efectos se suman. El primero es financiero: el precio de entrada se cobra en cada reenvío. El segundo es de calidad: la documentación de Anthropic registra que <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">la calidad de la respuesta se degrada a medida que la conversación crece</a>, y por eso mantener el contexto pequeño aparece como objetivo propio, más allá del ahorro. Contexto inflado cuesta más y entrega menos.</p>
+<blockquote>
+<p>El agente no paga por lo que escribe; paga por lo que relee en cada paso del loop.</p>
+</blockquote>
+<p>Quien ya trabajó <a href="/blog/es/custos-reais-de-inferencia.html">los cinco patrones de costo de inferencia</a> reconoce el problema: el truncamiento de contexto y el caché ya estaban ahí. La diferencia es que, en un agente, el contexto no es una entrada que controlas en el origen — lo produce el propio loop.</p>
+<h2>Capa 1: caché de prefijo estable</h2>
+<p>El caché de prompt reutiliza el tramo inicial que se repite entre llamadas. Según la <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">documentación de prompt caching de Anthropic</a>, escribir en el caché de 5 minutos cuesta 1,25 veces el precio base de entrada, y leer del caché cuesta 0,1 veces en la mayoría de los modelos (menos en los más nuevos). El plazo por defecto es de 5 minutos, renovado sin costo en cada uso, con opción de 1 hora a mayor costo. Los prompts por debajo de un mínimo de tokens — que varía por modelo — simplemente no se cachean, sin error alguno.</p>
+<p>En el ejemplo anterior, cachear solo el prefijo fijo lleva el gasto equivalente de 980 mil a unos 475 mil tokens. Cachear también el historial, de forma incremental, lo deja cerca de 180 mil. Es estimación nuestra, pero el patrón es robusto: el ahorro viene de mantener idéntico el comienzo del contexto.</p>
+<p>Eso crea una regla de diseño que pocos respetan:</p>
+<ol>
+<li><strong>Orden del contexto: de lo más estable a lo más volátil.</strong> Instrucciones, herramientas y documentos fijos primero; historial después; la pregunta actual al final.</li>
+<li><strong>Nada que cambie al comienzo.</strong> Fecha y hora, ID de usuario o contador de sesión arriba del prompt de sistema invalidan todo el caché en cada llamada.</li>
+<li><strong>Herramientas en orden fijo.</strong> Reordenar la lista de herramientas rompe el prefijo.</li>
+<li><strong>Revisar el uso, no la intención.</strong> Los campos de uso de la respuesta muestran cuántos tokens se leyeron del caché; cero en ambos contadores significa que nada se cacheó.</li>
+</ol>
+<h2>Capa 2: limpiar lo que devolvió la herramienta</h2>
+<p>En un agente, la mayor hinchazón rara vez es la conversación; es el resultado de herramienta. Una consulta SQL que devuelve 300 filas, una página HTML entera, un JSON de CRM con cincuenta campos que el agente nunca vuelve a consultar. Ese material queda en el historial y se relee en cada paso siguiente.</p>
+<p>La limpieza por regla — borrar resultados antiguos de herramienta, conservar solo el rastro de que la llamada ocurrió — es la forma más segura de reducir contexto, porque no depende de que un modelo decida qué importa. La propia documentación de Anthropic separa <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">limpieza por regla de resumen por modelo</a> como mecanismos distintos. El riesgo es borrar el dato que un paso futuro necesitaría; por eso la regla debe ser explícita (&quot;resultados con más de N pasos, salvo los de la herramienta X&quot;) y probada.</p>
+<p>La mejor limpieza, sin embargo, ocurre antes: una herramienta que devuelve solo los campos pedidos, en lugar del registro completo. Es el mismo principio de <a href="/blog/es/rag-na-pratica.html">recuperar bien en lugar de generar más</a> — el cuello de botella está en lo que llega al modelo.</p>
+<h2>Capa 3: compactar por resumen, con criterio</h2>
+<p>La compactación reemplaza los turnos antiguos por un resumen escrito por el propio modelo. Según la documentación, tiene <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">modalidades bajo demanda y por umbral de tokens, ambas en beta</a>, y permite mantener los turnos recientes literales y escribir tu propio prompt de resumen. Este último punto importa: el resumen por defecto puede descartar justo lo que un paso futuro necesita, como un identificador, una decisión del usuario o una restricción acordada al inicio.</p>
+<p>La compactación tiene un costo oculto: el resumen reescribe el comienzo del historial y, con eso, invalida parte del caché. Un relato de ingeniería basado en evaluaciones de un producto de tutoría, <a href="https://www.louisbouchard.ai/context-engineering-2026/">publicado por Louis Bouchard</a>, sostiene que con caché activo mantener todo suele ser más barato, más rápido y mejor para recordar que resumir. Es un caso, no una ley — pero cambia la pregunta de &quot;¿cuándo compactar?&quot; a &quot;¿qué límite concreto me obliga a compactar?&quot;.</p>
+<p>Nuestro orden de decisión, en secuencia:</p>
+<ol>
+<li>Reducir lo que devuelven las herramientas.</li>
+<li>Estabilizar el prefijo y activar el caché.</li>
+<li>Limpiar por regla los resultados antiguos.</li>
+<li>Compactar solo cuando la ventana o la degradación de calidad lo exijan, con prompt de resumen propio y una lista de lo que nunca puede perderse.</li>
+<li>Sacar lo permanente del contexto y guardarlo fuera (base de datos, archivo de notas), recuperándolo bajo demanda.</li>
+</ol>
+<h2>Cómo saber si el contexto está funcionando</h2>
+<p>El contexto bien diseñado se mide, no se presume. Dos métricas bastan para empezar: tokens de entrada por tarea concluida (no por llamada) y tasa de lectura de caché. Para calidad, el instrumento es el mismo que para <a href="/blog/es/avaliacao-de-agentes.html">evaluar agentes con casos reales</a>: correr la misma suite antes y después de cada cambio de contexto, porque limpiar o compactar mal solo aparece como una tarea que falla diez pasos después. Sin la suite, optimizar contexto es una apuesta.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Dudas frecuentes de equipos que empiezan a llevar agentes a producción.</p>
+<h2>¿Qué es la ingeniería de contexto?</h2>
+<p>La ingeniería de contexto es el diseño de lo que entra en la ventana del modelo en cada llamada de un agente: instrucciones, herramientas, historial, documentos recuperados y resultados anteriores. A diferencia de la ingeniería de prompts, que cuida la redacción de la instrucción, cuida la composición, el orden y el tamaño de todo lo que el modelo lee, y cuándo cada parte se cachea, se limpia o se resume.</p>
+<h2>¿El prompt caching realmente reduce el costo de un agente?</h2>
+<p>Sí, y más que en aplicaciones de una sola llamada, porque el agente reenvía el mismo prefijo muchas veces. En la documentación de Anthropic, leer del caché cuesta 0,1 veces el precio base de entrada en la mayoría de los modelos. La ganancia depende de mantener idéntico el comienzo del contexto entre llamadas; cualquier valor variable arriba del prompt anula el efecto.</p>
+<h2>¿Cuándo compactar el historial de un agente?</h2>
+<p>Cuando el contexto se acerca al límite de la ventana o la calidad empieza a caer en tareas largas, y después de haber reducido la salida de herramientas y activado el caché. Compactar demasiado pronto puede costar más, porque el resumen invalida parte del caché, y arriesga perder detalles que la tarea aún usa. Define qué nunca puede resumirse y mide antes y después.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dic 2026</span>
+              </div>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

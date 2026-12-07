@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Postgres in the data platform: when the app database changes address | Kliente 360</title>
+  <meta name="description" content="Lakebase and Snowflake Postgres move the application database into the data platform. Five questions to decide when the move pays off." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/postgres-plataforma-de-dados-lakebase.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/postgres-plataforma-de-dados-lakebase.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/postgres-plataforma-de-dados-lakebase.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/postgres-plataforma-de-dados-lakebase.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/postgres-plataforma-de-dados-lakebase.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Postgres in the data platform: when the app database changes address | Kliente 360" />
+  <meta property="og:description" content="Lakebase and Snowflake Postgres move the application database into the data platform. Five questions to decide when the move pays off." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/postgres-plataforma-de-dados-lakebase.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/postgres-plataforma-de-dados-lakebase-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-18" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Postgres in the data platform: when the app database changes address | Kliente 360" />
+  <meta name="twitter:description" content="Lakebase and Snowflake Postgres move the application database into the data platform. Five questions to decide when the move pays off." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Postgres in the data platform: when the app database changes address",
+  "description": "Lakebase and Snowflake Postgres move the application database into the data platform. Five questions to decide when the move pays off.",
+  "datePublished": "2026-11-18",
+  "dateModified": "2026-11-18",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/postgres-plataforma-de-dados-lakebase-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/postgres-plataforma-de-dados-lakebase.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "Postgres in the data platform",
+    "Databricks Lakebase",
+    "Snowflake Postgres",
+    "OLTP and OLAP",
+    "pg_lake",
+    "database for AI agents"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Postgres in the data platform: when the app database changes address",
+      "item": "https://kliente360.com/blog/en/postgres-plataforma-de-dados-lakebase.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Databricks Lakebase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Databricks Lakebase is a managed, serverless PostgreSQL database, built on Neon&#39;s technology, that runs inside the Databricks platform. It separates storage and compute, scales to zero when idle, creates instant copies of the database and syncs operational data with the lakehouse under Unity Catalog. It is generally available on AWS, Azure and Google Cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Lakebase or Snowflake Postgres replace the application database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They do for new, moderate-volume applications, especially when data needs to reach analytics, models or agents quickly. For the core database of a legacy system, with heavy load and mature operations, a dedicated database remains safer. The main criterion is who consumes the data and who answers the incident."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Lakebase and Snowflake Postgres?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are Postgres managed by the data platform vendor, but they connect to the analytical side in different ways. Lakebase inherits Neon&#39;s serverless architecture and syncs tables with the Databricks lakehouse. Snowflake Postgres comes from Crunchy Data and uses pg_lake to read and write Iceberg and Parquet from Postgres itself. In practice, the choice follows the platform the company already runs."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Postgres in the data platform: when the app database changes address</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-18">18 Nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Lakebase (Databricks) and Snowflake Postgres are PostgreSQL databases managed by the data platform vendor itself, with a native path between transactional and analytical data. They do not merge OLTP and OLAP into a single engine: they change who operates the bridge between the two and under which governance. The move pays off for new applications, agent memory and data served to models; for the core database of a legacy system under heavy load, a dedicated database remains the safer choice.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Postgres in the data platform</strong> was an odd idea until 2025. The application database lived on one side, the warehouse on the other, and between them ran a change data capture pipeline someone on the team had to maintain. In May 2025, Databricks announced the purchase of Neon, a serverless Postgres company, for about US$1 billion. Shortly after, Snowflake bought Crunchy Data, at a reported value of about US$250 million. In 2026, the two products that came out of those deals reached general availability.</p>
+<p>The question that reaches the decision-maker is direct: should my application database live inside the data platform I already pay for? The short answer is &quot;sometimes&quot;. This piece separates what these products actually deliver, what stays the same, and five questions to decide case by case. Where a number comes from a vendor, we say so.</p>
+<h2>What Lakebase and Snowflake Postgres actually are</h2>
+<p>Both are managed PostgreSQL, operated by the data platform vendor, with a native path to the analytical side. The difference lies in how that path is designed.</p>
+<p><strong>Lakebase</strong> inherits Neon&#39;s architecture: storage separated from compute, autoscaling, shutdown when idle (<em>scale-to-zero</em>) and instant copies of the database for development (<em>branching</em>). According to <a href="https://www.databricks.com/blog/databricks-lakebase-generally-available">Databricks&#39; general availability announcement</a>, from February 2026, it supports up to 8 TB per instance, Postgres 17 with pgvector, point-in-time recovery and <em>sync tables</em> that keep operational data synchronized with the lakehouse under Unity Catalog. General availability started on AWS, reached Azure in March and Google Cloud at the end of October.</p>
+<p><strong>Snowflake Postgres</strong> builds on Crunchy Data&#39;s technology and on pg_lake, an extension Snowflake open-sourced under the Apache license in November 2025. With it, Postgres itself reads and writes Apache Iceberg tables and Parquet files in object storage. Snowflake claims compatibility with existing Postgres applications and support for extensions such as pgvector and PostGIS, and the service is generally available on AWS and Azure.</p>
+<blockquote>
+<p>Neither of them merges transactional and analytical into one engine. They change who operates the bridge between the two.</p>
+</blockquote>
+<p>This matters because the thesis that &quot;OLAP does not live in OLTP&quot;, which we defended when reviewing <a href="/blog/en/modern-data-stack-2026.html">what survived of the Modern Data Stack in 2026</a>, still stands. The transactional database is still Postgres, with Postgres&#39; limits. The warehouse is still a warehouse. What changes is the address and the bill.</p>
+<h2>Why data vendors want the app database</h2>
+<p>The commercial argument has two sides. The first is the bridge. Anyone who read our analysis of <a href="/blog/en/zero-etl-mito-ou-realidade.html">the zero-ETL promise</a> will recognize the pattern: the vendor takes over replication between the database and analytics, and the team stops maintaining hand-written CDC connectors. That is a real gain for anyone running that bridge today with two or three fragile pipelines.</p>
+<p>The second side is agents. When it bought Neon, Databricks said more than 80% of the databases created on the platform were provisioned by AI agents, not by people. It is the company&#39;s own data, not an independent measurement, but it points in a direction: agents and AI-generated applications need small, cheap, disposable databases, created and deleted in seconds. Persistent agent memory, data served to models in real time and analytics embedded in applications are the use cases both vendors highlight.</p>
+<p>For the vendor there is also a third, less spoken reason: the operational database is where data is born. Whoever hosts the birth of the data has an advantage in hosting everything else.</p>
+<h2>What does not change when Postgres enters the data platform</h2>
+<p>Postgres managed by the data platform is still Postgres. That brings good and bad news.</p>
+<p>The good news is the exit. Because it is Postgres-compatible, the database can be exported with the usual tools, such as <code>pg_dump</code> and logical replication. The risk of being stuck is lower than with a proprietary format.</p>
+<p>The bad news is that the features that justify the move (lakehouse sync, <em>branching</em>, unified governance) belong to the vendor, not to Postgres. Leaving the database is easy; leaving the way of working built around it is not. It is the same logic we described in <a href="/blog/en/databricks-snowflake-bigquery-lock-in.html">lock-in and exit costs across Databricks, Snowflake and BigQuery</a>, now applied to the layer that holds up the application in production.</p>
+<p>Three practical limits also remain:</p>
+<ol>
+<li><strong>Capacity per instance.</strong> Lakebase&#39;s 8 TB ceiling covers most new applications, but not the core database of an ERP that has been growing for ten years.</li>
+<li><strong>Cold-start latency.</strong> Scaling to zero saves money in idle environments and charges for it in response time on the first connection. In customer-facing applications, this has to be measured, not assumed.</li>
+<li><strong>Schema change.</strong> The managed bridge replicates data, but it does not stop a column renamed in the app from breaking the analytical model. The contract between whoever writes and whoever reads is still the team&#39;s job.</li>
+</ol>
+<h2>Five questions to decide whether the app database should move</h2>
+<p>The rule we use: the move pays off when at least four of the five answers point to the data platform. With fewer, a dedicated database (RDS, Aurora, Cloud SQL, Azure Database) remains the safer default.</p>
+<ol>
+<li><strong>Who consumes the data the app generates?</strong> If analytics, models or agents need the data within minutes, the managed bridge is worth a lot. If the data only feeds a monthly report, a simple pipeline will do.</li>
+<li><strong>What is the size and profile of the transactional load?</strong> New applications with moderate volume and irregular peaks fit autoscaling. High, constant write load, thousands of connections and a database close to the capacity ceiling call for a dedicated database.</li>
+<li><strong>Has the data platform already been chosen?</strong> The product only makes sense on the platform the company already runs. Choosing Databricks or Snowflake because of the embedded Postgres reverses the order of the decision.</li>
+<li><strong>Who answers the incident at 3 a.m.?</strong> A production application database has on-call. If it now lives in the data platform account, the data team inherits part of that on-call, or the responsibility ends up with no owner. Settle this before migrating.</li>
+<li><strong>How much does leaving cost?</strong> List what depends on vendor-exclusive features: sync, <em>branching</em>, catalog permissions. If the list is long, treat the choice as long term, with the same seriousness as choosing the warehouse.</li>
+</ol>
+<h2>Where it makes sense to start, and where it does not</h2>
+<p>The lowest-risk entry point is new workloads. Internal data applications, agent memory and state, data served to models in real time and development environments that need copies of the database in seconds. In those cases, the gain from not maintaining your own bridge shows up quickly, and mistakes are cheap.</p>
+<p>The highest-risk move is migrating the core database of a legacy system that works. A mature transactional database has backup routines, on-call, fine-tuning and people who know its quirks. Moving it to gain an automatic bridge trades a known problem for an unknown one. Our estimate, based on the projects we follow: for a mid-sized company, the first application on the data platform should be a new one, and the decision about the legacy system comes after six months of real operation.</p>
+<blockquote>
+<p>Start with the new app, not with the database that runs payroll. The managed bridge proves itself where mistakes are cheap.</p>
+</blockquote>
+<p>The move by both vendors is serious and will continue. That does not oblige anyone to move now. It does oblige you to stop treating the application database and the data platform as decisions that never meet.</p>
+<h2>Questions that keep coming back</h2>
+<p>Three doubts come up in almost every conversation about Postgres inside the data platform.</p>
+<h2>What is Databricks Lakebase?</h2>
+<p>Databricks Lakebase is a managed, serverless PostgreSQL database, built on Neon&#39;s technology, that runs inside the Databricks platform. It separates storage and compute, scales to zero when idle, creates instant copies of the database and syncs operational data with the lakehouse under Unity Catalog. It is generally available on AWS, Azure and Google Cloud.</p>
+<h2>Do Lakebase or Snowflake Postgres replace the application database?</h2>
+<p>They do for new, moderate-volume applications, especially when data needs to reach analytics, models or agents quickly. For the core database of a legacy system, with heavy load and mature operations, a dedicated database remains safer. The main criterion is who consumes the data and who answers the incident.</p>
+<h2>What is the difference between Lakebase and Snowflake Postgres?</h2>
+<p>Both are Postgres managed by the data platform vendor, but they connect to the analytical side in different ways. Lakebase inherits Neon&#39;s serverless architecture and syncs tables with the Databricks lakehouse. Snowflake Postgres comes from Crunchy Data and uses pg_lake to read and write Iceberg and Parquet from Postgres itself. In practice, the choice follows the platform the company already runs.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">28 Oct 2026</span>
+              </div>
+              <h3>Data mesh in 2026: what survived the hype and what became a data product</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

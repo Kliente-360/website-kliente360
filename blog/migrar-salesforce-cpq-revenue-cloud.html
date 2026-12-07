@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar | Kliente 360</title>
+  <meta name="description" content="O Salesforce CPQ não vende mais licença nova, mas não tem data de fim. Quando migrar para o Revenue Cloud compensa e quando esperar é a decisão certa." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/migrar-salesforce-cpq-revenue-cloud.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/migrar-salesforce-cpq-revenue-cloud.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/migrar-salesforce-cpq-revenue-cloud.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/migrar-salesforce-cpq-revenue-cloud.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/migrar-salesforce-cpq-revenue-cloud.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar | Kliente 360" />
+  <meta property="og:description" content="O Salesforce CPQ não vende mais licença nova, mas não tem data de fim. Quando migrar para o Revenue Cloud compensa e quando esperar é a decisão certa." />
+  <meta property="og:url" content="https://kliente360.com/blog/migrar-salesforce-cpq-revenue-cloud.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/migrar-salesforce-cpq-revenue-cloud-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-25" />
+  <meta property="article:section" content="Salesforce" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar | Kliente 360" />
+  <meta name="twitter:description" content="O Salesforce CPQ não vende mais licença nova, mas não tem data de fim. Quando migrar para o Revenue Cloud compensa e quando esperar é a decisão certa." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar",
+  "description": "O Salesforce CPQ não vende mais licença nova, mas não tem data de fim. Quando migrar para o Revenue Cloud compensa e quando esperar é a decisão certa.",
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-11-25",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/migrar-salesforce-cpq-revenue-cloud-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/migrar-salesforce-cpq-revenue-cloud.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Salesforce",
+  "keywords": [
+    "migrar Salesforce CPQ",
+    "Salesforce CPQ fim de venda",
+    "Revenue Cloud Advanced",
+    "migração CPQ para Revenue Cloud",
+    "Salesforce Revenue Cloud"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salesforce",
+      "item": "https://kliente360.com/pilares/salesforce/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar",
+      "item": "https://kliente360.com/blog/migrar-salesforce-cpq-revenue-cloud.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Salesforce CPQ vai deixar de funcionar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não há data para isso. O Salesforce CPQ está em fim de venda desde março de 2025: não vende licença para cliente novo e não recebe funcionalidade nova, mas clientes atuais continuam usando, comprando usuários, renovando e recebendo suporte e correções críticas. Datas de fim de vida que circulam no mercado são estimativas de terceiros, não anúncio da Salesforce."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto tempo leva migrar do Salesforce CPQ para o Revenue Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Salesforce estima de 3 a 6 meses para uma migração típica, do discovery ao go-live, com prazos maiores para implementações complexas. Na prática, o fator que mais pesa é o estado do catálogo de produtos e a quantidade de regras de preço e scripts customizados, porque esses elementos não mapeiam diretamente e precisam ser redesenhados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dá para usar o Salesforce CPQ e o Revenue Cloud na mesma org?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A Salesforce permite a coexistência dos pacotes de CPQ e Billing com o Revenue Cloud na mesma org, desde que as licenças e funcionalidades necessárias estejam habilitadas. Isso viabiliza a abordagem de ponte, em que negócio novo entra no Revenue Cloud e contratos existentes seguem no CPQ até a renovação."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="sf" data-pagefind-body data-pagefind-filter="pillar:sf">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 01 · Salesforce</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Salesforce CPQ em fim de venda: migrar para Revenue Cloud agora ou esperar</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-25">25 nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Fim de venda do Salesforce CPQ significa que o produto não recebe licença nova nem funcionalidade nova, mas continua suportado e renovável, sem data de fim de vida anunciada. Migrar para o Revenue Cloud (antes Revenue Cloud Advanced) não é troca de ferramenta: é redesenho de catálogo, preço e contrato, porque objetos, regras de preço e scripts do CPQ não têm equivalente direto. Compensa migrar agora quem está mudando o modelo de receita ou carrega CPQ muito customizado; quem tem modelo estável pode esperar, desde que use o tempo para limpar o catálogo.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Migrar do Salesforce CPQ para o Revenue Cloud</strong> virou pauta obrigatória em toda conversa de renovação desde que a Salesforce colocou o CPQ em fim de venda, em março de 2025. A empresa que cota pelo CRM ouve a mesma pergunta do executivo de contas e do parceiro: quando vocês vão migrar? A resposta honesta, para boa parte dessas empresas, é &quot;não agora&quot;. Para outra parte, é &quot;já estão atrasados&quot;. O que separa uma da outra não é a idade da implementação, é o modelo de receita.</p>
+<p>O ponto de partida precisa ser preciso, porque o mercado está cheio de versões alarmistas. Segundo a <a href="https://www.salesforce.com/sales/cpq/end-of-life/">página oficial da Salesforce sobre o tema, atualizada em julho de 2026</a>, o CPQ está em <strong>fim de venda, não em fim de vida</strong>. Cliente atual continua usando, compra usuário adicional, renova contrato e recebe suporte e correções críticas. O que acabou foi a licença para cliente novo e a funcionalidade nova. Não existe data de desligamento anunciada nem migração forçada.</p>
+<h2>O que fim de venda muda de fato no Salesforce CPQ</h2>
+<p>Fim de venda é um relógio sem mostrador. Nada quebra amanhã, mas a plataforma parou de andar no ponto em que o CPQ está. Toda a inovação de preço, cotação, pedido e faturamento passou a ir para o Revenue Cloud e o Revenue Cloud Billing. O CPQ entrou em fase de manutenção.</p>
+<p>Na prática, isso tem três consequências que aparecem antes de qualquer data oficial:</p>
+<ul>
+<li><strong>O que o negócio pedir de novo, o CPQ não vai ganhar.</strong> Preço por consumo, modelos híbridos, venda por parceiro e por e-commerce, integração nativa com agentes. Tudo isso a Salesforce constrói no Revenue Cloud.</li>
+<li><strong>A customização vira a única forma de evoluir.</strong> Sem funcionalidade nova, cada pedido do comercial vira regra de preço, script de cálculo (o famoso QCP, em JavaScript) ou campo customizado. A dívida cresce exatamente onde a migração vai doer depois.</li>
+<li><strong>O mercado de profissionais encolhe devagar.</strong> Quem está começando carreira estuda Revenue Cloud. O especialista em CPQ fica mais raro e mais caro a cada ano.</li>
+</ul>
+<p>Datas de fim de vida que circulam por aí, como &quot;2029 ou 2030&quot;, são estimativas de consultorias e fornecedores de ferramenta, não anúncio da Salesforce. Vale tratá-las como hipótese de planejamento, nunca como prazo.</p>
+<blockquote>
+<p>Fim de venda não é prazo para migrar. É aviso de que cada customização nova no CPQ encarece a saída.</p>
+</blockquote>
+<h2>Por que migrar não é trocar de ferramenta</h2>
+<p>O erro mais caro nessa decisão é imaginar a migração como upgrade de versão. O CPQ é um <strong>pacote gerenciado</strong> instalado sobre a plataforma, com objetos próprios e lógica de cotação presa à interface. O Revenue Cloud é nativo do core da Salesforce, com API primeiro e modelo de dados padrão. A própria comparação publicada pela Salesforce mostra o tamanho da distância:</p>
+<ol>
+<li><strong>Catálogo.</strong> O CPQ trabalha com bundles e opções por SKU. O Revenue Cloud trabalha com catálogo baseado em atributos. Um catálogo com 3.000 SKUs que são, na verdade, 40 produtos com variações não se transporta: precisa ser remodelado.</li>
+<li><strong>Preço.</strong> Regras de preço e scripts customizados do CPQ dão lugar a procedimentos de preço declarativos. A lógica de negócio precisa ser reescrita, não copiada.</li>
+<li><strong>Configurador.</strong> Regras de produto viram modelo de restrições.</li>
+<li><strong>Assinaturas.</strong> Aditivos e renovações no CPQ partem do contrato. No Revenue Cloud, partem do ativo. Isso afeta como a base instalada é migrada e como o financeiro enxerga receita recorrente.</li>
+</ol>
+<p>A Salesforce é explícita: objetos, campos customizados, regras de preço e scripts específicos do CPQ <strong>não mapeiam diretamente</strong> para o Revenue Cloud. Objetos padrão migram com facilidade; o resto exige migração estruturada. A Salesforce estima de 3 a 6 meses para uma migração típica, do discovery ao go-live, e mais para implementações complexas. Pela nossa experiência com orgs de médio porte, o que estoura esse prazo é quase sempre o catálogo, não a tecnologia.</p>
+<p>Há ainda o ruído de nome. O produto já se chamou Revenue Lifecycle Management, Revenue Cloud Advanced, Agentforce Revenue Management e, nas páginas mais recentes da Salesforce, voltou a aparecer como Revenue Cloud. No <a href="/blog/sales-cloud-vira-agentforce-sales.html">post sobre a troca de Sales Cloud por Agentforce Sales</a> registramos a fase &quot;Agentforce&quot;. É o mesmo produto em todas as etapas; o que importa é o escopo contratado, não a etiqueta.</p>
+<h2>Quando migrar agora compensa e quando esperar é a decisão certa</h2>
+<p>A decisão fica mais simples quando sai do campo da tecnologia e entra no da receita. Na nossa leitura, quatro sinais indicam que esperar custa mais do que migrar:</p>
+<ol>
+<li><strong>O modelo de receita está mudando.</strong> Entrada de cobrança por consumo, planos híbridos, venda por canal de parceiros ou autoatendimento. O CPQ cobre mal consumo e foi desenhado para venda direta; cada adaptação vira código que não vai migrar.</li>
+<li><strong>O CPQ já é mais script do que configuração.</strong> Se o QCP tem milhares de linhas e só uma pessoa entende, a migração é também uma chance de tirar a regra de negócio da cabeça de alguém. Esse é o mesmo padrão da <a href="/blog/divida-tecnica-salesforce-automacao.html">dívida técnica de automação sobreposta no Salesforce</a>: camadas que ninguém mais consegue explicar.</li>
+<li><strong>Há um redesenho comercial em curso.</strong> Novo catálogo, nova política de desconto, nova linha de produto. Fazer isso no CPQ e depois de novo no Revenue Cloud é pagar duas vezes.</li>
+<li><strong>Faturamento é o gargalo.</strong> Se o pós-venda depende de planilha entre CPQ e ERP, o par Revenue Cloud e Revenue Cloud Billing ataca a causa, não o sintoma.</li>
+</ol>
+<p>O contrário também vale. Esperar é legítimo quando o modelo comercial é estável, o CPQ tem pouca customização, a cotação funciona e há prioridades maiores na fila, como qualidade de dados ou o próprio rollout de agentes. Nesse caso, o CPQ continua suportado e a migração pode ser planejada para uma janela de renovação futura.</p>
+<p>O que não é legítimo é esperar sem fazer nada. Quem adia a migração deveria usar o tempo para congelar customizações novas no CPQ e limpar o catálogo.</p>
+<blockquote>
+<p>O catálogo limpo é o único trabalho de CPQ que sobrevive intacto à migração para o Revenue Cloud.</p>
+</blockquote>
+<h2>Seis passos para preparar a migração sem parar a cotação</h2>
+<p>Seja agora ou em dois anos, a sequência que recomendamos é a mesma:</p>
+<ol>
+<li><strong>Inventarie a lógica, não só os objetos.</strong> Liste regras de preço, regras de produto, scripts de cálculo, fluxos e integrações que tocam cotação. Para cada item, anote a regra de negócio que ele implementa, em português, sem jargão.</li>
+<li><strong>Racionalize o catálogo antes de tudo.</strong> Agrupe SKUs em produtos com atributos, aposente o que não vende há 12 meses e defina dono para cada família. É o passo que mais reduz prazo e o que mais depende do comercial, não da TI.</li>
+<li><strong>Escolha a abordagem pelo que o negócio vai mudar.</strong> A Salesforce descreve quatro: transposição com redesenho mínimo (<em>lift and shift</em>), transformação seletiva, racionalização completa, ou começar pelo Revenue Cloud numa unidade ou linha de produto nova. Transpor um catálogo bagunçado só muda a bagunça de lugar.</li>
+<li><strong>Prefira a ponte ao big bang.</strong> CPQ e Revenue Cloud podem coexistir na mesma org com as licenças certas. Negócio novo entra no Revenue Cloud; contratos existentes seguem no CPQ até a renovação. Reduz o risco de parar a cotação.</li>
+<li><strong>Migre contratos e ativos por último.</strong> Produto e preço precisam estar configurados antes de qualquer dado transacional. Inverter essa ordem é a forma mais comum de retrabalho. Atenção redobrada à integração com o ERP, onde o problema costuma ser contrato de dados, não arquitetura.</li>
+<li><strong>Leve a decisão para a mesa de renovação.</strong> A migração é argumento comercial. Créditos de implementação, período de licenças em paralelo e congelamento de preço são negociáveis, e a Gartner orientou compradores, em nota de setembro de 2026, a esperar reajustes de 12% ou mais nas renovações Salesforce. Negociar sem plano de migração é abrir mão do principal argumento.</li>
+</ol>
+<p>Vale lembrar o que o <a href="/blog/cpq-saas-b2b.html">post sobre CPQ em SaaS B2B</a> já defendia: o valor de uma ferramenta de cotação está na proposta que o cliente entende e assina, não no PDF que o vendedor gera. Essa régua não muda com a plataforma.</p>
+<h2>A migração é redesenho de receita, não de sistema</h2>
+<p>A Salesforce informa que cerca de 15% dos clientes de Revenue Cloud vieram do CPQ. Ou seja, a grande maioria da base CPQ ainda não se mexeu, e não há urgência técnica imposta. A urgência, quando existe, vem do negócio: um modelo de receita que o CPQ não acompanha mais.</p>
+<p>Quem tratar a migração como projeto de TI vai transpor regras velhas para uma plataforma nova e descobrir, seis meses depois, que nada melhorou. Quem tratar como revisão de catálogo, preço e contrato sai com uma operação comercial mais simples, e o Revenue Cloud vira consequência, não objetivo.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>As dúvidas que mais aparecem quando a renovação do Salesforce traz o tema CPQ para a mesa.</p>
+<h2>O Salesforce CPQ vai deixar de funcionar?</h2>
+<p>Não há data para isso. O Salesforce CPQ está em fim de venda desde março de 2025: não vende licença para cliente novo e não recebe funcionalidade nova, mas clientes atuais continuam usando, comprando usuários, renovando e recebendo suporte e correções críticas. Datas de fim de vida que circulam no mercado são estimativas de terceiros, não anúncio da Salesforce.</p>
+<h2>Quanto tempo leva migrar do Salesforce CPQ para o Revenue Cloud?</h2>
+<p>A Salesforce estima de 3 a 6 meses para uma migração típica, do discovery ao go-live, com prazos maiores para implementações complexas. Na prática, o fator que mais pesa é o estado do catálogo de produtos e a quantidade de regras de preço e scripts customizados, porque esses elementos não mapeiam diretamente e precisam ser redesenhados.</p>
+<h2>Dá para usar o Salesforce CPQ e o Revenue Cloud na mesma org?</h2>
+<p>Sim. A Salesforce permite a coexistência dos pacotes de CPQ e Billing com o Revenue Cloud na mesma org, desde que as licenças e funcionalidades necessárias estejam habilitadas. Isso viabiliza a abordagem de ponte, em que negócio novo entra no Revenue Cloud e contratos existentes seguem no CPQ até a renovação.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="sf" href="/pilares/salesforce/">
+              <div class="explore-kind">Pilar · Salesforce</div>
+              <p>Como entregamos Salesforce na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=sf">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="sf" href="/blog/seguranca-connected-apps-salesforce.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">17 nov 2026</span>
+              </div>
+              <h3>Connected apps no Salesforce: o token OAuth esquecido é a porta aberta</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/dreamforce-2026-agentforce-ga-beta-piloto.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">4 nov 2026</span>
+              </div>
+              <h3>Dreamforce 2026: o que é GA, beta e piloto no Agentforce</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/informatica-mdm-salesforce-data-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">27 out 2026</span>
+              </div>
+              <h3>MDM no Salesforce: o que a compra da Informatica muda no Data Cloud</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

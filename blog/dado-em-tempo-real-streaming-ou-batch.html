@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dado em tempo real: quando streaming compensa e quando o batch resolve | Kliente 360</title>
+  <meta name="description" content="Streaming custa mais e exige plantão. A régua é a latência da decisão: quatro degraus e cinco perguntas para escolher entre streaming e batch." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/dado-em-tempo-real-streaming-ou-batch.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/dado-em-tempo-real-streaming-ou-batch.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/dado-em-tempo-real-streaming-ou-batch.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/dado-em-tempo-real-streaming-ou-batch.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/dado-em-tempo-real-streaming-ou-batch.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Dado em tempo real: quando streaming compensa e quando o batch resolve | Kliente 360" />
+  <meta property="og:description" content="Streaming custa mais e exige plantão. A régua é a latência da decisão: quatro degraus e cinco perguntas para escolher entre streaming e batch." />
+  <meta property="og:url" content="https://kliente360.com/blog/dado-em-tempo-real-streaming-ou-batch.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/dado-em-tempo-real-streaming-ou-batch-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-01" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dado em tempo real: quando streaming compensa e quando o batch resolve | Kliente 360" />
+  <meta name="twitter:description" content="Streaming custa mais e exige plantão. A régua é a latência da decisão: quatro degraus e cinco perguntas para escolher entre streaming e batch." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dado em tempo real: quando streaming compensa e quando o batch resolve",
+  "description": "Streaming custa mais e exige plantão. A régua é a latência da decisão: quatro degraus e cinco perguntas para escolher entre streaming e batch.",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/dado-em-tempo-real-streaming-ou-batch-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/dado-em-tempo-real-streaming-ou-batch.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "dado em tempo real",
+    "streaming vs batch",
+    "micro-batch",
+    "Apache Kafka",
+    "latência de dados",
+    "custo de streaming"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dado em tempo real: quando streaming compensa e quando o batch resolve",
+      "item": "https://kliente360.com/blog/dado-em-tempo-real-streaming-ou-batch.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual a diferença entre streaming e batch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Batch processa dados em blocos, em horários definidos, como uma carga a cada hora ou a cada noite. Streaming processa cada evento assim que ele acontece, com latência de segundos ou menos, usando sistemas como Apache Kafka e Apache Flink. Entre os dois existe o micro-batch, que processa pequenos blocos a cada poucos minutos e atende a maior parte das necessidades operacionais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quando vale a pena investir em dado em tempo real?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vale quando alguém, pessoa ou agente, age sobre o dado mais rápido do que o próximo ciclo de batch entregaria, e cada minuto de atraso tem custo mensurável. Fraude, preço dinâmico, reserva de estoque e ações automáticas de agentes são os casos típicos. Relatórios gerenciais, fechamento financeiro e análises de tendência quase nunca justificam o custo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Micro-batch substitui streaming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Substitui na maioria dos casos operacionais, em que uma atualização a cada 5 a 15 minutos é indistinguível de tempo real para quem usa o dado. Não substitui quando a decisão precisa acontecer em segundos, como bloquear uma transação suspeita antes de aprová-la. A recomendação prática é testar o micro-batch no warehouse atual antes de montar infraestrutura de streaming."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Dado em tempo real: quando streaming compensa e quando o batch resolve</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-12-01">1 dez 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Dado em tempo real só gera valor quando alguém, pessoa ou agente, age sobre ele mais rápido do que o próximo ciclo de batch entregaria. A escolha entre streaming e batch se decide pela latência da decisão, não pela latência que a plataforma consegue oferecer. Na maior parte dos casos de empresa de médio porte, micro-batch de 5 a 15 minutos resolve; streaming de verdade se paga em fraude, preço, estoque e ações automáticas de agentes.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Dado em tempo real</strong> virou requisito padrão em quase todo projeto que chega à mesa. O briefing pede &quot;dashboard em tempo real&quot;, o fornecedor mostra latência de milissegundos e a conversa termina com um cluster de Kafka que ninguém sabe dizer quanto vai custar no terceiro ano. Em 2026, a pressão aumentou: a IBM fechou em março a compra da Confluent, empresa por trás do Kafka gerenciado, por cerca de US$ 11 bilhões, e vende a operação como &quot;o motor de dados em tempo real da IA&quot;. No mesmo mês, a Databricks colocou em disponibilidade geral o modo de tempo real do Structured Streaming.</p>
+<p>O movimento é real e tem motivo: agentes de IA consomem dado sem filtro humano e decidem agora. Mas a pergunta que o decisor precisa fazer não mudou. Não é &quot;a plataforma consegue entregar em segundos?&quot;. É &quot;alguém vai agir diferente se o dado chegar em segundos em vez de em quinze minutos?&quot;. Quando a resposta é não, streaming vira custo fixo sem retorno.</p>
+<h2>Por que todo projeto pede tempo real</h2>
+<p>O pedido de tempo real quase nunca vem de uma decisão que precisa de segundos. Vem de três lugares mais comuns.</p>
+<p>O primeiro é desconfiança. O dashboard já mostrou número errado, alguém descobriu que o dado era de ontem, e &quot;tempo real&quot; virou sinônimo de &quot;dado em que eu confio&quot;. O problema ali é qualidade e transparência de atualização, não latência. Um carimbo visível de &quot;atualizado às 9h40&quot; resolve mais do que um pipeline de streaming.</p>
+<p>O segundo é comparação com o produto de consumo. O gestor vê o app do banco atualizar o saldo na hora e espera o mesmo do relatório de vendas. Só que o saldo atualiza na hora porque uma transação errada custa caro em segundos. O relatório de vendas é lido duas vezes por dia.</p>
+<p>O terceiro, e o mais legítimo em 2026, é o agente. Um agente que aprova desconto, reserva estoque ou bloqueia uma transação <a href="/blog/dado-pronto-para-ia-arquitetura-agente.html">precisa de dado próximo do tempo real</a>, porque decide sem um humano para perceber que o número está velho. Esse caso existe. Mas ele cobre uma fatia pequena dos dados da empresa, não o warehouse inteiro.</p>
+<blockquote>
+<p>Tempo real não é atributo do dado. É atributo da decisão que alguém toma sobre ele.</p>
+</blockquote>
+<h2>A régua certa é a latência da decisão</h2>
+<p><strong>Latência da decisão</strong> é o intervalo entre o fato acontecer e alguém (pessoa, regra ou agente) agir sobre ele. É essa latência que define a arquitetura, não a latência que a ferramenta promete.</p>
+<p>Na prática, os casos se distribuem em quatro degraus:</p>
+<ol>
+<li><strong>Batch diário ou de algumas horas.</strong> Fechamento financeiro, relatório gerencial, análise de churn, planejamento. A decisão acontece em reunião ou em ciclo semanal. Atualizar mais rápido não muda nada.</li>
+<li><strong>Micro-batch de 5 a 15 minutos.</strong> Painel operacional de atendimento, fila de vendas, acompanhamento de campanha, a maior parte do consumo por agentes que respondem perguntas. Tabelas incrementais resolvem sem infraestrutura nova: as <em>dynamic tables</em> da Snowflake, por exemplo, são definidas em SQL com uma meta de atraso (<em>target lag</em>) de alguns minutos, e o próprio warehouse cuida da atualização incremental.</li>
+<li><strong>Streaming de segundos.</strong> Detecção de fraude, preço dinâmico, reserva de estoque, alerta de falha em equipamento, ação automática de agente sobre um evento. Aqui o valor perdido a cada minuto de atraso é mensurável.</li>
+<li><strong>Sub-segundo.</strong> Personalização na tela, lances em mídia programática, controle de máquina. Poucas empresas de médio porte têm esse caso fora do produto principal. A Databricks afirma, na documentação do modo de tempo real, latências de ponta a ponta a partir de 5 milissegundos; é número de fornecedor, e a própria documentação recomenda medir na sua carga antes de confiar.</li>
+</ol>
+<p>Nossa estimativa, a partir dos projetos que acompanhamos: em empresa de médio porte, menos de um em cada cinco casos de uso que chegam como &quot;tempo real&quot; estão de fato nos degraus 3 ou 4. O resto cabe no degrau 2, e uma parte relevante cabe no degrau 1 com um carimbo de atualização bem visível.</p>
+<h2>Quanto streaming custa de verdade</h2>
+<p>Streaming custa mais que batch, e a diferença não está só na fatura de computação. A própria FinOps Foundation, no grupo de trabalho sobre plataformas de dados em tempo real, parte da premissa de que streaming custa mais e de que esse gasto extra precisa comprar uma capacidade que o batch não entrega. A discussão útil é se essa capacidade vale o preço no seu caso.</p>
+<p>Os custos aparecem em quatro lugares:</p>
+<ol>
+<li><strong>Computação sempre ligada.</strong> Um job de batch roda, termina e desliga. Um consumidor de streaming fica de pé 24 horas por dia, inclusive na madrugada de domingo em que não chega quase nenhum evento. Escala automática ajuda, mas não zera.</li>
+<li><strong>Plantão.</strong> Pipeline de batch que falha às 3h pode ser reprocessado às 8h. Pipeline de streaming que para às 3h acumula atraso, e o sistema que depende dele (o antifraude, o agente que reserva estoque) passa a decidir no escuro. Quem roda streaming em produção precisa de gente de sobreaviso.</li>
+<li><strong>Correção é mais difícil.</strong> Reprocessar um dia de batch é rodar o job de novo. Corrigir um erro em streaming envolve eventos fora de ordem, duplicidade, estado acumulado e reprocessamento a partir de um ponto do log. Tudo isso tem solução, mas pede engenharia que o time de BI normalmente não tem.</li>
+<li><strong>Mudança de esquema.</strong> Uma coluna nova no sistema de origem quebra o consumidor em minutos, não no dia seguinte. Sem contratos de dados entre quem produz e quem consome, streaming apenas acelera a chegada do erro.</li>
+</ol>
+<p>O argumento contrário também existe e deve ser ouvido: o batch tem custos escondidos, como decisões tomadas sobre dado velho e janelas noturnas que estouram. A Confluent, por exemplo, publica estimativas de que Kafka autogerenciado custa de 3 a 5 vezes mais que o serviço gerenciado quando se conta equipe e disponibilidade. É estimativa de quem vende o serviço gerenciado. A conta só fecha quando você a faz com a sua carga, como defendemos ao tratar de <a href="/blog/custo-data-warehouse-finops-de-dados.html">FinOps de dados começando pelo modelo, não pela fatura</a>.</p>
+<blockquote>
+<p>Streaming não é um pipeline mais rápido. É um sistema de produção a mais, com plantão próprio.</p>
+</blockquote>
+<h2>Cinco perguntas antes de aprovar um pipeline de streaming</h2>
+<p>Usamos estas perguntas para decidir caso a caso. Se três ou mais respostas apontam para batch ou micro-batch, o streaming fica para depois.</p>
+<ol>
+<li><strong>Quem age sobre o dado, e em quanto tempo?</strong> Se a resposta é &quot;o gerente, na reunião de segunda&quot;, é batch. Se é &quot;o motor antifraude, antes de aprovar a compra&quot;, é streaming. Se ninguém sabe dizer, o requisito ainda não existe.</li>
+<li><strong>Quanto custa cada minuto de atraso?</strong> Estime em reais: venda perdida, fraude aprovada, estoque vendido duas vezes. Se o número não aparece, o ganho também não vai aparecer.</li>
+<li><strong>O dado de origem já é um evento?</strong> Sistemas que publicam eventos (pagamento, clique, leitura de sensor) combinam com streaming. Sistemas que só atualizam registro num banco exigem captura de mudanças antes, e às vezes a <a href="/blog/zero-etl-mito-ou-realidade.html">replicação nativa do zero-ETL</a> entrega o frescor necessário sem pipeline de streaming próprio.</li>
+<li><strong>Quem atende o incidente fora do horário?</strong> Se não há nome para essa resposta, o pipeline vai rodar sem dono. Defina o plantão antes do primeiro evento.</li>
+<li><strong>O micro-batch já foi testado?</strong> Antes de montar Kafka e Flink, rode o mesmo caso com atualização incremental a cada cinco minutos no warehouse que a empresa já opera. Em muitos projetos, a diferença percebida pelo usuário é nula e a diferença na conta é grande.</li>
+</ol>
+<h2>Onde começar quando o caso é real</h2>
+<p>Quando as respostas apontam para streaming, o caminho de menor risco é estreito: um caso de uso, um fluxo de eventos, um consumidor com dono. Fraude e estoque são bons primeiros candidatos porque o valor de cada minuto é fácil de medir e o escopo de dados é pequeno.</p>
+<p>O erro mais comum é o contrário: montar uma &quot;plataforma de streaming&quot; para a empresa inteira antes de existir o primeiro caso que se paga. A plataforma fica pronta, os times continuam consumindo do warehouse em lote, e o custo fixo segue correndo.</p>
+<p>Para o resto dos dados, o caminho é melhorar o batch: atualizações incrementais, carimbo de atualização visível em todo painel e alertas quando a carga atrasa. Isso resolve a desconfiança, que costuma ser o pedido real escondido atrás de &quot;tempo real&quot;.</p>
+<p>A compra da Confluent pela IBM e a maturidade do streaming nas plataformas de dados tornam o tempo real mais acessível do que era há três anos. Isso não muda a pergunta de fundo. Muda só o preço de errar a resposta, que agora parece menor do que é.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Três dúvidas aparecem em quase toda conversa sobre dado em tempo real.</p>
+<h2>Qual a diferença entre streaming e batch?</h2>
+<p>Batch processa dados em blocos, em horários definidos, como uma carga a cada hora ou a cada noite. Streaming processa cada evento assim que ele acontece, com latência de segundos ou menos, usando sistemas como Apache Kafka e Apache Flink. Entre os dois existe o micro-batch, que processa pequenos blocos a cada poucos minutos e atende a maior parte das necessidades operacionais.</p>
+<h2>Quando vale a pena investir em dado em tempo real?</h2>
+<p>Vale quando alguém, pessoa ou agente, age sobre o dado mais rápido do que o próximo ciclo de batch entregaria, e cada minuto de atraso tem custo mensurável. Fraude, preço dinâmico, reserva de estoque e ações automáticas de agentes são os casos típicos. Relatórios gerenciais, fechamento financeiro e análises de tendência quase nunca justificam o custo.</p>
+<h2>Micro-batch substitui streaming?</h2>
+<p>Substitui na maioria dos casos operacionais, em que uma atualização a cada 5 a 15 minutos é indistinguível de tempo real para quem usa o dado. Não substitui quando a decisão precisa acontecer em segundos, como bloquear uma transação suspeita antes de aprová-la. A recomendação prática é testar o micro-batch no warehouse atual antes de montar infraestrutura de streaming.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">10 nov 2026</span>
+              </div>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">28 out 2026</span>
+              </div>
+              <h3>Data mesh em 2026: o que sobrou do hype e o que virou produto de dados</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

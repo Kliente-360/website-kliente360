@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Salesforce connected apps: the forgotten OAuth token is the open door | Kliente 360</title>
+  <meta name="description" content="The biggest Salesforce data breaches of 2025–2026 came through already-authorized connected apps. How to audit OAuth tokens without breaking integrations." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/seguranca-connected-apps-salesforce.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/seguranca-connected-apps-salesforce.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/seguranca-connected-apps-salesforce.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/seguranca-connected-apps-salesforce.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/seguranca-connected-apps-salesforce.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Salesforce connected apps: the forgotten OAuth token is the open door | Kliente 360" />
+  <meta property="og:description" content="The biggest Salesforce data breaches of 2025–2026 came through already-authorized connected apps. How to audit OAuth tokens without breaking integrations." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/seguranca-connected-apps-salesforce.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/seguranca-connected-apps-salesforce-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-11-17" />
+  <meta property="article:section" content="Salesforce" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Salesforce connected apps: the forgotten OAuth token is the open door | Kliente 360" />
+  <meta name="twitter:description" content="The biggest Salesforce data breaches of 2025–2026 came through already-authorized connected apps. How to audit OAuth tokens without breaking integrations." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Salesforce connected apps: the forgotten OAuth token is the open door",
+  "description": "The biggest Salesforce data breaches of 2025–2026 came through already-authorized connected apps. How to audit OAuth tokens without breaking integrations.",
+  "datePublished": "2026-11-17",
+  "dateModified": "2026-11-17",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/seguranca-connected-apps-salesforce-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/seguranca-connected-apps-salesforce.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Salesforce",
+  "keywords": [
+    "Salesforce connected apps",
+    "Salesforce OAuth security",
+    "Salesforce OAuth token",
+    "Salesforce integrations",
+    "Salesloft Drift",
+    "connected app audit"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salesforce",
+      "item": "https://kliente360.com/en/pilares/salesforce/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Salesforce connected apps: the forgotten OAuth token is the open door",
+      "item": "https://kliente360.com/blog/en/seguranca-connected-apps-salesforce.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a connected app in Salesforce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A connected app is the record that authorizes an external system to access a Salesforce org through APIs using OAuth. It defines who can authorize the integration, which access scopes are granted and how long tokens stay valid. Prospecting, chat, e-signature and BI tools usually connect this way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Were the Salesloft Drift and Klue breaches a Salesforce failure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. According to Salesforce and the Cloud Security Alliance&#39;s analysis, none of the incidents exploited a platform vulnerability. The attackers compromised vendors that already held valid OAuth tokens in customers&#39; orgs and used that legitimate authorization. Responsibility for scoping, reviewing and revoking these integrations lies with the customer and the vendor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does revoking a connected app token break the integration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It does if the integration is in use, which is why revocation comes after the inventory. For active integrations, revocation means reauthorizing with an integration user and the right scope, which takes minutes. For unused integrations, revoking breaks nothing and closes a door that was open for no reason."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="sf" data-pagefind-body data-pagefind-filter="pillar:sf">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 01 · Salesforce</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Salesforce connected apps: the forgotten OAuth token is the open door</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-11-17">17 Nov 2026</time>
+            <span class="sep">·</span>
+            <span>7 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>A connected app is the authorization that lets an external system read and write to a Salesforce org via OAuth, and the token it receives usually stays valid until someone revokes it. Between August 2025 and June 2026, three chained attacks (Salesloft Drift, Gainsight and Klue) reached data at hundreds of organizations (more than 700 in the Salesloft Drift case alone) without exploiting any platform flaw, using tokens from trusted integrations that no login monitoring detected. The defense is to treat every integration as a privileged account: inventory, minimum scope, short token lifetime, a named owner and revocation when the use ends.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Salesforce connected apps</strong> have become the preferred route for anyone trying to steal CRM data. Not because of a platform flaw: because every authorized integration carries an OAuth token that, by default, stays valid until someone remembers to revoke it. Almost nobody remembers. The prospecting tool tested in 2022, the satisfaction-survey connector marketing abandoned, the vendor proof of concept that never became a contract. All of them still have read access to the most complete data the company holds about its customers.</p>
+<p>Between August 2025 and June 2026, this stopped being hypothetical. According to the <a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/07/CSA_research_note_shinyhunters_oauth_saas_abuse_20260716-csa-styled.pdf">Cloud Security Alliance research note from July 2026</a>, three successive attacks used tokens from trusted integrations to extract data from Salesforce orgs: more than 700 organizations via Salesloft Drift, more than 200 instances via Gainsight and 195 customers via Klue. None of the three exploited a Salesforce vulnerability. All of them exploited authorization that was granted and forgotten.</p>
+<h2>Why the attack never shows up in login monitoring</h2>
+<p>Most companies&#39; security mental model is still about people logging in. Mandatory MFA, alerts on access from an unusual country, lockout after failed attempts. All of that protects the front door. A connected app comes in through a different one.</p>
+<p>When a user authorizes an integration, Salesforce issues an access token and, in most cases, a <strong>refresh token</strong>: the credential that lets the integration request new tokens with no human involved. The default policy is that this refresh token is valid until revoked. Whoever steals the token inherits the integration&#39;s access, with no password, no MFA and no new login to trigger an alert.</p>
+<p>That is why, according to the CSA, none of the three incidents was detected by authentication monitoring. The queries arrived through already-authorized connected-app sessions, at volumes and times similar to the vendor&#39;s legitimate traffic. In the Klue case, automated extraction ran for about 24 hours before detection. In the Salesloft case, the window ran from August 8 to 18, 2025, more than a week.</p>
+<blockquote>
+<p>The authorized integration is the perimeter nobody audits. The token doesn&#39;t ask for MFA, doesn&#39;t rotate passwords and never leaves the company.</p>
+</blockquote>
+<h2>Three incidents, the same governance failure</h2>
+<p>The cases are worth a closer look, because each one shows a different kind of forgotten integration.</p>
+<p><strong>Salesloft Drift (August 2025).</strong> The attackers accessed Salesloft&#39;s GitHub as early as March, moved into the company&#39;s AWS environment and from there harvested the OAuth tokens the Drift chatbot used to write leads into customers&#39; Salesforce orgs. Salesloft and Salesforce revoked all Drift tokens on August 20. The uncomfortable part: many affected companies used Drift as a website chat without realizing it had read access to the entire CRM.</p>
+<p><strong>Gainsight (November 2025).</strong> Salesforce detected anomalous API activity from applications published by Gainsight and disabled all of them across the ecosystem. Part of the coverage indicates the attackers reused tokens obtained in the previous incident. In other words: a token revoked in one place and not reviewed in another.</p>
+<p><strong>Klue (June 2026).</strong> The most instructive case. Years earlier, Klue had created a credential to prototype an integration that never shipped. Nobody deactivated it. On June 11, 2026, the attackers used that four-year-old credential to push code capable of harvesting customer OAuth tokens and queried the Salesforce REST API for a full day.</p>
+<p>The common pattern is not technical, it is managerial. In every case there was a durable credential nobody was actively reviewing. The same CSA note cites its 2025–2026 survey of 420 security professionals: 58% struggle to enforce least privilege across SaaS integrations and 46% lack adequate visibility into non-human identities such as connected apps. In our reading, this matches what we see in real orgs, where the list of authorized integrations is often twice what IT believes exists (our estimate, based on org reviews).</p>
+<h2>What a connected app actually grants</h2>
+<p>Part of the problem is that the authorization screen looks harmless. &quot;Allow access to your data&quot; doesn&#39;t say how much. In practice, three technical decisions define how much damage is possible:</p>
+<ul>
+<li><strong>OAuth scope.</strong> An integration with <code>full</code> or <code>api</code> scope reads everything the authorizing user reads. If an admin authorized it, the integration has an admin&#39;s view. Narrower scopes exist, but they depend on the vendor supporting them.</li>
+<li><strong>The user behind the token.</strong> The token inherits the permissions of whoever authorized it. An integration authorized with the sales manager&#39;s personal login sees what they see and breaks the day they leave the company, or worse, keeps working.</li>
+<li><strong>Refresh token lifetime.</strong> &quot;Valid until revoked&quot; is the default. Expiring after a set period, or after a stretch of inactivity, closes the window on forgotten tokens at no cost to active integrations.</li>
+</ul>
+<p>That third point connects to <a href="/blog/en/divida-tecnica-salesforce-automacao.html">the technical debt of overlapping automation in Salesforce</a>: integrations nobody remembers are the same phenomenon, with data-leak risk in place of regression risk. And Salesforce has already reacted in the platform itself: since September 2025, using connected apps that are not installed in the org has been blocked for most users, a direct response to phone-phishing campaigns that persuaded employees to authorize a fake Data Loader.</p>
+<h2>How to audit connected apps in six steps</h2>
+<p>A connected app audit requires no new tool and no long project. For a mid-sized org, it fits in two to three weeks of work, our estimate. The sequence we recommend:</p>
+<ol>
+<li><strong>Build the real inventory.</strong> In Setup, the connected apps OAuth usage page lists every application with active tokens and how many users authorized it. Export it and cross-check against your software contracts. Anything without a current contract is a revocation candidate.</li>
+<li><strong>Revoke what has neither use nor owner.</strong> A finished proof of concept, a replaced tool, a vendor that left. Revoking the token, not just deactivating the user, is what ends persistent access.</li>
+<li><strong>Switch from &quot;all users may self-authorize&quot; to &quot;admin-approved users are pre-authorized&quot;.</strong> In each installed connected app&#39;s policies, restrict access to specific profiles or permission sets. Also limit the permissions that allow approving uninstalled apps to a few admins.</li>
+<li><strong>Replace personal logins with integration users.</strong> Each relevant integration gets a dedicated user, with an integration license and minimum permissions. That gives a clear target to monitor and decouples the integration from staff turnover, the same principle behind <a href="/blog/en/identidade-agente-ia-credencial-propria.html">giving an AI agent its own credential instead of a borrowed login</a>.</li>
+<li><strong>Shorten token lifetimes.</strong> Configure refresh token expiration by time or by inactivity, and restrict IP ranges when the vendor publishes theirs. An active integration renews without noticing; a forgotten token dies on its own.</li>
+<li><strong>Name an owner and a recertification date.</strong> Each connected app has a business owner, a written justification and a twice-yearly review. Without this step, the inventory swells again within a year.</li>
+</ol>
+<p>For orgs with Event Monitoring (included in Shield or purchased separately), it pays to go further: monitor query volume per connected app, not just per user, and alert when an integration queries objects it has never queried. That is the layer that would have shortened the attack windows described above.</p>
+<h2>What changes when the agent asks for its own token</h2>
+<p>Pressure on this topic will grow, not shrink. Every AI agent that reads and acts in the CRM needs some authorization, and much of it arrives through the same OAuth mechanism. The <a href="/blog/en/agentexchange-mcp-salesforce.html">AgentExchange marketplace of agents and MCP servers</a> makes installing an integration as easy as installing a phone app, and every installation is one more token to govern.</p>
+<p>The CSA&#39;s own recommendation is to extend to agent integrations now the discipline that was missing in all three incidents: owner, justification, recertification and automatic revocation. Whoever runs the connected app audit today will already have the process in place when the number of agents grows.</p>
+<p>CRM data is the asset that justifies the Salesforce investment. Leaving access to it scattered across ownerless tokens means accepting that the org&#39;s security depends on the credential hygiene of every vendor that ever had access to it.</p>
+<h2>Questions that keep coming back</h2>
+<p>The questions that come up most when leadership asks for a review of Salesforce integrations.</p>
+<h2>What is a connected app in Salesforce?</h2>
+<p>A connected app is the record that authorizes an external system to access a Salesforce org through APIs using OAuth. It defines who can authorize the integration, which access scopes are granted and how long tokens stay valid. Prospecting, chat, e-signature and BI tools usually connect this way.</p>
+<h2>Were the Salesloft Drift and Klue breaches a Salesforce failure?</h2>
+<p>No. According to Salesforce and the Cloud Security Alliance&#39;s analysis, none of the incidents exploited a platform vulnerability. The attackers compromised vendors that already held valid OAuth tokens in customers&#39; orgs and used that legitimate authorization. Responsibility for scoping, reviewing and revoking these integrations lies with the customer and the vendor.</p>
+<h2>Does revoking a connected app token break the integration?</h2>
+<p>It does if the integration is in use, which is why revocation comes after the inventory. For active integrations, revocation means reauthorizing with an integration user and the right scope, which takes minutes. For unused integrations, revoking breaks nothing and closes a door that was open for no reason.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="sf" href="/en/pilares/salesforce/">
+              <div class="explore-kind">Practice · Salesforce</div>
+              <p>How we deliver Salesforce in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=sf">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="sf" href="/blog/en/migrar-salesforce-cpq-revenue-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 01 · Salesforce</span>
+                <span class="post-date">25 Nov 2026</span>
+              </div>
+              <h3>Salesforce CPQ end of sale: migrate to Revenue Cloud now or wait</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/en/dreamforce-2026-agentforce-ga-beta-piloto.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 01 · Salesforce</span>
+                <span class="post-date">4 Nov 2026</span>
+              </div>
+              <h3>Dreamforce 2026: what is GA, beta and pilot in Agentforce</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/en/informatica-mdm-salesforce-data-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 01 · Salesforce</span>
+                <span class="post-date">27 Oct 2026</span>
+              </div>
+              <h3>MDM on Salesforce: what the Informatica deal changes for Data Cloud</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

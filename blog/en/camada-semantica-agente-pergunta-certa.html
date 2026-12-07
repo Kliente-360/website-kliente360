@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Semantic Layer: Why the Agent Gets the Right Question Wrong | Kliente 360</title>
+  <meta name="description" content="Without a semantic layer, two AI agents answer the same business question with two different numbers — and both look right." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/camada-semantica-agente-pergunta-certa.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/camada-semantica-agente-pergunta-certa.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/camada-semantica-agente-pergunta-certa.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/camada-semantica-agente-pergunta-certa.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/camada-semantica-agente-pergunta-certa.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Semantic Layer: Why the Agent Gets the Right Question Wrong | Kliente 360" />
+  <meta property="og:description" content="Without a semantic layer, two AI agents answer the same business question with two different numbers — and both look right." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/camada-semantica-agente-pergunta-certa.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/camada-semantica-agente-pergunta-certa-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-08-05" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Semantic Layer: Why the Agent Gets the Right Question Wrong | Kliente 360" />
+  <meta name="twitter:description" content="Without a semantic layer, two AI agents answer the same business question with two different numbers — and both look right." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Semantic Layer: Why the Agent Gets the Right Question Wrong",
+  "description": "Without a semantic layer, two AI agents answer the same business question with two different numbers — and both look right.",
+  "datePublished": "2026-08-05",
+  "dateModified": "2026-10-01",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/camada-semantica-agente-pergunta-certa-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/camada-semantica-agente-pergunta-certa.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "semantic layer",
+    "AI agents",
+    "text-to-SQL",
+    "dbt Semantic Layer",
+    "metric governance",
+    "agentic analytics"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Semantic Layer: Why the Agent Gets the Right Question Wrong",
+      "item": "https://kliente360.com/blog/en/camada-semantica-agente-pergunta-certa.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a semantic layer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A semantic layer is a centralized definition layer where every business metric — &quot;recurring revenue,&quot; &quot;active customer,&quot; &quot;churn&quot; — gets a single name, calculation formula, and owner, queried the same way by dashboards, analysts, and AI agents. Tools like dbt Semantic Layer, Cube, and AtScale implement this layer independent of any one warehouse; Snowflake Semantic Views and Databricks Metric Views do the equivalent inside their own ecosystems. The goal is that no consumer needs to reinvent the metric from the raw schema."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a semantic layer replace dimensional modeling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A semantic layer sits on top of dimensional modeling — it doesn&#39;t recalculate fact and dimension from scratch, it exposes the already-modeled business metric ready for consumption, without requiring dashboards, analysts, or agents to know the underlying schema. Teams that try to resolve metric ambiguity with a semantic layer alone, without consistent dimensional modeling underneath, end up patching a fragile foundation with a definition layer — it works until the first business-rule exception appears."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MCP solve the meaning gap between agent and data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on its own. Model Context Protocol standardizes how an agent discovers and calls a tool or data source — the transport for the question and the answer. It doesn&#39;t standardize what the returned data means, or which business rule decides what counts as a &quot;closed sale&quot; or an &quot;active customer.&quot; Gartner projects that 60% of agentic analytics projects relying on MCP alone, without a consistent semantic layer behind it, will fail by 2028 — the protocol solves connection, the semantic layer solves meaning, and reliable agentic analytics needs both."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Semantic Layer: Why the Agent Gets the Right Question Wrong</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-08-05">5 Aug 2026</time>
+            <span class="sep">·</span>
+            <span>8 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Updated <time datetime="2026-10-01">1 Oct 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>A semantic layer is the single, governed definition of business metrics — what counts as &#39;revenue,&#39; &#39;active customer,&#39; or &#39;churn&#39; — that dashboards and AI agents query for a consistent answer. Without it, an agent running text-to-SQL directly against the database infers meaning table by table, on its own, and two instances of the same agent can answer the same question with different numbers. Gartner projects that 60% of agentic analytics projects relying solely on MCP, without a consistent semantic layer, will fail by 2028. The question that decides the investment isn&#39;t whether the agent understands the user&#39;s question — it&#39;s whether two independent queries land on the same number.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Two AI</strong> agents, same data stack, same question from an executive — &quot;what was recurring revenue last quarter?&quot; — and two different answers. Not because one agent misread the question. Because each one decided, on its own, what &quot;recurring revenue&quot; means: one summed the annual contract value divided by twelve, the other summed everything invoiced that month. Each agent&#39;s reasoning was correct. The definition each one invented wasn&#39;t the same.</p>
+<p>That symptom is showing up more often as AI agents move from answering generic questions to querying business data directly at the source, with no semantic layer in between deciding what each term means. A dashboard is wrong the same way every time, because the metric is fixed once in code. An agent that generates SQL on demand, table by table, reinvents the definition on every query — and each reinvention can drift from the last without anyone noticing, because the answer still looks plausible.</p>
+<h2>The symptom isn&#39;t the agent being wrong — it&#39;s the agent answering with confidence</h2>
+<p>An agent that fails badly is easy to catch: the absurd number, the impossible date, the negative total that makes no sense. The real problem is quieter. An agent without a semantic layer inspects the database schema, infers that &quot;revenue&quot; is probably the sum of a column called <code>amount</code> in a table called <code>invoices</code>, and delivers a round, well-formatted number that looks certain. On the next query — a different user, a different agent, or the same agent in a different session — the inference can pick a different table, a different date filter, a different cancellation-exclusion rule. The result changes. The user&#39;s confidence doesn&#39;t.</p>
+<p>A 2026 benchmark run across a 522-query workload showed the size of the practical effect: combining a semantic layer with an explicit context layer — instead of letting the agent infer directly from the raw schema — tripled query accuracy, reaching more than 95% reliability. The difference between the two scenarios wasn&#39;t the language model&#39;s ability to parse the question. It was whether there was a single metric definition the agent could look up instead of guessing.</p>
+<blockquote>
+<p>An agent that answers wrong is easy to spot. An agent that answers right — with a different definition every time — erodes trust without leaving a trace, until someone compares two reports side by side.</p>
+</blockquote>
+<h2>What a semantic layer is — and what it actually solves</h2>
+<p>A semantic layer is the centralized definition layer where every business metric gets one name, one formula, and one owner — &quot;active customer&quot; means exactly this, calculated exactly this way, no matter who or what is asking. Tools like dbt Semantic Layer, Cube, and AtScale implement this layer independent of any one warehouse; Snowflake Semantic Views and Databricks Metric Views do the equivalent inside each provider&#39;s own ecosystem. The common thread across all of them: dashboard, human analyst, and AI agent query the same definition, instead of each consumer recalculating the metric its own way.</p>
+<p>This isn&#39;t data modeling reinvented — it&#39;s a new layer on top of one that already existed. <a href="/blog/en/modelagem-dimensional-2026.html">Dimensional modeling remains the foundation that organizes fact and dimension consistently</a>; the semantic layer sits on that foundation to expose the business metric ready for consumption, without every consumer needing to know the schema underneath. Teams that skip the modeling and try to resolve ambiguity only at the semantic layer end up patching a shaky foundation with a definition layer — it works until the first business-rule exception shows up.</p>
+<p>The underlying symptom isn&#39;t new, either. <a href="/blog/en/self-service-bi.html">The same problem that makes every department close the month with its own &quot;final draft&quot; number in self-service BI</a> is what makes an agent get the &quot;right question&quot; wrong: the absence of a single source of truth for the metric. The difference is that, with a human analyst, the divergence surfaces in a meeting and someone discusses and resolves it. With an agent, the divergence surfaces in an automated answer the user accepts without question — because it looks like it came from a system, not from an interpretation.</p>
+<h2>MCP connects the agent to the tool — it doesn&#39;t guarantee the agent understands the data</h2>
+<p>The wave of Model Context Protocol adoption solved a real problem: <a href="/blog/en/model-context-protocol-servidor-mcp.html">giving an agent a standardized way to discover and call tools and data sources</a>, without custom integration for every agent-system pair. But MCP standardizes the transport — how the agent asks — not what the answer means. An MCP server exposing a sales table delivers columns and data types; it doesn&#39;t deliver the business rule for what counts as a closed sale, or which discount should already have been subtracted before summing the total.</p>
+<p>Gartner put the risk plainly: by 2028, 60% of agentic analytics projects that rely on MCP alone, without a consistent semantic layer behind it, will fail. The prediction isn&#39;t about the protocol being flawed — it&#39;s about treating &quot;the agent can call the tool&quot; as synonymous with &quot;the agent understands what the tool returns.&quot; Those are two different problems, solved by two different layers.</p>
+<ol>
+<li><strong>MCP solves discovery and calling.</strong> The agent knows the tool exists, knows the parameters it accepts, gets the result back in a predictable format.</li>
+<li><strong>The semantic layer solves meaning.</strong> The agent knows what &quot;net revenue&quot; means before building the query — it doesn&#39;t need to infer it from a column name.</li>
+<li><strong>Both together is what Gartner classifies as the prerequisite for reliable agentic analytics</strong> — not an optional maturity step, but infrastructure on the same footing as data platform and security.</li>
+</ol>
+<p>The scale of adoption confirms the market already treats this as settled: 44% of data and analytics leaders have already implemented a semantic layer, and another 48% plan to by 2027 — meaning most mid-size and large companies will be running some form of semantic layer within 18 months, whether or not a formal agent project is what drives the decision.</p>
+<h2>Four questions to know if your stack needs a semantic layer now</h2>
+<p>This isn&#39;t a &quot;every company needs it&quot; question — it&#39;s about where your agent maturity actually stands.</p>
+<ol>
+<li><strong>Does more than one system or agent answer the same business question?</strong> If a dashboard, a service agent, and a sales agent all pull &quot;revenue&quot; from different places, each one likely has its own implicit definition — and the divergence already exists, it just hasn&#39;t been caught yet.</li>
+<li><strong>Does the agent generate SQL directly against the warehouse, without going through a governed metric?</strong> Text-to-SQL over a raw schema — the engine behind <a href="/blog/en/analytics-conversacional-chat-substitui-dashboard.html">conversational analytics replacing the dashboard</a> — is exactly the scenario where ad hoc inference happens on every query. If the answer changes session to session for the same question, that&#39;s the symptom.</li>
+<li><strong>Does the metric definition live in tribal knowledge — a spreadsheet, an analyst&#39;s memory, a stray comment on an old dashboard — instead of one place?</strong> If the right answer depends on asking the right person, there&#39;s no semantic layer — there&#39;s luck that the right person happens to be around.</li>
+<li><strong>Are you moving from a single agent pilot to multiple use cases?</strong> One isolated, narrow-scope agent survives without a formal semantic layer because the error stays contained. Scaling to several agents multiplies the surface for ad hoc inference — that&#39;s the point where missing a semantic layer becomes a business risk, not just an engineering one.</li>
+</ol>
+<p>None of the four questions alone forces the investment — but two &quot;yes&quot; answers already signal that the cost of not having a semantic layer is about to show up in an executive meeting, not just in a support ticket.</p>
+<h2>A semantic layer isn&#39;t a BI feature — it&#39;s agent infrastructure</h2>
+<p>The semantic layer was born as a response to a dashboard problem: diverging metrics across BI tools. The reason it became a 2026 priority is different — an agent answering the user directly, with no analyst in the loop to check the number before it goes out, doesn&#39;t have the safety net a reviewed spreadsheet used to have. The dashboard&#39;s error shows up in a meeting. The agent&#39;s error shows up in a decision that&#39;s already been made.</p>
+<p>Investing in a semantic layer before scaling agents isn&#39;t a schedule delay — it&#39;s the difference between an agent that fails visibly, easy to fix, and an agent that fails with confidence, hard to catch until the number has already shaped a decision. The question any team evaluating an AI agent over business data should ask isn&#39;t &quot;does the agent understand the question&quot; — it&#39;s &quot;do two independent queries, run at different times, land on the same number.&quot; If the answer is uncertain, the semantic layer isn&#39;t the next item on the roadmap — it&#39;s the step that was missing before the first agent went to production.</p>
+<h2>Questions that keep coming back</h2>
+<p>To close, the three most common questions about semantic layers and AI agents.</p>
+<h2>What is a semantic layer?</h2>
+<p>A semantic layer is a centralized definition layer where every business metric — &quot;recurring revenue,&quot; &quot;active customer,&quot; &quot;churn&quot; — gets a single name, calculation formula, and owner, queried the same way by dashboards, analysts, and AI agents. Tools like dbt Semantic Layer, Cube, and AtScale implement this layer independent of any one warehouse; Snowflake Semantic Views and Databricks Metric Views do the equivalent inside their own ecosystems. The goal is that no consumer needs to reinvent the metric from the raw schema.</p>
+<h2>Does a semantic layer replace dimensional modeling?</h2>
+<p>No. A semantic layer sits on top of dimensional modeling — it doesn&#39;t recalculate fact and dimension from scratch, it exposes the already-modeled business metric ready for consumption, without requiring dashboards, analysts, or agents to know the underlying schema. Teams that try to resolve metric ambiguity with a semantic layer alone, without consistent dimensional modeling underneath, end up patching a fragile foundation with a definition layer — it works until the first business-rule exception appears.</p>
+<h2>Does MCP solve the meaning gap between agent and data?</h2>
+<p>Not on its own. Model Context Protocol standardizes how an agent discovers and calls a tool or data source — the transport for the question and the answer. It doesn&#39;t standardize what the returned data means, or which business rule decides what counts as a &quot;closed sale&quot; or an &quot;active customer.&quot; Gartner projects that 60% of agentic analytics projects relying on MCP alone, without a consistent semantic layer behind it, will fail by 2028 — the protocol solves connection, the semantic layer solves meaning, and reliable agentic analytics needs both.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Multi-agent systems: cuándo orquestar vs. consolidar todo en un agente",
   "description": "Multi-agent se volvió el término de moda en 2026. Funciona en pocos casos específicos — y casi siempre es overhead disfrazado de sofisticación.",
   "datePublished": "2026-03-11",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-07-30",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/multi-agent-systems-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-07-30">30 jul 2026</time></span>
           </div>
         </div>
       </header>
@@ -240,7 +240,7 @@
 <li><strong>Dominios técnicos heterogéneos con expertise distinta.</strong> Sistema que necesita razonamiento jurídico + análisis financiero + redacción comercial. Cada uno exige prompt, base de conocimiento y tono distintos. Agente único queda mediocre en todo; agentes especialistas brillan cada uno en su dominio, orquestador coordina.</li>
 <li><strong>Workflows con decisión humana entre etapas.</strong> Sistemas donde el humano aprueba entre pasos, o donde diferentes humanos interactúan con diferentes agentes. Estructura natural multi-agent refleja la estructura humana — no intenta ocultarla.</li>
 </ol>
-<p>Fuera de esos tres, multi-agent tiende a ser sobre-ingeniería. Y sobre-ingeniería en IA cuesta más que en sistema tradicional, porque la latencia se compone (cada agente agrega tiempo de inferencia) y el costo se multiplica (cada agente corre LLM, cada coordinación cuesta tokens).</p>
+<p>Fuera de esos tres, multi-agent tiende a ser sobre-ingeniería. Y sobre-ingeniería en IA cuesta más que en sistema tradicional, porque la latencia se compone (cada agente agrega tiempo de inferencia) y el costo se multiplica (cada agente corre LLM, cada coordinación cuesta tokens). Una de las formas más directas de contener ese multiplicador es correr <a href="/blog/es/slm-pipeline-de-agentes.html">cada agente con SLM por default</a> y reservar el modelo de frontera solo para la etapa que exige generalización — la arquitectura multi-agent queda más barata sin abandonar la especialización que la justifica.</p>
 <h2>Los dos antipatrones más caros</h2>
 <p>Donde multi-agent se vuelve teatro, el error tiene nombre.</p>
 <p><strong>Antipatrón 1: dividir una tarea única en N agentes &quot;porque parece organizado&quot;.</strong> El equipo arma agente que clasifica intent, agente que extrae entidades, agente que busca contexto, agente que genera respuesta. Cada uno es una llamada LLM. El sistema queda 4× más lento, cuesta 4× más, y la calidad no mejora — porque la división es arbitraria. Un único agente con instrucción clara y tool calling resolvería el mismo problema en una sola llamada.</p>
@@ -315,28 +315,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/es/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">2 dic 2026</span>
               </div>
-              <h3>Arquitectura de un servidor MCP: transporte, autenticación y dónde se rompe</h3>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Model Context Protocol: qué cambia cuando cada herramienta expone MCP</h3>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">11 nov 2026</span>
               </div>
-              <h3>Vector database no es obligatorio en RAG — cuando el índice clásico gana</h3>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -395,7 +395,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

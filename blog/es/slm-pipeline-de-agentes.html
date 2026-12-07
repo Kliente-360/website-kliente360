@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera | Kliente 360</title>
+  <meta name="description" content="Un SLM de 3–10B resuelve una tarea repetitiva de agente 10–30x más barato que el modelo de frontera, con el enrutamiento bien diseñado." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/slm-pipeline-de-agentes.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/slm-pipeline-de-agentes.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/slm-pipeline-de-agentes.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/slm-pipeline-de-agentes.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/slm-pipeline-de-agentes.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera | Kliente 360" />
+  <meta property="og:description" content="Un SLM de 3–10B resuelve una tarea repetitiva de agente 10–30x más barato que el modelo de frontera, con el enrutamiento bien diseñado." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/slm-pipeline-de-agentes.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/slm-pipeline-de-agentes-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-07-29" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera | Kliente 360" />
+  <meta name="twitter:description" content="Un SLM de 3–10B resuelve una tarea repetitiva de agente 10–30x más barato que el modelo de frontera, con el enrutamiento bien diseñado." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera",
+  "description": "Un SLM de 3–10B resuelve una tarea repetitiva de agente 10–30x más barato que el modelo de frontera, con el enrutamiento bien diseñado.",
+  "datePublished": "2026-07-29",
+  "dateModified": "2026-07-29",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/slm-pipeline-de-agentes-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/slm-pipeline-de-agentes.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "small language models",
+    "SLM",
+    "pipeline de agentes",
+    "enrutamiento de modelo",
+    "costo de inferencia",
+    "agentic AI"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera",
+      "item": "https://kliente360.com/blog/es/slm-pipeline-de-agentes.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué es un small language model (SLM)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un small language model es un modelo de lenguaje lo bastante pequeño — normalmente en el rango de 3 a 10 mil millones de parámetros en 2026 — para correr en hardware común (laptop, mini PC, celular reciente) y responder lo bastante rápido como para mantener un ciclo interactivo fluido. A diferencia del modelo de frontera, optimizado para cubrir todo el espectro de tareas posibles con razonamiento general, el SLM se especializa en un recorte estrecho de tareas repetitivas — exactamente el patrón que compone la mayor parte de un pipeline de agentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El SLM reemplaza al modelo de frontera en cualquier agente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La propia investigación que defiende al SLM como estándar hace la salvedad: donde la capacidad conversacional general es esencial — ambigüedad real, razonamiento que cruza dominios, contexto impredecible —, el sistema heterogéneo (agente que invoca modelos distintos según la tarea) es la elección correcta, no el SLM solo. La arquitectura que funciona es SLM por defecto con escalamiento explícito al modelo de frontera cuando la tarea lo exige, no reemplazo total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto ahorra realmente un SLM en un pipeline de agentes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La estimación de la investigación de NVIDIA es de 10 a 30 veces menos costo — en latencia, energía y cómputo — para servir un SLM de 7 mil millones de parámetros frente a un modelo de frontera de 70 a 175 mil millones, en las tareas repetitivas y estrechas que dominan la carga de un agente. En precio por token, la distancia en el mercado de 2026 va de 6x a más de 30x, según el par de modelos comparado. El ahorro real depende de que la tarea ya sea estrecha antes del cambio — y de medir si el SLM no aumenta reintentos o escalamiento humano lo suficiente como para erosionar la ganancia."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">SLM en el pipeline de agentes: cuándo el modelo pequeño gana al de frontera</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-07-29">29 jul 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Los small language models (SLM) son modelos de 3 a 10 mil millones de parámetros, lo bastante pequeños para correr en hardware común y especializados en las tareas estrechas y repetitivas que componen la mayor parte de un pipeline de agentes. La investigación de NVIDIA estima que servir un SLM de 7B cuesta de 10 a 30 veces menos — en latencia, energía y cómputo — que un modelo de frontera de 70 a 175 mil millones de parámetros en esas mismas tareas. La arquitectura que gana en 2026 es heterogénea: SLM por defecto, modelo de frontera bajo demanda, con una capa de enrutamiento decidiendo caso por caso. La ganancia real no es reemplazar el modelo grande — es dejar de pagar precio de frontera por una tarea que nunca lo necesitó.</p>
+          </aside>
+
+          <p class="post-intro"><strong>La mayoría de las llamadas</strong> que hace un agente en un día no necesitan razonamiento de frontera. Es clasificar intención, extraer un campo, formatear una salida en JSON, decidir entre tres rutas conocidas. Los equipos que corren todo ese volumen en el modelo más caro del catálogo están pagando precio de tarea difícil por trabajo que es, en la práctica, repetitivo y estrecho. La posición que NVIDIA formalizó en un paper de junio de 2026 es directa: los <strong>small language models (SLM)</strong> — modelos en el rango de 3 a 10 mil millones de parámetros — deberían ser el estándar dentro de un agente, con el modelo de frontera reservado para lo que de verdad exige generalización.</p>
+<p>Este texto detalla por qué esa posición ganó tracción en 2026, qué cambia en la arquitectura de un pipeline de agentes cuando el SLM entra como estándar, y cómo decidir dónde el modelo pequeño basta y dónde no.</p>
+<h2>El diagnóstico: la mayor parte del trabajo de un agente es estrecho, no general</h2>
+<p>La narrativa de &quot;IA generativa&quot; nació alrededor de la conversación abierta — un modelo que responde cualquier pregunta, sobre cualquier tema, con fluidez humana. Pero un agente en producción no conversa libremente la mayor parte del tiempo: ejecuta una secuencia corta de decisiones repetitivas — parsear un payload, elegir entre herramientas conocidas, validar un formato, resumir un fragmento corto. <a href="https://arxiv.org/abs/2506.02153">Peter Belcak y el equipo de investigación de NVIDIA argumentan</a> que ese es justamente el patrón que caracteriza a la mayoría de los sistemas agénticos hoy: pocas tareas especializadas, repetidas con poca variación, no conversación abierta.</p>
+<p>Eso cambia el cálculo de qué modelo usar. Un modelo de frontera está optimizado — y tiene precio — para cubrir todo el espectro de tareas posibles, incluido el razonamiento complejo que la mayoría de las llamadas de un agente nunca invoca. Pagar la tarifa de generalización en cada llamada, cuando la llamada real es estrecha, es el mismo patrón de desperdicio <a href="/blog/es/custos-reais-de-inferencia.html">que ya mapeamos en los cinco controles de costo de inferencia</a> — solo que aplicado a la elección de modelo, no al tamaño del contexto ni al protocolo de reintento.</p>
+<blockquote>
+<p>Un agente que corre todas las llamadas en el modelo de frontera no está comprando inteligencia extra en la mayoría de ellas — está pagando por una capacidad que la tarea nunca usa.</p>
+</blockquote>
+<h2>El argumento técnico: por qué el modelo pequeño basta — y cuándo no basta</h2>
+<p>La estimación de la investigación de NVIDIA es concreta: servir un SLM de 7 mil millones de parámetros cuesta <strong>10 a 30 veces menos</strong> — en latencia, energía y cómputo — que un modelo de frontera en el rango de 70 a 175 mil millones de parámetros, en las tareas repetitivas y estrechas que componen la mayor parte de un pipeline agéntico. La diferencia de costo no viene de que el modelo pequeño sea peor en términos absolutos — viene de que es suficiente para el recorte específico de la tarea, y mucho más barato de correr en ese recorte.</p>
+<p>El mercado de precio por token en 2026 confirma la misma distancia. Claude Haiku 4.5 cobra US$1 por millón de tokens de entrada y US$5 de salida; GPT-4.1 Nano cobra US$0,10 y US$0,40; Gemini 1.5 Flash, US$0,075 y US$0,30. Del otro lado, un modelo de frontera como GPT-4o cobra US$2,50 de entrada y US$10 de salida — de 6 a más de 30 veces el precio por token de los modelos pequeños, según el par comparado.</p>
+<p><strong>La salvedad que la propia NVIDIA hace</strong> es donde la conversación suele detenerse demasiado pronto: en cualquier punto del pipeline donde la capacidad conversacional general es esencial — ambigüedad real, contexto que cambia de forma impredecible, razonamiento que cruza dominios —, el sistema heterogéneo (agente que invoca modelos distintos según la tarea) es la elección correcta, no el SLM solo. El ahorro de 10 a 30x solo se materializa donde la tarea ya era estrecha antes de cambiar de modelo — cambiar de modelo no estrecha la tarea.</p>
+<h2>La arquitectura que ganó en 2026: SLM por defecto, frontera bajo demanda</h2>
+<p>El patrón que se consolidó este año tiene un nombre simple: <strong>SLM-first, LLM-on-demand</strong>. El agente corre por defecto en un modelo pequeño, y una capa de enrutamiento decide, llamada por llamada, cuándo escalar a un modelo de frontera. Esto <a href="/blog/es/custos-reais-de-inferencia.html">refleja el mismo razonamiento de enrutamiento por caso de uso</a> — solo que ahora como decisión de arquitectura de todo el pipeline, no como ajuste puntual de un componente.</p>
+<p>La adopción de agentic AI en 2026 ya es lo bastante amplia como para que esta decisión de arquitectura importe a escala: el 80% de las empresas estadounidenses adoptó algún agente de IA, pero solo el 41% de los proyectos llegó a producción, y el 31% tiene al menos un agente corriendo de verdad — con banca y seguros liderando (47%) y salud y gobierno bastante atrás (18% y 14%). El tiempo medio hasta el primer valor real es de 5,1 meses; los agentes de SDR recuperan la inversión en 3,4 meses, los de finanzas y operaciones tardan 8,9 meses. Un volumen de ese tamaño, corriendo mayoritariamente tareas estrechas y repetitivas, es exactamente el escenario donde la diferencia entre &quot;todo en el modelo de frontera&quot; y &quot;SLM por defecto&quot; se convierte en una línea de presupuesto visible a fin de trimestre — <a href="/blog/es/finops-de-ia.html">no una hipótesis abstracta de FinOps de IA</a>.</p>
+<p>El mismo razonamiento de &quot;no todo necesita el componente más sofisticado&quot; ya apareció cuando discutimos <a href="/blog/es/multi-agent-systems.html">cuándo vale la pena orquestar múltiples agentes versus consolidar todo en uno solo</a>: la respuesta correcta casi nunca es el extremo más impresionante en la diapositiva, es el mínimo que la tarea real necesita. El enrutamiento de modelo es la misma pregunta aplicada en otro eje — no &quot;cuántos agentes&quot;, sino &quot;qué modelo, por llamada&quot;.</p>
+<h2>Cómo decidir dónde el SLM basta</h2>
+<p>Una regla práctica, en el orden en que vale la pena aplicarla antes de cambiar de modelo en cualquier etapa del pipeline:</p>
+<ol>
+<li><strong>Mapear la tarea, no el pipeline entero.</strong> Cada llamada del agente es una tarea aislada — clasificación, extracción, formateo, decisión entre rutas conocidas. Evalúe cada una por separado; un pipeline de 6 etapas rara vez necesita el mismo modelo en las 6.</li>
+<li><strong>Probar el SLM primero en las tareas repetitivas.</strong> Parsing, extracción de campo, enrutamiento entre herramientas conocidas, resumen corto — ese es el conjunto donde un SLM de 3–10B tiende a entregar calidad equivalente por una fracción del costo.</li>
+<li><strong>Reservar el modelo de frontera para lo que exige generalización real.</strong> Ambigüedad genuina, razonamiento que cruza múltiples dominios, conversación abierta con el usuario final — aquí el ahorro de cambiar de modelo cuesta más en retrabajo de lo que ahorra en tarifa.</li>
+<li><strong>Medir el fallo antes de declarar una victoria de costo.</strong> Si el SLM aumenta la tasa de reintento o el escalamiento humano, el costo total puede superar lo que parecía ahorro — <a href="/blog/es/custos-reais-de-inferencia.html">el mismo cálculo de costo por interacción resuelta</a> vale aquí, no el costo por token aislado.</li>
+<li><strong>Diseñar el enrutamiento como parte de la arquitectura, no como excepción.</strong> Un sistema que trata &quot;llamar al modelo caro&quot; como camino por defecto y al SLM como optimización tardía invierte el orden correcto — el patrón heterogéneo funciona mejor diseñado desde el primer día del pipeline.</li>
+</ol>
+<h2>El modelo pequeño no es una concesión — es el estándar correcto para la mayor parte de la carga</h2>
+<p>La idea de que el modelo pequeño es siempre una solución de segunda línea viene de una época en que &quot;agente de IA&quot; significaba, en la práctica, un chat genérico. En 2026, la mayor parte de la carga de trabajo agéntica es estrecha, repetitiva y predecible — y es exactamente ahí donde el SLM entrega el mismo resultado por una décima parte del costo, sin sacrificar calidad. El modelo de frontera sigue siendo indispensable donde la tarea exige de verdad generalización; solo dejó de ser el estándar para todo.</p>
+<p>Quien diseña el pipeline con el SLM como primera opción y escalamiento explícito al modelo de frontera sale de 2026 con la misma calidad de respuesta y una factura de inferencia mucho menor. Quien trata todo modelo pequeño como atajo riesgoso sigue pagando tarifa de frontera por tareas que nunca la necesitaron — y descubre la diferencia solo cuando alguien lee la factura del trimestre.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Para cerrar, las dudas más frecuentes sobre SLM en pipelines de agentes.</p>
+<h2>¿Qué es un small language model (SLM)?</h2>
+<p>Un small language model es un modelo de lenguaje lo bastante pequeño — normalmente en el rango de 3 a 10 mil millones de parámetros en 2026 — para correr en hardware común (laptop, mini PC, celular reciente) y responder lo bastante rápido como para mantener un ciclo interactivo fluido. A diferencia del modelo de frontera, optimizado para cubrir todo el espectro de tareas posibles con razonamiento general, el SLM se especializa en un recorte estrecho de tareas repetitivas — exactamente el patrón que compone la mayor parte de un pipeline de agentes.</p>
+<h2>¿El SLM reemplaza al modelo de frontera en cualquier agente?</h2>
+<p>No. La propia investigación que defiende al SLM como estándar hace la salvedad: donde la capacidad conversacional general es esencial — ambigüedad real, razonamiento que cruza dominios, contexto impredecible —, el sistema heterogéneo (agente que invoca modelos distintos según la tarea) es la elección correcta, no el SLM solo. La arquitectura que funciona es SLM por defecto con escalamiento explícito al modelo de frontera cuando la tarea lo exige, no reemplazo total.</p>
+<h2>¿Cuánto ahorra realmente un SLM en un pipeline de agentes?</h2>
+<p>La estimación de la investigación de NVIDIA es de 10 a 30 veces menos costo — en latencia, energía y cómputo — para servir un SLM de 7 mil millones de parámetros frente a un modelo de frontera de 70 a 175 mil millones, en las tareas repetitivas y estrechas que dominan la carga de un agente. En precio por token, la distancia en el mercado de 2026 va de 6x a más de 30x, según el par de modelos comparado. El ahorro real depende de que la tarea ya sea estrecha antes del cambio — y de medir si el SLM no aumenta reintentos o escalamiento humano lo suficiente como para erosionar la ganancia.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">2 dic 2026</span>
+              </div>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

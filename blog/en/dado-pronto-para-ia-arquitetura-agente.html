@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI-Ready Data: What Changes in the Architecture When an Agent Consumes It | Kliente 360</title>
+  <meta name="description" content="90% of companies say their data is AI-ready — 87% name data readiness as the top blocker to production." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="AI-Ready Data: What Changes in the Architecture When an Agent Consumes It | Kliente 360" />
+  <meta property="og:description" content="90% of companies say their data is AI-ready — 87% name data readiness as the top blocker to production." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/dado-pronto-para-ia-arquitetura-agente.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/dado-pronto-para-ia-arquitetura-agente-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-08-26" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI-Ready Data: What Changes in the Architecture When an Agent Consumes It | Kliente 360" />
+  <meta name="twitter:description" content="90% of companies say their data is AI-ready — 87% name data readiness as the top blocker to production." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI-Ready Data: What Changes in the Architecture When an Agent Consumes It",
+  "description": "90% of companies say their data is AI-ready — 87% name data readiness as the top blocker to production.",
+  "datePublished": "2026-08-26",
+  "dateModified": "2026-08-26",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/dado-pronto-para-ia-arquitetura-agente-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/dado-pronto-para-ia-arquitetura-agente.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "AI-ready data",
+    "data architecture for agents",
+    "data governance",
+    "data traceability",
+    "AI agents",
+    "data freshness"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI-Ready Data: What Changes in the Architecture When an Agent Consumes It",
+      "item": "https://kliente360.com/blog/en/dado-pronto-para-ia-arquitetura-agente.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is AI-ready data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI-ready data is data that meets four attributes at once: near-real-time freshness, explicit business context (what the metric means, not just the technical schema), access control designed for agent identity, and end-to-end traceability — where every response came from and when it was last updated. Gartner projects companies will abandon 60% of AI projects that lack this foundation by the end of 2026, and a 2026 DataHub survey found 90% of companies declaring themselves ready against 87% naming their own data readiness as the biggest blocker to production — a sign the standard used to judge readiness is still the human consumer&#39;s, not the agent&#39;s."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is AI-ready data the same as clean data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not exactly. <a href=\"/blog/en/dado-limpo-e-um-mito.html\">Clean data in the absolute sense is a myth</a> even for agent consumption — some degree of imperfection will always exist. The difference is that a human analyst filters and questions a strange number before acting on it; an autonomous agent folds what it reads straight into its response or next action, with no such filter. That&#39;s why the readiness bar for an agent weighs traceability and freshness more heavily than absolute cleanliness — the goal isn&#39;t perfect data, it&#39;s data where any imperfection can be traced and explained after the fact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a semantic layer alone make data AI-ready?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on its own. <a href=\"/blog/en/camada-semantica-agente-pergunta-certa.html\">A semantic layer solves the meaning attribute</a> — guaranteeing that a business metric has a single definition queried by any agent. But AI readiness depends on three more attributes a semantic layer doesn&#39;t cover: data freshness, access control designed for agent identity, and end-to-end traceability of every query. A company that solves only the semantic layer and ignores the other three attributes solves a quarter of the problem and stays exposed on the other three."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">AI-Ready Data: What Changes in the Architecture When an Agent Consumes It</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-08-26">26 Aug 2026</time>
+            <span class="sep">·</span>
+            <span>8 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>AI-ready data is the combination of near-real-time freshness, explicit business context, identity-governed access and end-to-end traceability — the standard an autonomous agent requires and a human-reviewed dashboard tolerates not having. Gartner projects that, by the end of 2026, companies will abandon 60% of AI projects that lack this foundation. A 2026 DataHub survey found the contradiction sitting in plain sight: 90% of companies describe their data as AI-ready, but 87% name data readiness as the biggest blocker to putting AI into production. The architecture that serves a dashboard does not serve an agent — and the difference is not cosmetic.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Ninety percent</strong> of companies say their data is AI-ready. Eighty-seven percent of those same companies name data readiness as the biggest blocker to putting AI into production. Both numbers come from the same survey — DataHub&#39;s <em>State of Context Management Report 2026</em> — and they aren&#39;t contradictory by accident: they&#39;re the same company answering two different questions. One measured against the standard that always used to be enough. The other against the standard an autonomous agent actually demands.</p>
+<p>That mismatch is a symptom of an architecture shift most companies haven&#39;t made consciously yet. The data that used to feed a dashboard reviewed by an analyst — a defect tolerable because a human filtered it before deciding — now feeds an agent that reads, decides and acts without anyone checking the outcome before the effect lands. The standard that was &quot;always good enough&quot; for a human audience isn&#39;t the standard a consumer that acts alone requires.</p>
+<h2>The symptom: the company says the data is ready — the agent proves it isn&#39;t</h2>
+<p>The pattern repeats: the data team signs off on the pipeline, the dashboard renders correctly, leadership approves the agent pilot — and in the first week in production the agent answers with a wrong number, calls a tool with stale data, or decides based on a field nobody had flagged as obsolete. Nobody lied in the readiness review. The criterion used to evaluate was right for the wrong consumer.</p>
+<p>An earlier survey from the IBM Institute for Business Value had already captured this gap before the agent wave went mainstream: only 29% of technology leaders strongly agreed their company&#39;s data met the quality, access and security standards needed to scale generative AI. Most companies already knew their data wasn&#39;t at the bar — they just didn&#39;t have a consumer that exposed it fast enough to make it a priority.</p>
+<blockquote>
+<p>A dashboard approves the wrong data in a meeting. An agent approves the wrong data in an action already taken.</p>
+</blockquote>
+<p>Gartner is blunt about the cost of ignoring that gap: by the end of 2026, the projection is that companies will abandon 60% of AI projects that lack an AI-ready data foundation behind them. That isn&#39;t a project failing because the model was bad — it&#39;s a project failing because the data architecture that supported BI was never redesigned for the new consumer.</p>
+<h2>What changes when the consumer stops being human</h2>
+<p><a href="/blog/en/dado-limpo-e-um-mito.html">We&#39;ve argued before that clean data, in the absolute sense, is a myth</a> — that waiting for universal perfection before releasing a dataset stalls the roadmap for no reason, and that &quot;good enough for decision X&quot; is the right bar when an analyst reviews the number before acting on it. That argument still holds for human consumption. What changes is who&#39;s on the other side of the query.</p>
+<p>An analyst who sees a strange number pauses, questions it, cross-checks another source before bringing it to a meeting. An agent folds that same number straight into its response or its next action, with no such filter — instrumenting it to doubt everything it reads would make it too slow to be useful. The tolerance for imperfection that worked for reviewed human consumption doesn&#39;t survive when the consumer acts directly on what it reads.</p>
+<p>Three requirements shift once the consumer becomes an agent instead of a dashboard:</p>
+<ol>
+<li><strong>From batch refresh to near-real-time freshness.</strong> A dashboard reviewed once a day tolerates yesterday&#39;s data. An agent deciding right now, on a request that arrived right now, operates on stale data without knowing it&#39;s stale — and the wrong answer lands with the same confidence as a right one.</li>
+<li><strong>From generic access to identity-governed access.</strong> Traditional BI exposes a permission layer built for a human user with a fixed login and role. An agent queries multiple sources on behalf of multiple users, sometimes chaining calls to other agents — without access control designed for that chain, the agent inherits more visibility than it should or gets blocked from what it needs.</li>
+<li><strong>From sample-audited quality to end-to-end traceability.</strong> When an analyst gets it wrong, someone asks &quot;where did that number come from&quot; and reconstructs it manually. When an agent gets it wrong in production, the same question — without a structured trace of the data it consumed — turns into memory reconstruction, the same vacuum that already shows up when nobody instrumented the agent&#39;s own decision.</li>
+</ol>
+<h2>The four attributes that define AI-ready data</h2>
+<p>Putting together what Gartner, IBM and 2026 market literature converge on calling &quot;AI-ready data,&quot; four attributes show up in nearly every serious definition — and missing any one of them leaves a blind spot that only surfaces after the agent is already in production.</p>
+<ol>
+<li><strong>Fresh.</strong> Close to real time, not overnight batch — an agent deciding on inventory, price or risk with yesterday&#39;s data is deciding about a world that has already changed.</li>
+<li><strong>Contextualized.</strong> Comes with explicit business definition, not just technical schema — the metric &quot;revenue&quot; or &quot;active customer&quot; arrives with meaning, not as a raw column the agent has to guess at.</li>
+<li><strong>Identity-governed.</strong> Access control designed for an agent&#39;s chain of queries, not just a human login — knowing exactly what each agent can read and on whose behalf.</li>
+<li><strong>Traceable.</strong> Every query and every response leave a trail — where the data came from, when it was last updated, which business rule was applied — to reconstruct the decision later without relying on the memory of whoever configured the pipeline.</li>
+</ol>
+<h2>A semantic layer solves meaning — not the other three attributes on its own</h2>
+<p><a href="/blog/en/camada-semantica-agente-pergunta-certa.html">We&#39;ve shown that a semantic layer solves the problem of meaning</a> — the guarantee that &quot;recurring revenue&quot; means the same thing to any agent querying the metric, instead of each one inferring a different definition from the raw schema. That covers only the &quot;contextualized&quot; attribute. Freshness, identity-based access control and traceability still need their own solution.</p>
+<p>The same logic applies to <a href="/blog/en/governanca-dados-como-codigo.html">governance treated as code instead of a quarterly checklist</a>: lineage and audit trail automated inside the pipeline solve the &quot;traceable&quot; attribute, not the other three. A company that solves only one attribute — usually the easiest to sell internally — discovers the blind spot the moment the agent trips on exactly the one left out.</p>
+<h2>Five questions to check whether the data is ready for an agent</h2>
+<p>Before approving the next agent pilot on production data, five questions separate real readiness from declared readiness:</p>
+<ol>
+<li><strong>An agent querying this data right now gets a version from how many hours ago?</strong> If the answer is &quot;depends on the batch pipeline,&quot; the agent is deciding about the past while thinking it&#39;s deciding about the present.</li>
+<li><strong>Does the metric the agent will cite have a single definition, or can each query infer a different one?</strong> Without a semantic layer or equivalent, the answer shifts query to query without anyone noticing.</li>
+<li><strong>Is what this specific agent can read, and on whose behalf, documented — or inherited from a permission that&#39;s too broad?</strong> Access control designed for humans rarely scales safely to an agent&#39;s chain of calls.</li>
+<li><strong>If the agent gets it wrong tomorrow, can you reconstruct in minutes what data it consulted and where it came from?</strong> Without a structured trace, the answer is memory reconstruction — the same gap that already turns into a problem in agent observability.</li>
+<li><strong>Did whoever validated &quot;AI-ready&quot; evaluate it for dashboard consumption or agent consumption?</strong> It&#39;s the simplest question that usually goes unasked — and it&#39;s the one that explains the 90% who declare themselves ready against the 87% who name their own data as the biggest blocker.</li>
+</ol>
+<p>None of the five require rebuilding the data stack from scratch — they require evaluating the existing stack against a different standard than the one it was designed to meet.</p>
+<h2>The architecture that served the dashboard isn&#39;t the one that serves the agent</h2>
+<p>The most expensive mistake isn&#39;t having imperfect data — that has always existed and always will. It&#39;s continuing to evaluate readiness by the old consumer&#39;s standard while the new consumer is already in production, querying the same data without the human filter that used to hide the imperfection. The gap between the 90% who declare themselves ready and the 87% who name their own data as the biggest blocker doesn&#39;t close on its own — it closes when a company redesigns freshness, context, governance and traceability together, before the next agent goes into production, not after the first incident explains why it should have.</p>
+<h2>Questions that keep coming back</h2>
+<p>To close, the most common questions about AI-ready data and agent architecture.</p>
+<h2>What is AI-ready data?</h2>
+<p>AI-ready data is data that meets four attributes at once: near-real-time freshness, explicit business context (what the metric means, not just the technical schema), access control designed for agent identity, and end-to-end traceability — where every response came from and when it was last updated. Gartner projects companies will abandon 60% of AI projects that lack this foundation by the end of 2026, and a 2026 DataHub survey found 90% of companies declaring themselves ready against 87% naming their own data readiness as the biggest blocker to production — a sign the standard used to judge readiness is still the human consumer&#39;s, not the agent&#39;s.</p>
+<h2>Is AI-ready data the same as clean data?</h2>
+<p>Not exactly. <a href="/blog/en/dado-limpo-e-um-mito.html">Clean data in the absolute sense is a myth</a> even for agent consumption — some degree of imperfection will always exist. The difference is that a human analyst filters and questions a strange number before acting on it; an autonomous agent folds what it reads straight into its response or next action, with no such filter. That&#39;s why the readiness bar for an agent weighs traceability and freshness more heavily than absolute cleanliness — the goal isn&#39;t perfect data, it&#39;s data where any imperfection can be traced and explained after the fact.</p>
+<h2>Does a semantic layer alone make data AI-ready?</h2>
+<p>Not on its own. <a href="/blog/en/camada-semantica-agente-pergunta-certa.html">A semantic layer solves the meaning attribute</a> — guaranteeing that a business metric has a single definition queried by any agent. But AI readiness depends on three more attributes a semantic layer doesn&#39;t cover: data freshness, access control designed for agent identity, and end-to-end traceability of every query. A company that solves only the semantic layer and ignores the other three attributes solves a quarter of the problem and stays exposed on the other three.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

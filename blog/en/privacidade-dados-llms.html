@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Data privacy in LLMs: the governance checklist missing from the pilot",
   "description": "Team pilots LLM with real customer data, without thinking about privacy law. In three months, it becomes a public incident. Seven items to answer before the first prompt.",
   "datePublished": "2026-04-01",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-17",
   "inLanguage": "en-US",
   "image": "https://kliente360.com/assets/img/og/privacidade-dados-llms-en.png",
   "mainEntityOfPage": {
@@ -208,7 +208,7 @@
             <span class="sep">·</span>
             <span>By Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Updated <time datetime="2026-07-08">8 Jul 2026</time></span>
+            <span>Updated <time datetime="2026-09-17">17 Sep 2026</time></span>
           </div>
         </div>
       </header>
@@ -238,7 +238,7 @@
 <li><strong>Legal basis for each data category.</strong> Consent, contract execution, legitimate interest, or another. Each data category needs a mapped legal basis. Without it, regulators will come.</li>
 <li><strong>Vendor policy on retention and training.</strong> Written confirmation (not vendor slide) that prompts don&#39;t enter training, that retention is zero or X days, that data sits in a specific region. Without a document, it&#39;s assumption.</li>
 <li><strong>DPIA when applicable.</strong> Data Protection Impact Assessment for high-risk uses — AI making decisions about customers, profiling, predictive analysis. Authorities are actively inspecting this in 2026.</li>
-<li><strong>Pseudo-anonymization or redaction in the path.</strong> When possible, remove or mask PII before sending to the LLM. Libraries like Microsoft Presidio do this. Reduces risk surface and simplifies compliance.</li>
+<li><strong>Pseudo-anonymization or redaction in the path.</strong> When possible, remove or mask PII before sending to the LLM. Libraries like Microsoft Presidio do this. Reduces risk surface and simplifies compliance. The same test applies to another common risk-reduction tactic: <a href="/blog/en/dados-sinteticos-acelera-ou-engana.html">generating synthetic data doesn&#39;t remove a record from privacy-law scope if it can still be reversed</a>.</li>
 <li><strong>Own log of what was sent.</strong> Local registry (not vendor&#39;s) of every prompt + response + user + timestamp. Needed for auditing, for incident investigation, for responding to a subject who requests info under privacy law.</li>
 <li><strong>Human bypass policy for automated decisions.</strong> Privacy laws guarantee the right to human review on relevant automated decisions. A serious system has an &quot;escalate to human&quot; button from day 1, and a defined process for review.</li>
 </ol>
@@ -251,7 +251,7 @@
 <p><a href="/blog/en/llm-como-agente-interno.html">As I argued about LLM as internal agent</a>, running your own is more secure in one dimension (perimeter) but doesn&#39;t waive governance in the others.</p>
 <h2>The &quot;let&#39;s see what happens&quot; trap</h2>
 <p>The phrase that kills governance: &quot;it&#39;s just a pilot, we&#39;ll formalize later&quot;. In 2025 it still passed at some companies. In 2026 it doesn&#39;t. Three reasons:</p>
-<p><strong>Regulators started inspecting AI specifically.</strong> Not a hypothetical threat anymore. Companies have been fined for LLM use with personal data without legal basis. Public cases. The thing became real.</p>
+<p><strong><a href="/blog/en/anpd-fiscalizacao-ia-brasil.html">Regulators started inspecting AI specifically</a>.</strong> Not a hypothetical threat anymore. Companies have been fined for LLM use with personal data without legal basis. Public cases. The thing became real.</p>
 <p><strong>Customers started asking.</strong> In B2B contracts, explicit clauses about AI use, sub-processors, retention. Companies that don&#39;t answer lose business before getting fined.</p>
 <p><strong>Media pays attention.</strong> AI incidents with personal data leakage become news. Reputation costs more than fines in B2C companies.</p>
 <p>The three combined kill the &quot;let&#39;s see&quot; argument. Whoever still uses it in 2026 is measuring risk with 2022 calibration.</p>
@@ -316,28 +316,28 @@
         <div class="container">
           <h2>Further reading</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/en/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">8 Jul 2026</span>
+                <span class="post-date">2 Dec 2026</span>
               </div>
-              <h3>Architecture of an MCP server: transport, authentication, and where it breaks</h3>
+              <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">7 Jul 2026</span>
+                <span class="post-date">24 Nov 2026</span>
               </div>
-              <h3>Model Context Protocol: what changes when every tool exposes an MCP server</h3>
+              <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">17 Jun 2026</span>
+                <span class="post-date">11 Nov 2026</span>
               </div>
-              <h3>Vector database is not mandatory in RAG — when the classic index wins</h3>
+              <h3>Human in the loop for AI agents: approving everything approves nothing</h3>
               <div class="read">Read →</div>
             </a>
           </div>
@@ -396,7 +396,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

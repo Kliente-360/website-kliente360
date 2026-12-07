@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Data observability: catching pipeline failures before stakeholders do",
   "description": "Pipelines fail silently. Data observability catches quality failures before the business finds out through a wrong report.",
   "datePublished": "2026-06-30",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-08-27",
   "inLanguage": "en-US",
   "image": "https://kliente360.com/assets/img/og/observabilidade-de-dados-en.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>By Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Updated <time datetime="2026-07-08">8 Jul 2026</time></span>
+            <span>Updated <time datetime="2026-08-27">27 Aug 2026</time></span>
           </div>
         </div>
       </header>
@@ -228,7 +228,7 @@
 <h2>The five axes of data observability</h2>
 <p>The most widely adopted model, popularized by companies like Monte Carlo, organizes observability into five dimensions. These are independent axes, instrumented in increasing order of sophistication:</p>
 <ol>
-<li><p><strong>Freshness.</strong> Did the data arrive when it should have? A table that normally updates at 6am and still hasn&#39;t changed at 9am has a freshness problem. It&#39;s the simplest axis to instrument and the one that catches the largest share of pipeline failures — estimates from teams with basic instrumentation indicate that 50–60% of incidents are latency or data absence issues, not incorrect data.</p>
+<li><p><strong>Freshness.</strong> Did the data arrive when it should have? A table that normally updates at 6am and still hasn&#39;t changed at 9am has a freshness problem. It&#39;s the simplest axis to instrument and the one that catches the largest share of pipeline failures — estimates from teams with basic instrumentation indicate that 50–60% of incidents are latency or data absence issues, not incorrect data. It&#39;s also the first attribute separating a human-reviewed dashboard from <a href="/blog/en/dado-pronto-para-ia-arquitetura-agente.html">what an autonomous agent demands of freshness</a> — the agent decides on whatever data it has, with no one around to notice the lag.</p>
 </li>
 <li><p><strong>Volume.</strong> Does the table have the expected number of records? A 40% drop in order volume could be a pipeline silently cutting data — not an actual drop in sales. This deviation rarely shows up in execution logs: the job finished, the table exists, but it&#39;s incomplete.</p>
 </li>
@@ -315,28 +315,28 @@
         <div class="container">
           <h2>Further reading</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="data" href="/blog/en/lakehouse-vs-warehouse.html">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 02 · Data</span>
-                <span class="post-date">1 Jul 2026</span>
+                <span class="post-date">1 Dec 2026</span>
               </div>
-              <h3>Lakehouse Is Not a Silver Bullet: When Plain Warehouse Still Wins</h3>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/en/customer-data-platform-commodity.html">
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 02 · Data</span>
-                <span class="post-date">24 Jun 2026</span>
+                <span class="post-date">18 Nov 2026</span>
               </div>
-              <h3>Customer Data Platform became a commodity — what&#39;s left</h3>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="data" href="/blog/en/multi-cloud-mito-ou-estrategia.html">
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 02 · Data</span>
-                <span class="post-date">16 Jun 2026</span>
+                <span class="post-date">10 Nov 2026</span>
               </div>
-              <h3>Multi-cloud: myth or strategy — an honest framework for the decision</h3>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
               <div class="read">Read →</div>
             </a>
           </div>
@@ -395,7 +395,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

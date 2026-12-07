@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "RAG Is Not the Answer — 6 Patterns Where Fine-Tuning Wins",
   "description": "RAG became the default choice for enterprise LLMs. In six specific patterns, fine-tuning delivers better results — and more predictable costs.",
   "datePublished": "2026-05-27",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-12-03",
   "inLanguage": "en-US",
   "image": "https://kliente360.com/assets/img/og/quando-fine-tuning-supera-rag-en.png",
   "mainEntityOfPage": {
@@ -208,7 +208,7 @@
             <span class="sep">·</span>
             <span>By Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Updated <time datetime="2026-07-08">8 Jul 2026</time></span>
+            <span>Updated <time datetime="2026-12-03">3 Dec 2026</time></span>
           </div>
         </div>
       </header>
@@ -251,7 +251,7 @@
 <p>RAG works by searching an index of documents that must be accessible to the inference pipeline at runtime. In domains with sensitive data — healthcare, legal, regulated finance — placing documents in an embedding index carries privacy and compliance implications that may be prohibitive or require complex security architecture.</p>
 <p>Fine-tuning transforms knowledge into model behavior during training — the sensitive data feeds the cycle in a controlled environment and doesn&#39;t need to remain in a persistent index accessible at inference time. In scenarios where knowledge is stable (clinical protocols, compliance rules, regulated internal procedures), fine-tuning removes data exposure from the inference cycle.</p>
 <h3>Narrow High-Frequency Domain</h3>
-<p>RAG shines when the corpus is large and dynamic. For narrow domains with stable knowledge and high frequency of use — a triage agent classifying tickets according to 15 fixed categories, a model extracting fields from invoices in a standard format, a FAQ assistant with 200 stable questions — fine-tuning compresses the problem.</p>
+<p>RAG shines when the corpus is large and dynamic. For narrow domains with stable knowledge and high frequency of use — a triage agent classifying tickets according to 15 fixed categories, <a href="/blog/en/extracao-documentos-llm-acuracia.html">a model extracting fields from invoices</a> in a standard format, a FAQ assistant with 200 stable questions — fine-tuning compresses the problem.</p>
 <p>The model learns the small space with high precision. It doesn&#39;t need a retrieval pipeline to answer &quot;which category is this ticket&quot; — it was trained exactly for that. Inference cost drops with shorter prompts; latency drops without retrieval overhead; error rate drops with specialized behavior.</p>
 <h2>Four Questions to Choose</h2>
 <p>Fine-tuning is not better than RAG in the abstract. It&#39;s better under specific conditions. The decision framework:</p>
@@ -313,28 +313,28 @@
         <div class="container">
           <h2>Further reading</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/en/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">8 Jul 2026</span>
+                <span class="post-date">2 Dec 2026</span>
               </div>
-              <h3>Architecture of an MCP server: transport, authentication, and where it breaks</h3>
+              <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">7 Jul 2026</span>
+                <span class="post-date">24 Nov 2026</span>
               </div>
-              <h3>Model Context Protocol: what changes when every tool exposes an MCP server</h3>
+              <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">17 Jun 2026</span>
+                <span class="post-date">11 Nov 2026</span>
               </div>
-              <h3>Vector database is not mandatory in RAG — when the classic index wins</h3>
+              <h3>Human in the loop for AI agents: approving everything approves nothing</h3>
               <div class="read">Read →</div>
             </a>
           </div>
@@ -393,7 +393,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

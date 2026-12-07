@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Data mesh em 2026: o que sobrou do hype e o que virou produto de dados | Kliente 360</title>
+  <meta name="description" content="Data mesh virou arquitetura de poucos e vocabulário de todos. O que sobreviveu, o que travou e como começar com um produto de dados sem montar comitê." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Data mesh em 2026: o que sobrou do hype e o que virou produto de dados | Kliente 360" />
+  <meta property="og:description" content="Data mesh virou arquitetura de poucos e vocabulário de todos. O que sobreviveu, o que travou e como começar com um produto de dados sem montar comitê." />
+  <meta property="og:url" content="https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/data-mesh-2026-o-que-sobrou-produto-de-dados-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-28" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data mesh em 2026: o que sobrou do hype e o que virou produto de dados | Kliente 360" />
+  <meta name="twitter:description" content="Data mesh virou arquitetura de poucos e vocabulário de todos. O que sobreviveu, o que travou e como começar com um produto de dados sem montar comitê." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Data mesh em 2026: o que sobrou do hype e o que virou produto de dados",
+  "description": "Data mesh virou arquitetura de poucos e vocabulário de todos. O que sobreviveu, o que travou e como começar com um produto de dados sem montar comitê.",
+  "datePublished": "2026-10-28",
+  "dateModified": "2026-10-28",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/data-mesh-2026-o-que-sobrou-produto-de-dados-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "data mesh",
+    "produto de dados",
+    "data product",
+    "propriedade de domínio",
+    "governança federada",
+    "data contracts"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Data mesh em 2026: o que sobrou do hype e o que virou produto de dados",
+      "item": "https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é data mesh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Data mesh é uma abordagem sociotécnica em que cada domínio de negócio é dono dos dados que produz, os entrega como produto a quem consome e se apoia em uma plataforma comum com governança aplicada em código. Não é uma ferramenta nem uma arquitetura de armazenamento: é uma forma de distribuir responsabilidade sobre o dado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Data mesh vale a pena para empresa de médio porte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Raramente na forma completa. Com poucos domínios e um time de dados pequeno, a coordenação central ainda é mais barata que a federação. O que vale levar do mesh é a parte que cabe em um time: produto de dados com dono, contrato versionado e métrica de uso. Se a empresa crescer em domínios e em consumidores, o desenho pode evoluir a partir dessa base."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual a diferença entre data mesh e data lake ou lakehouse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lake e lakehouse são escolhas de armazenamento e processamento; mesh é uma escolha de responsabilidade. Um mesh pode rodar sobre um lakehouse, sobre um warehouse ou sobre os dois. A pergunta que o mesh responde é quem é dono de cada conjunto de dados e de sua qualidade, enquanto a de lakehouse é onde e como o dado fica armazenado."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Data mesh em 2026: o que sobrou do hype e o que virou produto de dados</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-28">28 out 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Data mesh é um modelo sociotécnico em que cada domínio de negócio é dono dos dados que produz e os entrega como produto, sobre uma plataforma comum e com governança aplicada em código. Quase sete anos depois do conceito, a Thoughtworks observa que contratos, SLOs e produtos de dados viraram prática comum, enquanto domínios sem mandato de negócio e comitês de governança seguem travando as iniciativas. Para a maioria das empresas de médio porte, o caminho viável não é implantar o mesh inteiro: é começar com um ou dois produtos de dados com dono nomeado e contrato versionado.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Data mesh</strong> é a ideia mais citada e menos implantada da engenharia de dados da última década. Quase sete anos depois de o conceito aparecer, a maioria dos times de dados usa o vocabulário (domínio, produto de dados, plataforma self-service) e uma minoria operou a mudança de fato. A diferença entre os dois grupos quase nunca é tecnológica.</p>
+<p>Este texto separa o que sobreviveu do que travou, com base na <a href="https://www.thoughtworks.com/insights/blog/data-strategy/the-state-of-data-mesh-in-2026-from-hype-to-hard-won-maturity">análise de 2026 da Thoughtworks</a>, uma observação qualitativa de projetos de clientes, sem números de adoção. Onde há opinião nossa, dizemos que é nossa.</p>
+<h2>O que data mesh nunca foi: uma ferramenta</h2>
+<p>A tese central da própria Thoughtworks é que o mesh é um paradigma sociotécnico: mudar comportamento é mais difícil que mudar ferramenta, e não existe produto de prateleira que o entregue. Isso desmonta o jeito mais comum de começar, que é comprar uma plataforma e esperar que a organização se reorganize em volta dela.</p>
+<p>Os quatro princípios continuam de pé, e vale lê-los como perguntas de gestão:</p>
+<ol>
+<li><strong>Propriedade por domínio.</strong> Quem produz o dado responde por ele, inclusive pela qualidade.</li>
+<li><strong>Dado como produto.</strong> Quem consome é cliente, com expectativa de prazo, formato e suporte.</li>
+<li><strong>Plataforma self-service.</strong> Um time central entrega a infraestrutura comum para que domínios não reinventem pipeline.</li>
+<li><strong>Governança federada e computacional.</strong> As regras são decididas em conjunto e aplicadas por código, não por reunião.</li>
+</ol>
+<blockquote>
+<p>Data mesh é uma decisão sobre quem responde pelo dado, não sobre onde o dado mora.</p>
+</blockquote>
+<h2>O que sobreviveu: produto, contrato e plataforma enxuta</h2>
+<p>A leitura mais útil do estado atual é a lista do que já virou prática comum, segundo a Thoughtworks: produtos de dados, contratos, definições de SLO/SLA e painéis de qualidade. Nós acrescentamos uma observação própria: o que sobrevive é o que cabe dentro de um time, sem exigir reestruturação da empresa.</p>
+<p><a href="/blog/data-contracts.html">Data contracts</a> são o exemplo mais claro. Um contrato versionado entre produtor e consumidor, com schema, SLO de qualidade, termos de uso e política de acesso, entrega o benefício central do mesh (previsibilidade para quem consome) sem pedir que ninguém mude de organograma.</p>
+<p>Outro ponto que se consolidou é o modelo híbrido de plataforma: um time central provê o encanamento comum (armazenamento, orquestração, catálogo, observabilidade) e os domínios escolhem as ferramentas da última milha. A central deixa de ser porteiro e vira centro de habilitação. A plataforma, nesse desenho, é tratada como produto interno, com roadmap, usuários e metas de serviço próprias.</p>
+<h2>O que travou: domínio de fachada e governança por comitê</h2>
+<p>Os padrões de falha que a Thoughtworks lista são conhecidos de quem já viu o projeto de perto:</p>
+<ul>
+<li><strong>Domínios que são times de TI renomeados</strong>, sem mandato nem autoridade de negócio. O organograma mudou, a decisão continua no mesmo lugar.</li>
+<li><strong>Paralisia de análise sobre fronteiras.</strong> Mais de um ano mapeando o legado e discutindo limites perfeitos de domínio, quando as fronteiras vão mudar de qualquer jeito.</li>
+<li><strong>Gerente de projeto rebatizado de dono de produto de dados</strong>, sem treinamento nem tempo no calendário para o papel.</li>
+<li><strong>Governança por comitê</strong> em vez de política codificada.</li>
+<li><strong>Plataforma completa antes de provar valor.</strong></li>
+</ul>
+<p>O gargalo mais teimoso, segundo o texto, é o alinhamento entre as áreas: jurídico, compliance, risco e negócio precisam concordar com as políticas antes que elas possam ser automatizadas. Esse trabalho não se terceiriza para a engenharia. É o mesmo problema que aparece quando se tenta <a href="/blog/governanca-dados-como-codigo.html">tratar governança de dados como código</a>: o código é a parte fácil, a decisão compartilhada é a parte lenta.</p>
+<p>Há ainda uma armadilha de desenho: mapear um caso de uso para um produto de dados. O resultado é um catálogo de tabelas descartáveis, sem reuso. A Thoughtworks recomenda um produto de dados enxuto e reutilizável, e adverte que grande demais reconstrói um silo e pequeno demais cria um novo problema de agulha no palheiro.</p>
+<h2>Por que a IA reabriu a conversa</h2>
+<p>O motivo pelo qual o tema voltou à pauta de diretoria é prático: agente de IA é um consumidor de dado que não perdoa ambiguidade. A Thoughtworks chama o mesh de pré-requisito de IA confiável e descreve produtos de dados de uso duplo, que servem a analytics e a IA, com saídas que podem ser um endpoint de inferência, um fluxo de eventos, um conjunto de dados pronto para IA ou até um servidor MCP.</p>
+<p>A afirmação de que o mesh é <em>o</em> pré-requisito é opinião de uma consultoria que vende o modelo; tomamos como direção, não como lei. Mas o raciocínio por trás dela é sólido: um agente só é tão confiável quanto o contrato do dado que ele consulta. Isso conecta diretamente com o que descrevemos em <a href="/blog/dado-pronto-para-ia-arquitetura-agente.html">dado pronto para IA</a>: dado limpo, contextualizado e rastreável, com dono que responde.</p>
+<h2>Como começar sem implantar o mesh inteiro</h2>
+<p>Para uma empresa de médio porte, o mesh completo costuma custar mais do que entrega. O que recomendamos, como prática nossa e não como método de mercado, é um começo pequeno e deliberado:</p>
+<ol>
+<li><strong>Escolha um domínio com dor real e dono de negócio disposto</strong>, por exemplo comercial ou financeiro. Domínio sem patrocinador de negócio é o caso do domínio de fachada.</li>
+<li><strong>Defina um ou dois produtos de dados</strong>, com consumidores nomeados. Se ninguém consome, não é produto.</li>
+<li><strong>Nomeie um dono por produto, com tempo reservado</strong>, e escreva o contrato: schema, SLO de frescor e de qualidade, política de acesso e canal de suporte.</li>
+<li><strong>Publique o contrato versionado e meça o uso.</strong> Produto que ninguém usa em 90 dias volta para revisão ou é desligado.</li>
+<li><strong>Só então generalize a plataforma</strong>, a partir do que os dois primeiros produtos pediram, e não de um diagrama.</li>
+</ol>
+<p>O critério de parada também importa: se, depois dos dois primeiros produtos, o ganho de confiança no dado não aparece nas conversas de decisão, o problema está na priorização, e mais estrutura não ajuda.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Três dúvidas aparecem em quase toda conversa sobre o tema.</p>
+<h2>O que é data mesh?</h2>
+<p>Data mesh é uma abordagem sociotécnica em que cada domínio de negócio é dono dos dados que produz, os entrega como produto a quem consome e se apoia em uma plataforma comum com governança aplicada em código. Não é uma ferramenta nem uma arquitetura de armazenamento: é uma forma de distribuir responsabilidade sobre o dado.</p>
+<h2>Data mesh vale a pena para empresa de médio porte?</h2>
+<p>Raramente na forma completa. Com poucos domínios e um time de dados pequeno, a coordenação central ainda é mais barata que a federação. O que vale levar do mesh é a parte que cabe em um time: produto de dados com dono, contrato versionado e métrica de uso. Se a empresa crescer em domínios e em consumidores, o desenho pode evoluir a partir dessa base.</p>
+<h2>Qual a diferença entre data mesh e data lake ou lakehouse?</h2>
+<p>Lake e lakehouse são escolhas de armazenamento e processamento; mesh é uma escolha de responsabilidade. Um mesh pode rodar sobre um lakehouse, sobre um warehouse ou sobre os dois. A pergunta que o mesh responde é quem é dono de cada conjunto de dados e de sua qualidade, enquanto a de lakehouse é onde e como o dado fica armazenado.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">1 dez 2026</span>
+              </div>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">10 nov 2026</span>
+              </div>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

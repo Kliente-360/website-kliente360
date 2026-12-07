@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Salesforce Flow vs Apex: cuándo el código vale más que el clic",
   "description": "Salesforce dice usar Flow siempre que sea posible. La regla es buena — hasta que se vuelve dogma y el equipo configura Flow gigante donde 30 líneas de Apex lo resolverían en la mitad del tiempo.",
   "datePublished": "2026-03-04",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-10-15",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/flow-vs-apex-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-10-15">15 oct 2026</time></span>
           </div>
         </div>
       </header>
@@ -244,7 +244,7 @@
 <p>Cuando Flow excede su alcance natural, tres problemas aparecen. Vale catalogar.</p>
 <p><strong>Límites de governor invisibles.</strong> Flow cuenta SOQL, DML, CPU igual que Apex. Pero la cuenta no es transparente — no sabés cuántas queries está haciendo tu Flow hasta que el error llega a producción. Apex te obliga a ser explícito; Flow lo esconde hasta que rompe.</p>
 <p><strong>Performance que degrada en silencio.</strong> Flow es interpretado, no compilado. En loop con 1.000 iteraciones, cada elemento agrega overhead que en Apex sería cero. Operación que corría en 2s pasa a 12s, y nadie entiende por qué. Diagnosticar exige Flow Debug, que no da métricas comparables.</p>
-<p><strong>Mantenimiento que se vuelve laberinto.</strong> Flow visual en 5 elementos es mejor que Apex en 50 líneas. Flow visual en 40 elementos es peor que Apex en 200 líneas. El punto de inflexión está entre 15 y 20 elementos. Cuando el Flow crece más allá, mantener se vuelve pesadilla — y la tentación de copiar Flow entero para hacer pequeña variación acelera el caos.</p>
+<p><strong>Mantenimiento que se vuelve laberinto.</strong> Flow visual en 5 elementos es mejor que Apex en 50 líneas. Flow visual en 40 elementos es peor que Apex en 200 líneas. El punto de inflexión está entre 15 y 20 elementos. Cuando el Flow crece más allá, mantener se vuelve pesadilla — y la tentación de copiar Flow entero para hacer pequeña variación acelera el caos, y así nace la <a href="/blog/es/divida-tecnica-salesforce-automacao.html">deuda técnica de automatización superpuesta</a>.</p>
 <blockquote>
 <p>Flow es excelente en escala chica y media. En escala grande, Apex es más legible, más performático y más auditable. La directriz &quot;Flow primero&quot; no debería ser &quot;Flow siempre&quot;.</p>
 </blockquote>
@@ -316,28 +316,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="sf" href="/blog/es/agentforce-commerce-vender-sem-humano.html">
+            <a class="card post-card" data-pillar="sf" href="/blog/es/migrar-salesforce-cpq-revenue-cloud.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 01 · Salesforce</span>
-                <span class="post-date">14 jul 2026</span>
+                <span class="post-date">25 nov 2026</span>
               </div>
-              <h3>Agentforce Commerce: cuándo vale vender sin humano en el loop</h3>
+              <h3>Salesforce CPQ en fin de venta: migrar a Revenue Cloud ahora o esperar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="sf" href="/blog/es/salesforce-roi-matriz.html">
+            <a class="card post-card" data-pillar="sf" href="/blog/es/seguranca-connected-apps-salesforce.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 01 · Salesforce</span>
-                <span class="post-date">23 jun 2026</span>
+                <span class="post-date">17 nov 2026</span>
               </div>
-              <h3>Salesforce ROI — la matriz que el vendedor de licencia no muestra</h3>
+              <h3>Connected apps en Salesforce: el token OAuth olvidado es la puerta abierta</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="sf" href="/blog/es/migracao-pardot-marketing-cloud.html">
+            <a class="card post-card" data-pillar="sf" href="/blog/es/dreamforce-2026-agentforce-ga-beta-piloto.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 01 · Salesforce</span>
-                <span class="post-date">10 jun 2026</span>
+                <span class="post-date">4 nov 2026</span>
               </div>
-              <h3>Migración de Pardot a Marketing Cloud Engagement: lo que el proyecto no revela</h3>
+              <h3>Dreamforce 2026: qué es GA, beta y piloto en Agentforce</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -396,7 +396,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

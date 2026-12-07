@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente | Kliente 360</title>
+  <meta name="description" content="90% das empresas dizem ter dado pronto pra IA — e 87% apontam prontidão de dado como maior obstáculo à produção." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente | Kliente 360" />
+  <meta property="og:description" content="90% das empresas dizem ter dado pronto pra IA — e 87% apontam prontidão de dado como maior obstáculo à produção." />
+  <meta property="og:url" content="https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/dado-pronto-para-ia-arquitetura-agente-pt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-08-26" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente | Kliente 360" />
+  <meta name="twitter:description" content="90% das empresas dizem ter dado pronto pra IA — e 87% apontam prontidão de dado como maior obstáculo à produção." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente",
+  "description": "90% das empresas dizem ter dado pronto pra IA — e 87% apontam prontidão de dado como maior obstáculo à produção.",
+  "datePublished": "2026-08-26",
+  "dateModified": "2026-08-26",
+  "inLanguage": "pt-BR",
+  "image": "https://kliente360.com/assets/img/og/dado-pronto-para-ia-arquitetura-agente-pt.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "dado pronto pra IA",
+    "AI-ready data",
+    "arquitetura de dados para agentes",
+    "governança de dados",
+    "rastreabilidade de dados",
+    "agentes de IA"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente",
+      "item": "https://kliente360.com/blog/dado-pronto-para-ia-arquitetura-agente.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é dado pronto pra IA (AI-ready data)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dado pronto pra IA é dado que atende quatro atributos simultaneamente: atualização próxima do tempo real, contexto de negócio explícito (o que a métrica significa, não só o schema técnico), controle de acesso desenhado pra identidade de agente e rastreabilidade de ponta a ponta — de onde veio cada resposta e quando foi atualizada. Gartner projeta que empresas vão abandonar 60% dos projetos de IA que não têm essa fundação até o fim de 2026, e um levantamento de 2026 da DataHub encontrou 90% das empresas se declarando prontas contra 87% que apontam a própria prontidão de dado como maior obstáculo à produção — sinal de que o padrão usado pra avaliar prontidão ainda é o do consumidor humano, não do agente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dado pronto pra IA é o mesmo que dado limpo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não exatamente. <a href=\"/blog/dado-limpo-e-um-mito.html\">Dado limpo no sentido absoluto é um mito</a> mesmo pra consumo de agente — sempre vai existir imperfeição em algum grau. A diferença é que um analista humano filtra e questiona um número estranho antes de agir sobre ele; um agente autônomo incorpora o que lê direto na resposta ou na ação seguinte, sem esse filtro. Por isso a régua de prontidão pra agente pesa mais em rastreabilidade e frescor do que em limpeza absoluta — o objetivo não é dado perfeito, é dado onde qualquer imperfeição possa ser rastreada e explicada depois do fato."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Camada semântica sozinha deixa o dado pronto pra IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não sozinha. <a href=\"/blog/camada-semantica-agente-pergunta-certa.html\">Camada semântica resolve o atributo de significado</a> — garantir que uma métrica de negócio tenha uma única definição consultada por qualquer agente. Mas prontidão pra IA depende de mais três atributos que a camada semântica não cobre: frescor do dado, controle de acesso desenhado pra identidade de agente e rastreabilidade de ponta a ponta de cada consulta. Empresa que resolve só a camada semântica e ignora os outros três atributos resolve um quarto do problema e continua exposta nos outros três."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Dado pronto pra IA: o que muda na arquitetura quando o consumidor é um agente</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-08-26">26 ago 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de leitura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Dado pronto pra IA é a combinação de atualização próxima do tempo real, definição de negócio explícita, acesso controlado por identidade e rastreabilidade de ponta a ponta — o padrão que um agente autônomo exige e que um dashboard revisado por humano tolera não ter. Gartner projeta que, até o fim de 2026, empresas vão abandonar 60% dos projetos de IA que não têm essa fundação. Um levantamento de 2026 da DataHub encontrou a contradição no meio do caminho: 90% das empresas descrevem seu dado como pronto pra IA, mas 87% apontam a prontidão de dado como o maior obstáculo pra colocar IA em produção. A arquitetura que atende dashboard não atende agente — e a diferença não é cosmética.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Noventa por cento</strong> das empresas dizem que seu dado está pronto pra IA. Oitenta e sete por cento delas apontam a prontidão do próprio dado como o maior obstáculo pra colocar IA em produção. Os dois números vêm do mesmo levantamento — o <em>State of Context Management Report 2026</em>, da DataHub — e não são contraditórios por acaso: são a mesma empresa respondendo duas perguntas diferentes. Uma pergunta pelo padrão que sempre bastou. A outra pelo padrão que um agente autônomo realmente exige.</p>
+<p>Esse descompasso é sintoma de uma mudança de arquitetura que a maioria das empresas ainda não fez conscientemente. O dado que alimentava dashboard revisado por analista — defeito tolerável porque um humano filtrava antes de decidir — agora alimenta um agente que lê, decide e age sem ninguém checando o resultado antes do efeito acontecer. O padrão que &quot;sempre foi suficiente&quot; pra público humano não é o mesmo que um consumidor que age sozinho exige.</p>
+<h2>O sintoma: a empresa diz que o dado está pronto — e o agente prova que não está</h2>
+<p>O padrão se repete: o time de dados aprova o pipeline, o dashboard sai correto, a diretoria aprova o piloto de agente — e na primeira semana em produção o agente responde com um número errado, chama uma ferramenta com dado desatualizado, ou decide com base num campo que ninguém tinha marcado como obsoleto. Ninguém mentiu na avaliação de prontidão. O critério usado pra avaliar foi o certo para o consumidor errado.</p>
+<p>Um levantamento anterior do IBM Institute for Business Value já tinha capturado essa distância antes da onda de agente virar mainstream: apenas 29% dos líderes de tecnologia concordavam fortemente que o dado da própria empresa atendia aos padrões de qualidade, acesso e segurança necessários pra escalar IA generativa. A maioria das empresas já sabia que o dado não estava no nível — só faltava um consumidor que expusesse isso rápido o suficiente pra virar prioridade.</p>
+<blockquote>
+<p>O dashboard aprova o dado errado numa reunião. O agente aprova o dado errado numa ação já tomada.</p>
+</blockquote>
+<p>Gartner é direto sobre o custo de ignorar essa distância: até o fim de 2026, a projeção é que as empresas abandonem 60% dos projetos de IA que não têm uma fundação de dado pronto pra IA por trás. Não é projeto que falha por modelo ruim — é projeto que falha porque a arquitetura de dado que sustentava BI nunca foi redesenhada pro consumidor novo.</p>
+<h2>O que muda quando o consumidor deixa de ser humano</h2>
+<p><a href="/blog/dado-limpo-e-um-mito.html">Já defendemos que dado limpo, no sentido absoluto, é um mito</a> — que esperar perfeição universal antes de liberar um dado trava o roadmap sem necessidade, e que &quot;bom o suficiente pra decisão X&quot; é o padrão certo quando um analista revisa o número antes de agir. Esse argumento continua valendo para consumo humano. O que muda é quem está do outro lado da consulta.</p>
+<p>Um analista que vê um número estranho pausa, questiona, cruza com outra fonte antes de levar pra reunião. Um agente incorpora o mesmo número na resposta ou na ação seguinte sem esse filtro — instrumentá-lo pra duvidar de tudo que lê o deixaria lento demais pra ser útil. A tolerância a imperfeição que funcionava pra consumo humano revisado não sobrevive quando o consumidor age direto sobre o que lê.</p>
+<p>Três eixos mudam de exigência quando o consumidor passa a ser agente, não painel:</p>
+<ol>
+<li><strong>De atualização em lote pra atualização próxima do tempo real.</strong> Dashboard revisado uma vez por dia tolera dado de ontem. Agente que decide agora, sobre um pedido que chegou agora, opera sobre dado desatualizado sem saber que está desatualizado — e a resposta erra com a mesma convicção de uma resposta certa.</li>
+<li><strong>De acesso genérico pra acesso governado por identidade.</strong> BI tradicional expõe uma camada de permissão pensada pra usuário humano com login e função fixa. Um agente consulta múltiplas fontes em nome de múltiplos usuários, às vezes encadeando chamadas a outros agentes — sem controle de acesso desenhado pra essa cadeia, o agente herda mais visibilidade do que deveria ou trava por falta da que precisa.</li>
+<li><strong>De qualidade auditável por amostragem pra rastreabilidade de ponta a ponta.</strong> Quando um analista erra, alguém pergunta &quot;de onde veio esse número&quot; e reconstrói manualmente. Quando um agente erra em produção, a mesma pergunta — sem trace estruturado do dado consumido — vira reconstrução de memória, o mesmo vácuo que já aparece quando ninguém instrumentou a própria decisão do agente.</li>
+</ol>
+<h2>Os quatro atributos que definem dado pronto pra IA</h2>
+<p>Juntando o que Gartner, IBM e a literatura de mercado de 2026 convergem em chamar de &quot;AI-ready data&quot;, quatro atributos aparecem em praticamente toda definição séria — e faltar qualquer um deles deixa um ponto cego que só aparece depois que o agente já está em produção.</p>
+<ol>
+<li><strong>Fresco.</strong> Próximo do tempo real, não em lote noturno — um agente que decide sobre estoque, preço ou risco com dado de ontem toma decisão sobre um mundo que já mudou.</li>
+<li><strong>Contextualizado.</strong> Vem com a definição de negócio explícita, não só o schema técnico — a métrica &quot;receita&quot; ou &quot;cliente ativo&quot; chega com significado, não como coluna crua que o agente precisa adivinhar.</li>
+<li><strong>Governado por identidade.</strong> Controle de acesso desenhado pra cadeia de consultas de agente, não só pra login humano — sabendo exatamente o que cada agente pode ler e em nome de quem.</li>
+<li><strong>Rastreável.</strong> Cada consulta e cada resposta deixam trilha — de onde veio o dado, quando foi atualizado, qual regra de negócio foi aplicada — pra reconstruir a decisão depois, sem depender de memória de quem configurou o pipeline.</li>
+</ol>
+<h2>Camada semântica resolve significado — não resolve os outros três atributos sozinha</h2>
+<p><a href="/blog/camada-semantica-agente-pergunta-certa.html">Já mostramos que a camada semântica resolve o problema de significado</a> — a garantia de que &quot;receita recorrente&quot; quer dizer a mesma coisa pra qualquer agente que consulte a métrica, em vez de cada um inferir uma definição diferente a partir do schema bruto. Isso cobre só o atributo &quot;contextualizado&quot;. Frescor, controle de acesso por identidade de agente e rastreabilidade continuam precisando de solução própria.</p>
+<p>Vale o mesmo raciocínio pra <a href="/blog/governanca-dados-como-codigo.html">governança tratada como código em vez de checklist trimestral</a>: lineage e trilha de auditoria automatizados dentro do pipeline resolvem o atributo &quot;rastreável&quot;, não os outros três. Empresa que resolve só um atributo — geralmente o mais fácil de vender internamente — descobre o ponto cego quando o agente tropeça exatamente no que ficou de fora.</p>
+<h2>Cinco perguntas pra avaliar se o dado está pronto pra agente</h2>
+<p>Antes de aprovar o próximo piloto de agente sobre dado de produção, cinco perguntas separam prontidão real de prontidão declarada:</p>
+<ol>
+<li><strong>Um agente que consulta esse dado agora recebe uma versão de quantas horas atrás?</strong> Se a resposta é &quot;depende do pipeline batch&quot;, o agente decide sobre o passado achando que decide sobre o presente.</li>
+<li><strong>A métrica que o agente vai citar tem uma definição única, ou cada consulta pode inferir uma diferente?</strong> Sem camada semântica ou equivalente, a resposta muda de consulta pra consulta sem que ninguém perceba.</li>
+<li><strong>O que esse agente específico pode ler, e em nome de quem, está documentado — ou foi herdado de uma permissão ampla demais?</strong> Controle de acesso desenhado pra humano raramente escala com segurança pra cadeia de chamadas de agente.</li>
+<li><strong>Se o agente errar amanhã, dá pra reconstruir em minutos qual dado ele consultou e de onde veio?</strong> Sem trace estruturado, a resposta é reconstrução de memória — a mesma lacuna que já vira problema em observabilidade de agente.</li>
+<li><strong>Quem validou &quot;pronto pra IA&quot; avaliou pro consumo de dashboard ou pro consumo de agente?</strong> A pergunta mais simples costuma ser a que ninguém fez — e é ela que explica os 90% que se declaram prontos contra os 87% que apontam o próprio dado como o maior obstáculo.</li>
+</ol>
+<p>Nenhuma das cinco exige reconstruir a stack do zero — exige avaliar a stack existente contra um padrão diferente do que ela foi desenhada pra atender.</p>
+<h2>A arquitetura que atendia dashboard não é a que atende agente</h2>
+<p>O erro mais caro não é ter dado imperfeito — isso sempre existiu e sempre vai existir. É continuar avaliando prontidão pelo padrão do consumidor antigo enquanto o consumidor novo já está em produção, consultando o mesmo dado sem o filtro humano que escondia a imperfeição. A lacuna entre os 90% que se declaram prontos e os 87% que apontam o próprio dado como maior obstáculo não fecha sozinha — fecha quando a empresa redesenha frescor, contexto, governança e rastreabilidade juntos, antes do próximo agente entrar em produção, não depois do primeiro incidente explicar por que devia ter feito isso antes.</p>
+<h2>Perguntas que sempre voltam</h2>
+<p>Fechando, as dúvidas mais comuns sobre dado pronto pra IA e arquitetura de agente.</p>
+<h2>O que é dado pronto pra IA (AI-ready data)?</h2>
+<p>Dado pronto pra IA é dado que atende quatro atributos simultaneamente: atualização próxima do tempo real, contexto de negócio explícito (o que a métrica significa, não só o schema técnico), controle de acesso desenhado pra identidade de agente e rastreabilidade de ponta a ponta — de onde veio cada resposta e quando foi atualizada. Gartner projeta que empresas vão abandonar 60% dos projetos de IA que não têm essa fundação até o fim de 2026, e um levantamento de 2026 da DataHub encontrou 90% das empresas se declarando prontas contra 87% que apontam a própria prontidão de dado como maior obstáculo à produção — sinal de que o padrão usado pra avaliar prontidão ainda é o do consumidor humano, não do agente.</p>
+<h2>Dado pronto pra IA é o mesmo que dado limpo?</h2>
+<p>Não exatamente. <a href="/blog/dado-limpo-e-um-mito.html">Dado limpo no sentido absoluto é um mito</a> mesmo pra consumo de agente — sempre vai existir imperfeição em algum grau. A diferença é que um analista humano filtra e questiona um número estranho antes de agir sobre ele; um agente autônomo incorpora o que lê direto na resposta ou na ação seguinte, sem esse filtro. Por isso a régua de prontidão pra agente pesa mais em rastreabilidade e frescor do que em limpeza absoluta — o objetivo não é dado perfeito, é dado onde qualquer imperfeição possa ser rastreada e explicada depois do fato.</p>
+<h2>Camada semântica sozinha deixa o dado pronto pra IA?</h2>
+<p>Não sozinha. <a href="/blog/camada-semantica-agente-pergunta-certa.html">Camada semântica resolve o atributo de significado</a> — garantir que uma métrica de negócio tenha uma única definição consultada por qualquer agente. Mas prontidão pra IA depende de mais três atributos que a camada semântica não cobre: frescor do dado, controle de acesso desenhado pra identidade de agente e rastreabilidade de ponta a ponta de cada consulta. Empresa que resolve só a camada semântica e ignora os outros três atributos resolve um quarto do problema e continua exposta nos outros três.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar a conversa</div>
+            <h3>Quer discutir esse tema com um sócio?</h3>
+            <p>Diagnóstico inicial sem compromisso. Levamos uma primeira leitura do seu cenário em uma semana e devolvemos um relatório.</p>
+            <a class="btn-link" href="/#contato">Conversar com um sócio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Continue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/pilares/data/">
+              <div class="explore-kind">Pilar · Data &amp; Analytics</div>
+              <p>Como entregamos Data &amp; Analytics na prática — escopo, riscos típicos, sinais de saúde.</p>
+            </a>
+            <a class="card explore-card" href="/como-trabalhamos/">
+              <div class="explore-kind">Como trabalhamos</div>
+              <p>Trilha 360 — os cinco verbos da nossa prática: mapear, prototipar, validar, implantar, sustentar.</p>
+            </a>
+            <a class="card explore-card" href="/glossario/?pilar=data">
+              <div class="explore-kind">Glossário</div>
+              <p>Vocabulário de CRM com Salesforce, Dados e IA. Direto ao ponto, com link pro post canônico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas leituras</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">1 dez 2026</span>
+              </div>
+              <h3>Dado em tempo real: quando streaming compensa e quando o batch resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">18 nov 2026</span>
+              </div>
+              <h3>Postgres na plataforma de dados: quando o banco do app muda de casa</h3>
+              <div class="read">Ler →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 02 · Data</span>
+                <span class="post-date">10 nov 2026</span>
+              </div>
+              <h3>DuckDB e DuckLake: quando um warehouse de um nó só resolve</h3>
+              <div class="read">Ler →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoria especializada em CRM com Salesforce, Dados e IA. Conhecimento aplicado, como serviço.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Trilha 360</a></li>
+            <li><a href="/blog/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/como-trabalhamos/">Como trabalhamos</a></li>
+            <li><a href="/glossario/">Glossário</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

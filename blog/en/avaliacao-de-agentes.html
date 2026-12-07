@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Agent evaluation: the metric nobody wants to publish",
   "description": "Agentic AI pilots die from lack of serious evaluation. They don't die from bugs — they die because nobody wanted to measure the real accuracy rate.",
   "datePublished": "2026-02-03",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-17",
   "inLanguage": "en-US",
   "image": "https://kliente360.com/assets/img/og/avaliacao-de-agentes-en.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>By Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Updated <time datetime="2026-07-08">8 Jul 2026</time></span>
+            <span>Updated <time datetime="2026-09-17">17 Sep 2026</time></span>
           </div>
         </div>
       </header>
@@ -219,7 +219,7 @@
             <p>Most agent projects that fail in production failed at evaluation long before. Teams measure subjective satisfaction and channel CSAT — not the uncomfortable metric: percentage of correct responses on the defined use case. Three metrics, two protocols, one cultural rule to stop the eternal pilot.</p>
           </aside>
 
-          <p class="post-intro">In almost every agent project I see stuck after the pilot, the story is the same: the team has high satisfaction scores in user surveys, good usage metrics, and no number on the real accuracy rate. I ask &quot;in what percentage of interactions did the agent answer correctly?&quot;, and the answer is silence, or a loose estimate — &quot;around 80%, I think&quot;. Then the project doesn&#39;t scale. Not because the tech can&#39;t handle it — because nobody knows whether it&#39;s handling it, and that prevents decisions on expansion, governance or pricing.</p>
+          <p class="post-intro">In almost every agent project I see stuck after the pilot, the story is the same: the team has high satisfaction scores in user surveys, good usage metrics, and no number on the real accuracy rate. I ask &quot;in what percentage of interactions did the agent answer correctly?&quot;, and the answer is silence, or a loose estimate — &quot;around 80%, I think&quot;. Then the project doesn&#39;t scale. Not because the tech can&#39;t handle it — because nobody knows whether it&#39;s handling it, and that prevents decisions on expansion, governance or pricing. The same pattern shows up, with public numbers, in <a href="/blog/en/piloto-agentforce-producao.html">Agentforce pilots that never reach production</a>: under 10% of customers scale past the test phase, because measuring accuracy rarely makes it into the pilot&#39;s original scope.</p>
 <p>The metric nobody wants to publish is the percentage of correct responses on real cases. This text is about why it disappears, how to build it, and how to live with the number it&#39;ll show.</p>
 <h2>Why nobody wants to publish</h2>
 <p>The reason is political, not technical. When an AI pilot is sold to leadership, the promise is usually implicit: &quot;it&#39;ll work&quot;. Publishing the real metric is admitting it might not — and that threatens the budget that took political capital to raise. Easier to show a usage chart (&quot;we grew 40% this month&quot;), user NPS (&quot;90% liked the experience&quot;), response time (&quot;3 seconds average&quot;). All of that is true and none of those numbers says whether the agent is answering correctly.</p>
@@ -229,7 +229,7 @@
 <p>Agent metrics split into three families. Each answers a different question, and most projects only measure one.</p>
 <p><strong>Response accuracy (task success rate).</strong> Of N cases the agent answered, in how many was the answer correct according to a competent human judge? This is the metric nobody wants. It requires a judge who knows the domain, a review protocol, a statistically significant sample. All of that is work — and it&#39;s exactly the work that catalyzes the rest.</p>
 <p><strong>Coverage (resolution rate without escalation).</strong> Of N cases that reached the agent, in how many did it resolve without escalating to a human? This number is easier to get — it comes out of system logs. But isolated it lies: the agent might be &quot;resolving&quot; by answering wrong and the user giving up, which counts as high coverage with low accuracy.</p>
-<p><strong>Cost per resolved interaction.</strong> Total cost (inference + infra + governance) divided by interactions with confirmed accuracy. In high-volume projects, it&#39;s the number that defines whether unit economics close. <a href="/blog/en/quando-agente-e-resposta.html">Without this metric, you can scale a pilot that loses money on every call</a> — common when the team only watches coverage.</p>
+<p><strong>Cost per resolved interaction.</strong> Total cost (inference + infra + governance) divided by interactions with confirmed accuracy. In high-volume projects, it&#39;s the number that defines whether unit economics close. <a href="/blog/en/quando-agente-e-resposta.html">Without this metric, you can scale a pilot that loses money on every call</a> — common when the team only watches coverage. It&#39;s the same unit economics that <a href="/blog/en/roi-agente-ia-metricas-board.html">decides whether the board accepts an agent&#39;s ROI</a> — without it, all that&#39;s left is a vanity metric dressed up as a result.</p>
 <p>Accuracy × coverage × cost = sustainable project. Miss one of the three and the project becomes an expensive hobby.</p>
 <blockquote>
 <p>Coverage without accuracy is the cheapest way to lie on an AI dashboard. The agent &quot;resolved&quot; every case — and answered wrong in half.</p>
@@ -237,7 +237,7 @@
 <h2>Two protocols that unblock</h2>
 <p>Measuring accuracy looks heavy, but it&#39;s doable with discipline. Two protocols cover 90% of cases.</p>
 <p><strong>Fixed eval set, run on every release.</strong> Curate 50–200 questions representative of the use case, with ground truth (correct answer) reviewed by a specialist. Every time the system changes — new prompt, new model, tuned RAG — run the eval set and compare against baseline. This protocol catches regressions. Cost: high to assemble (one to two weeks), trivial to run. It&#39;s the most profitable technical investment in any AI project.</p>
-<p><strong>Ad-hoc production sampling, human review.</strong> Randomly select 50–100 real interactions per week. A specialist reviews each and marks them as correct, partially correct or wrong. Accuracy by category is calculated. This protocol catches <em>drift</em> — when the system works in the lab and degrades in production (distribution of real questions different from the eval set, model behavior change, corpus decay in <a href="/blog/en/rag-na-pratica.html">RAG</a>).</p>
+<p><strong>Ad-hoc production sampling, human review.</strong> Randomly select 50–100 real interactions per week. A specialist reviews each and marks them as correct, partially correct or wrong. Accuracy by category is calculated. This protocol catches <em>drift</em> — when the system works in the lab and degrades in production (distribution of real questions different from the eval set, model behavior change, corpus decay in <a href="/blog/en/rag-na-pratica.html">RAG</a>). This protocol measures whether the answer was right; it doesn&#39;t measure the path the agent took to get there — that second half is what <a href="/blog/en/observabilidade-de-agentes.html">agent observability</a> covers, with a trace of every tool call.</p>
 <p>The two together cover test and operation. A team running only the eval set catches regressions at release but misses drift. A team running only production sampling catches drift but can&#39;t isolate cause. The two protocols together are the boring and necessary part of serious AI operations.</p>
 <h2>The cultural rule — the judge isn&#39;t the team that built</h2>
 <p>A detail that kills the metric: if the team that built the agent is the same that evaluates, the number gets biased. Not out of bad faith — out of predictable cognitive bias. The builder looks at a partially correct response and tends to mark it as correct (&quot;well, deep down it&#39;s right&quot;). The builder knows what they asked and mentally completes what the agent didn&#39;t say.</p>
@@ -300,28 +300,28 @@
         <div class="container">
           <h2>Further reading</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/en/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">8 Jul 2026</span>
+                <span class="post-date">2 Dec 2026</span>
               </div>
-              <h3>Architecture of an MCP server: transport, authentication, and where it breaks</h3>
+              <h3>Document extraction with LLMs: average accuracy hides the costly error</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">7 Jul 2026</span>
+                <span class="post-date">24 Nov 2026</span>
               </div>
-              <h3>Model Context Protocol: what changes when every tool exposes an MCP server</h3>
+              <h3>Shadow AI at work: why banning it fails and what to put in its place</h3>
               <div class="read">Read →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/en/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/en/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Practice 03 · AI</span>
-                <span class="post-date">17 Jun 2026</span>
+                <span class="post-date">11 Nov 2026</span>
               </div>
-              <h3>Vector database is not mandatory in RAG — when the classic index wins</h3>
+              <h3>Human in the loop for AI agents: approving everything approves nothing</h3>
               <div class="read">Read →</div>
             </a>
           </div>
@@ -380,7 +380,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

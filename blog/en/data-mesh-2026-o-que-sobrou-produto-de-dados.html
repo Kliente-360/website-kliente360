@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Data mesh in 2026: what survived the hype and what became a data product | Kliente 360</title>
+  <meta name="description" content="Data mesh became an architecture for few and vocabulary for everyone. What survived, what stalled, and how to start with one data product and no committee." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Data mesh in 2026: what survived the hype and what became a data product | Kliente 360" />
+  <meta property="og:description" content="Data mesh became an architecture for few and vocabulary for everyone. What survived, what stalled, and how to start with one data product and no committee." />
+  <meta property="og:url" content="https://kliente360.com/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/data-mesh-2026-o-que-sobrou-produto-de-dados-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-10-28" />
+  <meta property="article:section" content="Data &amp; Analytics" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data mesh in 2026: what survived the hype and what became a data product | Kliente 360" />
+  <meta name="twitter:description" content="Data mesh became an architecture for few and vocabulary for everyone. What survived, what stalled, and how to start with one data product and no committee." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Data mesh in 2026: what survived the hype and what became a data product",
+  "description": "Data mesh became an architecture for few and vocabulary for everyone. What survived, what stalled, and how to start with one data product and no committee.",
+  "datePublished": "2026-10-28",
+  "dateModified": "2026-10-28",
+  "inLanguage": "en-US",
+  "image": "https://kliente360.com/assets/img/og/data-mesh-2026-o-que-sobrou-produto-de-dados-en.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Data & Analytics",
+  "keywords": [
+    "data mesh",
+    "data product",
+    "domain ownership",
+    "federated governance",
+    "data contracts",
+    "data strategy"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Data & Analytics",
+      "item": "https://kliente360.com/en/pilares/data/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Data mesh in 2026: what survived the hype and what became a data product",
+      "item": "https://kliente360.com/blog/en/data-mesh-2026-o-que-sobrou-produto-de-dados.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is data mesh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Data mesh is a sociotechnical approach in which each business domain owns the data it produces, delivers it as a product to those who consume it, and relies on a shared platform with governance applied as code. It is not a tool or a storage architecture: it is a way of distributing responsibility for data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is data mesh worth it for a mid-sized company?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rarely in its full form. With few domains and a small data team, central coordination is still cheaper than federation. What is worth taking from the mesh is the part that fits in one team: a data product with an owner, a versioned contract and a usage metric. If the company grows in domains and consumers, the design can evolve from that base."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between data mesh and a data lake or lakehouse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lake and lakehouse are storage and processing choices; mesh is a responsibility choice. A mesh can run on a lakehouse, on a warehouse or on both. The question the mesh answers is who owns each dataset and its quality, while the lakehouse question is where and how the data is stored."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/en/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="data" data-pagefind-body data-pagefind-filter="pillar:data">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Practice 02 · Data</span>
+            <a class="post-back" href="https://kliente360.com/blog/en/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Data mesh in 2026: what survived the hype and what became a data product</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-10-28">28 Oct 2026</time>
+            <span class="sep">·</span>
+            <span>7 min read</span>
+            <span class="sep">·</span>
+            <span>By Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Data mesh is a sociotechnical model in which each business domain owns the data it produces and delivers it as a product, on a shared platform with governance applied as code. Almost seven years after the concept appeared, Thoughtworks observes that contracts, SLOs and data products have become common practice, while domains without a business mandate and governance committees keep stalling initiatives. For most mid-sized companies the workable path is not rolling out the full mesh: it is starting with one or two data products that have a named owner and a versioned contract.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Data mesh</strong> is the most quoted and least implemented idea in data engineering of the past decade. Almost seven years after the concept appeared, most data teams use the vocabulary (domain, data product, self-serve platform) and a minority have made the change for real. The difference between the two groups is almost never technological.</p>
+<p>This piece separates what survived from what stalled, based on <a href="https://www.thoughtworks.com/insights/blog/data-strategy/the-state-of-data-mesh-in-2026-from-hype-to-hard-won-maturity">Thoughtworks&#39; 2026 analysis</a>, a qualitative observation of client projects with no adoption numbers. Where the opinion is ours, we say so.</p>
+<h2>What data mesh never was: a tool</h2>
+<p>Thoughtworks&#39; own central thesis is that the mesh is a sociotechnical paradigm: changing behavior is harder than changing tools, and there is no off-the-shelf product that delivers it. That dismantles the most common way to start, which is buying a platform and waiting for the organization to reshape itself around it.</p>
+<p>The four principles still stand, and they read best as management questions:</p>
+<ol>
+<li><strong>Domain ownership.</strong> Whoever produces the data answers for it, including its quality.</li>
+<li><strong>Data as a product.</strong> Whoever consumes it is a customer, with expectations of timing, format and support.</li>
+<li><strong>Self-serve platform.</strong> A central team provides the shared infrastructure so domains do not reinvent pipelines.</li>
+<li><strong>Federated computational governance.</strong> Rules are decided jointly and enforced by code, not by meetings.</li>
+</ol>
+<blockquote>
+<p>Data mesh is a decision about who answers for the data, not about where the data lives.</p>
+</blockquote>
+<h2>What survived: product, contract and a lean platform</h2>
+<p>The most useful reading of the current state is the list of what has become common practice, according to Thoughtworks: data products, contracts, SLO/SLA definitions and quality dashboards. We add an observation of our own: what survives is what fits inside a single team, without requiring the company to restructure.</p>
+<p><a href="/blog/en/data-contracts.html">Data contracts</a> are the clearest example. A versioned contract between producer and consumer, with schema, quality SLO, terms of use and access policy, delivers the core benefit of the mesh (predictability for the consumer) without asking anyone to change the org chart.</p>
+<p>Another point that has settled is the hybrid platform model: a central team provides the common plumbing (storage, orchestration, catalog, observability) and domains pick their last-mile tools. The central team stops being a gatekeeper and becomes an enablement center. The platform, in this design, is treated as an internal product, with its own roadmap, users and service targets.</p>
+<h2>What stalled: facade domains and governance by committee</h2>
+<p>The failure patterns Thoughtworks lists are familiar to anyone who has seen these projects up close:</p>
+<ul>
+<li><strong>Domains that are renamed IT teams</strong>, with no business mandate or authority. The org chart changed; the decision stayed in the same place.</li>
+<li><strong>Analysis paralysis over boundaries.</strong> More than a year mapping the legacy landscape and debating perfect domain limits, when the boundaries will shift anyway.</li>
+<li><strong>A project manager relabeled as data product owner</strong>, with no training and no time in the calendar for the role.</li>
+<li><strong>Governance by committee</strong> instead of codified policy.</li>
+<li><strong>A complete platform before proving value.</strong></li>
+</ul>
+<p>The most stubborn bottleneck, according to the text, is alignment across functions: legal, compliance, risk and the business must agree on policies before they can be automated. That work cannot be outsourced to engineering. It is the same problem that shows up when you try to <a href="/blog/en/governanca-dados-como-codigo.html">treat data governance as code</a>: the code is the easy part, the shared decision is the slow part.</p>
+<p>There is also a design trap: mapping one use case to one data product. The result is a catalog of disposable tables with no reuse. Thoughtworks recommends a lean, reusable data product, and warns that too big rebuilds a silo while too small creates a new needle-in-a-haystack problem.</p>
+<h2>Why AI reopened the conversation</h2>
+<p>The reason the topic is back on the executive agenda is practical: an AI agent is a data consumer that does not forgive ambiguity. Thoughtworks calls the mesh a prerequisite for trustworthy AI and describes dual-use data products that serve both analytics and AI, with outputs that can be an inference endpoint, an event stream, an AI-ready dataset or even an MCP server.</p>
+<p>The claim that the mesh is <em>the</em> prerequisite is the opinion of a consultancy that sells the model; we take it as a direction, not a law. But the reasoning behind it is sound: an agent is only as reliable as the contract of the data it queries. That connects directly to what we described in <a href="/blog/en/dado-pronto-para-ia-arquitetura-agente.html">AI-ready data</a>: clean, contextualized, traceable data, with an owner who answers for it.</p>
+<h2>How to start without rolling out the whole mesh</h2>
+<p>For a mid-sized company, the full mesh usually costs more than it delivers. What we recommend, as our own practice and not an industry method, is a small, deliberate start:</p>
+<ol>
+<li><strong>Pick one domain with real pain and a willing business owner</strong>, for example sales or finance. A domain without a business sponsor is the facade-domain case.</li>
+<li><strong>Define one or two data products</strong>, with named consumers. If nobody consumes it, it is not a product.</li>
+<li><strong>Name one owner per product, with reserved time</strong>, and write the contract: schema, freshness and quality SLOs, access policy and support channel.</li>
+<li><strong>Publish the versioned contract and measure usage.</strong> A product nobody uses in 90 days goes back for review or is retired.</li>
+<li><strong>Only then generalize the platform</strong>, from what the first two products asked for, not from a diagram.</li>
+</ol>
+<p>The stopping criterion matters too: if, after the first two products, the gain in trust in the data does not show up in decision conversations, the problem is prioritization, and more structure will not help.</p>
+<h2>Questions that keep coming back</h2>
+<p>Three questions come up in almost every conversation on this topic.</p>
+<h2>What is data mesh?</h2>
+<p>Data mesh is a sociotechnical approach in which each business domain owns the data it produces, delivers it as a product to those who consume it, and relies on a shared platform with governance applied as code. It is not a tool or a storage architecture: it is a way of distributing responsibility for data.</p>
+<h2>Is data mesh worth it for a mid-sized company?</h2>
+<p>Rarely in its full form. With few domains and a small data team, central coordination is still cheaper than federation. What is worth taking from the mesh is the part that fits in one team: a data product with an owner, a versioned contract and a usage metric. If the company grows in domains and consumers, the design can evolve from that base.</p>
+<h2>What is the difference between data mesh and a data lake or lakehouse?</h2>
+<p>Lake and lakehouse are storage and processing choices; mesh is a responsibility choice. A mesh can run on a lakehouse, on a warehouse or on both. The question the mesh answers is who owns each dataset and its quality, while the lakehouse question is where and how the data is stored.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Keep the conversation going</div>
+            <h3>Want to discuss this topic with a partner?</h3>
+            <p>Initial diagnostic with no commitment. We assess your scenario in a week and send back a report.</p>
+            <a class="btn-link" href="/#contato">Talk to a partner</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Keep exploring</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="data" href="/en/pilares/data/">
+              <div class="explore-kind">Practice · Data &amp; Analytics</div>
+              <p>How we deliver Data &amp; Analytics in practice — scope, common pitfalls, health signals.</p>
+            </a>
+            <a class="card explore-card" href="/en/como-trabalhamos/">
+              <div class="explore-kind">How we work</div>
+              <p>Trilha 360 — the five verbs of our practice: map, prototype, validate, deploy, sustain.</p>
+            </a>
+            <a class="card explore-card" href="/en/glossario/?pilar=data">
+              <div class="explore-kind">Glossary</div>
+              <p>Vocabulary for CRM with Salesforce, Data and AI. No buzzwords, with links to the canonical post.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Further reading</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="data" href="/blog/en/dado-em-tempo-real-streaming-ou-batch.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">1 Dec 2026</span>
+              </div>
+              <h3>Real-time data: when streaming pays off and when batch is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/postgres-plataforma-de-dados-lakebase.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">18 Nov 2026</span>
+              </div>
+              <h3>Postgres in the data platform: when the app database changes address</h3>
+              <div class="read">Read →</div>
+            </a>
+            <a class="card post-card" data-pillar="data" href="/blog/en/duckdb-ducklake-warehouse-de-um-no-so.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Practice 02 · Data</span>
+                <span class="post-date">10 Nov 2026</span>
+              </div>
+              <h3>DuckDB and DuckLake: when a single-node warehouse is enough</h3>
+              <div class="read">Read →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Specialist consultancy in CRM with Salesforce, Data and AI. Applied knowledge, as a service.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Practices</h4>
+          <ul>
+            <li><a href="/en/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/en/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/en/pilares/ia/" data-i18n="nav.mobile.ai">Applied AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Company</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Method 360</a></li>
+            <li><a href="/blog/en/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/en/como-trabalhamos/">How we work</a></li>
+            <li><a href="/en/glossario/">Glossary</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

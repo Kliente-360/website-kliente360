@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Privacidade de dados em LLMs: a checklist de governança que falta no piloto",
   "description": "Time piloteia LLM com dado real de cliente, sem pensar na LGPD. Em três meses, vira incidente público. Sete itens que precisam ser respondidos antes do primeiro prompt.",
   "datePublished": "2026-04-01",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-09-17",
   "inLanguage": "pt-BR",
   "image": "https://kliente360.com/assets/img/og/privacidade-dados-llms-pt.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Atualizado em <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Atualizado em <time datetime="2026-09-17">17 set 2026</time></span>
           </div>
         </div>
       </header>
@@ -237,7 +237,7 @@
 <li><strong>Base legal pra cada categoria de dado.</strong> Consentimento, execução de contrato, interesse legítimo, ou outra. Cada categoria de dado precisa de base legal mapeada. Sem isso, LGPD virá cobrar.</li>
 <li><strong>Política do vendor sobre retenção e treino.</strong> Confirmação por escrito (não slide de vendedor) de que prompts não entram em treinamento, que retenção é zero ou X dias, que dado fica em região específica. Sem documento, é assunção.</li>
 <li><strong>DPIA quando aplicável.</strong> Avaliação de Impacto à Proteção de Dados pra usos de alto risco — IA tomando decisão sobre cliente, perfilagem, análise preditiva. ANPD vem fiscalizando isso em 2026.</li>
-<li><strong>Pseudo-anonimização ou redaction no caminho.</strong> Quando possível, remover ou mascarar PII antes de enviar pro LLM. Bibliotecas como Microsoft Presidio fazem isso. Reduz superfície de risco e simplifica compliance.</li>
+<li><strong>Pseudo-anonimização ou redaction no caminho.</strong> Quando possível, remover ou mascarar PII antes de enviar pro LLM. Bibliotecas como Microsoft Presidio fazem isso. Reduz superfície de risco e simplifica compliance. O mesmo teste vale pra outra tática de redução de risco: <a href="/blog/dados-sinteticos-acelera-ou-engana.html">gerar dado sintético não tira o registro do escopo da LGPD se ele ainda puder ser revertido</a>.</li>
 <li><strong>Log próprio do que foi enviado.</strong> Registro local (não do vendor) de todo prompt + resposta + usuário + timestamp. Necessário pra auditoria, pra investigação de incidente, pra responder a titular que pede info LGPD.</li>
 <li><strong>Política de bypass humano em decisões automatizadas.</strong> LGPD garante direito a revisão humana em decisão automatizada relevante. Sistema sério tem botão &quot;escalar pra humano&quot; desde o dia 1, e processo definido pra revisão.</li>
 </ol>
@@ -250,7 +250,7 @@
 <p><a href="/blog/llm-como-agente-interno.html">Como argumentei sobre LLM como agente interno</a>, rodar próprio é mais seguro em uma dimensão (perímetro) mas não dispensa governança nas outras.</p>
 <h2>A armadilha do &quot;vamos ver o que acontece&quot;</h2>
 <p>A frase que mata governança: &quot;é só um piloto, depois a gente formaliza&quot;. Em 2025 ainda passava em algumas empresas. Em 2026 não passa mais. Três motivos:</p>
-<p><strong>ANPD começou a fiscalizar IA especificamente.</strong> Não é mais ameaça hipotética. Empresas no Brasil já tomaram multa por uso de LLM com dado pessoal sem base legal. A norma alemã equivalente teve casos públicos. A coisa virou real.</p>
+<p><strong><a href="/blog/anpd-fiscalizacao-ia-brasil.html">ANPD começou a fiscalizar IA especificamente</a>.</strong> Não é mais ameaça hipotética. Empresas no Brasil já tomaram multa por uso de LLM com dado pessoal sem base legal. A norma alemã equivalente teve casos públicos. A coisa virou real.</p>
 <p><strong>Cliente começou a perguntar.</strong> Em contratos B2B, cláusulas explícitas sobre uso de IA, sub-processadores, retenção. Empresa que não responde perde negócio antes de tomar multa.</p>
 <p><strong>Mídia presta atenção.</strong> Incidente de IA com vazamento de dado pessoal vira notícia. Reputação custa mais que multa em empresa B2C.</p>
 <p>Esses três combinados eliminam o argumento &quot;vamos ver&quot;. Quem ainda usa esse argumento em 2026 está medindo risco com calibragem de 2022.</p>
@@ -315,28 +315,28 @@
         <div class="container">
           <h2>Próximas leituras</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/ia-valor-trabalho-execucao-julgamento.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">7 dez 2026</span>
               </div>
-              <h3>Arquitetura de um servidor MCP: transporte, autenticação e onde ele quebra</h3>
+              <h3>O valor do trabalho está migrando da execução para o julgamento, e o Brasil está atrasado em formar quem sabe julgar</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">2 dez 2026</span>
               </div>
-              <h3>Model Context Protocol: o que muda quando toda ferramenta expõe um servidor MCP</h3>
+              <h3>Extração de documentos com LLM: a acurácia média esconde o erro caro</h3>
               <div class="read">Ler →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Vector database não é obrigatório em RAG — quando o índice clássico ganha</h3>
+              <h3>Shadow AI na empresa: por que proibir não funciona e o que pôr no lugar</h3>
               <div class="read">Ler →</div>
             </a>
           </div>
@@ -395,7 +395,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

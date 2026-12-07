@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto | Kliente 360</title>
+  <meta name="description" content="Menos del 10% de los clientes de Salesforce escala Agentforce más allá del piloto — la producción real toma de 5 a 11 meses, no 3 a 6 semanas." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/piloto-agentforce-producao.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/piloto-agentforce-producao.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/piloto-agentforce-producao.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/piloto-agentforce-producao.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/piloto-agentforce-producao.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto | Kliente 360" />
+  <meta property="og:description" content="Menos del 10% de los clientes de Salesforce escala Agentforce más allá del piloto — la producción real toma de 5 a 11 meses, no 3 a 6 semanas." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/piloto-agentforce-producao.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/piloto-agentforce-producao-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-09-15" />
+  <meta property="article:section" content="Salesforce" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto | Kliente 360" />
+  <meta name="twitter:description" content="Menos del 10% de los clientes de Salesforce escala Agentforce más allá del piloto — la producción real toma de 5 a 11 meses, no 3 a 6 semanas." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto",
+  "description": "Menos del 10% de los clientes de Salesforce escala Agentforce más allá del piloto — la producción real toma de 5 a 11 meses, no 3 a 6 semanas.",
+  "datePublished": "2026-09-15",
+  "dateModified": "2026-11-12",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/piloto-agentforce-producao-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/piloto-agentforce-producao.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "Salesforce",
+  "keywords": [
+    "piloto de Agentforce",
+    "Agentforce en producción",
+    "pilot to production",
+    "escalar agentes de IA",
+    "gobernanza de agentes",
+    "adopción de Agentforce"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salesforce",
+      "item": "https://kliente360.com/es/pilares/salesforce/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto",
+      "item": "https://kliente360.com/blog/es/piloto-agentforce-producao.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Por qué la mayoría de los pilotos de Agentforce no se convierte en producción?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque el piloto mide si el agente funciona técnicamente dentro de un alcance controlado — datos curados, herramienta estable, revisión humana de cada salida — y no mide si la empresa rediseñó su proceso de aprobación, nombró un dueño formal y presupuestó el mantenimiento recurrente que exige la operación real. Menos del 10% de los propios clientes de Salesforce escala más allá de esa fase, y el motivo más citado en investigaciones de 2026 es organizacional, no técnico: no existe un camino definido entre &quot;el piloto funcionó&quot; y &quot;esto ahora es parte de la operación diaria&quot;."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tiempo tarda realmente un piloto de Agentforce en llegar a producción?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entre 5 y 11 meses, según análisis independiente de proyectos reales — bastante más allá de las 3 a 6 semanas que suele anunciar la propuesta comercial, y casi siempre con un integrador de sistemas involucrado. El plazo corto cubre la configuración técnica; el tiempo adicional lo consume el rediseño de proceso, la definición de un dueño del agente y la construcción de evaluación continua — etapas que rara vez aparecen en la propuesta inicial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué cambia entre una empresa que escala el agente y una que se estanca en el piloto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuatro prácticas concentran la diferencia: nombrar un dueño del agente antes de aprobar el piloto (no después de un incidente), rediseñar el flujo de aprobación por categoría de decisión en vez de mantener el proceso antiguo con el agente encajado en el medio, medir la tasa de acierto del agente de forma continua en producción, y presupuestar el mantenimiento recurrente desde la fase de piloto. Ninguna de estas prácticas depende de una función nueva de la plataforma — dependen de una decisión organizacional tomada mientras el piloto todavía está corriendo."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="sf" data-pagefind-body data-pagefind-filter="pillar:sf">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 01 · Salesforce</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Piloto de Agentforce: dónde el 90% se estanca y qué hace el 10% distinto</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-09-15">15 sep 2026</time>
+            <span class="sep">·</span>
+            <span>7 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+            <span class="sep">·</span>
+            <span>Actualizado el <time datetime="2026-11-12">12 nov 2026</time></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>Un piloto de Agentforce que nunca llega a producción es el agente que supera la prueba de concepto pero nunca se convierte en parte de la operación real de la empresa — hoy el destino de más del 90% de los clientes de Salesforce que prueban la plataforma. Un análisis independiente de 2026 sitúa el tiempo real hasta producción entre 5 y 11 meses, frente a las 3 a 6 semanas del discurso comercial, y señala el rediseño de proceso y un dueño formal del agente — no la limitación técnica — como lo que separa a quien escala de quien se estanca. Un relevamiento más amplio del sector confirma el patrón: el 78% de las empresas ya corre algún piloto de agente de IA, pero solo el 14% escaló uno a uso organizacional real.</p>
+          </aside>
+
+          <p class="post-intro"><strong>Menos</strong> del 10% de los propios clientes de Salesforce que probaron Agentforce escaló el agente más allá del piloto. El número no viene de un competidor ni de un analista escéptico — viene de un análisis de mercado que cruzó datos reales de adopción con el discurso comercial de la propia plataforma. La mayoría de las empresas que firma el piloto nunca llega a la segunda fase.</p>
+<p>El patrón no es exclusivo de Agentforce. Un relevamiento de marzo de 2026 con 650 líderes de tecnología empresarial encontró que el 78% de las empresas ya corre al menos un piloto de agente de IA — pero solo el 14% escaló un agente a uso organizacional real. La diferencia entre esos dos números es el embudo más caro de 2026: no el costo de probar un agente, sino el costo de nunca decidir si se convierte en operación.</p>
+<h2>El síntoma: el piloto se aprueba, la producción nunca llega</h2>
+<p>El patrón se repite en casi todo piloto de Agentforce que se estanca: el equipo técnico aprueba el agente porque se comportó bien dentro del alcance probado, alguien presenta el resultado en una reunión, todos coinciden en que &quot;funcionó&quot; — y el proyecto se detiene exactamente ahí. No porque el agente falló. Porque nadie decidió, antes de empezar el piloto, qué tenía que ser verdad para que saliera de la prueba de concepto.</p>
+<p>El informe Tech Trends 2026 de Deloitte documenta la escala del problema: el 89% de los pilotos de agentes de IA falla antes de llegar a producción, y solo el 11% cruza esa línea. La causa no es el modelo de lenguaje detrás del agente — es la ausencia de un camino definido entre &quot;el piloto funcionó&quot; y &quot;esto ahora corre todos los días, con alguien responsable de ello&quot;. Sin ese camino, un piloto que funcionó bien simplemente no tiene adónde ir.</p>
+<blockquote>
+<p>El piloto no fracasa cuando el agente se equivoca — fracasa cuando nadie decidió, antes, qué tenía que ser verdad para que saliera de la prueba de concepto.</p>
+</blockquote>
+<h2>Cinco a once meses reales, contra tres a seis semanas prometidas</h2>
+<p>La primera fuente de fricción es la distancia entre lo que promete la propuesta comercial y lo que exige la operación real. Salesforce vende ciclos de implementación de tres a seis semanas. Un análisis independiente de proyectos reales de Agentforce en 2026 sitúa el tiempo hasta producción — con un integrador de sistemas involucrado en la mayoría de los casos — entre 5 y 11 meses.</p>
+<p>Esa distancia no es exageración de vendedor ni lentitud del cliente. Es el tiempo que el rediseño de proceso realmente consume — tiempo que la propuesta de tres a seis semanas nunca incluyó como etapa. <a href="/blog/es/implementacao-salesforce-seis-semanas.html">El mismo patrón ya apareció en la promesa de implementación de Salesforce en seis semanas</a>: el plazo corto cubre la configuración técnica, no el cambio de proceso que decide si el proyecto se sostiene.</p>
+<ol>
+<li><strong>Semanas 1 a 4 (lo que cubre la propuesta).</strong> Configurar el agente, conectar la fuente de datos, validar en un entorno controlado con un caso de prueba curado.</li>
+<li><strong>Meses 2 a 6 (lo que la propuesta no cubre).</strong> Rediseñar quién aprueba qué cuando el agente actúa solo, decidir <a href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">dónde la revisión humana sigue siendo obligatoria</a>, capacitar a quien va a operar el agente día a día — no solo a quien lo va a monitorear.</li>
+<li><strong>Meses 6 a 11 (donde se estanca la mayoría).</strong> Formalizar un dueño del agente, montar infraestructura de evaluación continua, aprobar presupuesto de mantenimiento recurrente — ninguna de estas tres etapas está en la propuesta original, y las tres son requisito para salir del piloto.</li>
+</ol>
+<h2>Lo que se estanca no es el agente — es el proceso a su alrededor</h2>
+<p>El piloto de Agentforce corre, casi siempre, sobre un recorte controlado de la operación: <a href="/blog/es/seguranca-de-agentes-piloto-nao-testa.html">datos curados por el propio equipo, herramienta estable y revisión humana de cada salida antes de que se convierta en acción</a> — las mismas tres condiciones que la producción elimina, una a la vez, a medida que el agente escala. Un piloto exitoso mide competencia en una tarea conocida. No mide si la empresa rediseñó el proceso a su alrededor lo suficiente como para soportar al agente decidiendo solo, a escala.</p>
+<p>Aquí es donde la mayoría de las empresas confunde dos problemas distintos. El primero — si el agente funciona técnicamente — el piloto ya lo respondió. El segundo — quién aprueba qué cuando el agente se equivoca, quién tiene autoridad para pausarlo, quién responde por el resultado — normalmente ni siquiera se llegó a preguntar. <a href="/blog/es/dono-do-agente-cargo-2026.html">Sin una persona formalmente responsable del agente desde el primer día hasta la baja</a>, la decisión de escalar se queda sin quien la tome — y el piloto muere de inanición, no de rechazo formal.</p>
+<p>La parte de gobernanza del problema es medible: solo el 21% de las empresas reporta tener un modelo de gobernanza maduro para IA agéntica, según el mismo informe de Deloitte. Gobernanza aquí no significa comité ni política escrita guardada en la intranet — significa una decisión previa sobre dónde el agente puede actuar solo, dónde necesita aprobación humana, y quién revisa esa frontera a medida que el agente gana alcance nuevo. La empresa que trata a un agente autónomo como si fuera un dashboard — lo sube, lo aprueba, lo olvida — descubre la brecha recién después del primer incidente visible. En Salesforce, esa decisión ya no es opcional: con <a href="/blog/es/agentforce-ligado-por-padrao-winter-27.html">Agentforce activado por defecto en Winter &#39;27</a>, quién puede construir un agente pasa a ser decisión del administrador.</p>
+<h2>Lo que el 10% hace distinto</h2>
+<p>El grupo minoritario que escala no tiene acceso a tecnología distinta del resto — el modelo detrás de Agentforce es el mismo para todo cliente. La diferencia es operativa, y se repite en cuatro puntos:</p>
+<ol>
+<li><strong>Nombran un dueño del agente antes de aprobar el piloto, no después.</strong> La pregunta &quot;quién responde por esto cuando salga mal&quot; tiene respuesta definida antes de que el primer caso real pase por el agente — no se debate en una reunión de crisis después del primer error visible.</li>
+<li><strong>Rediseñan el flujo de aprobación, no solo configuran el agente.</strong> Deciden, por categoría de decisión, dónde el agente actúa sin intervención y dónde la revisión humana sigue siendo obligatoria — en vez de mantener el proceso de aprobación idéntico al de antes e insertar el agente en el medio.</li>
+<li><strong>Construyen evaluación continua antes de necesitarla.</strong> Miden la tasa de acierto del agente en producción, no solo el día de la demostración — la misma disciplina que falta en la mayoría de los informes de IA hoy.</li>
+<li><strong>Presupuestan el mantenimiento recurrente desde el piloto.</strong> Saben, antes de aprobar la siguiente fase, que un agente en producción consume revisión de prompt, actualización de herramientas y ajuste de alcance de forma continua — no es un proyecto que termina cuando el piloto &quot;funciona&quot;.</li>
+</ol>
+<p>Ninguno de los cuatro puntos exige una función nueva de la plataforma. Exige una decisión organizacional tomada mientras el piloto todavía está corriendo — no después de que ya probó que funciona técnicamente y nadie sabe el siguiente paso.</p>
+<h2>Escalar no es suerte — es una decisión que alguien tiene que tomar</h2>
+<p>El piloto que nunca se convierte en producción no es, en la mayoría de los casos, un piloto que fracasó. Es un piloto que funcionó lo suficientemente bien como para no morir — y no estuvo definido lo suficiente como para que alguien decidiera escalarlo. Mientras tanto, la demanda comercial por Agentforce sigue creciendo: los contratos pagos crecieron 50% trimestre contra trimestre en el tercer trimestre fiscal de 2026, señal de que la conversión de piloto a contrato real está sucediendo — solo que concentrada en una porción pequeña de clientes que resolvió el problema organizacional antes de pedir el próximo presupuesto.</p>
+<p>La pregunta que decide si una empresa se queda en el 90% o entra al 10% no es técnica. Es si alguien, antes de que terminara el piloto, asumió la responsabilidad de decidir qué tenía que ser verdad para que saliera de la prueba de concepto.</p>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Para cerrar, las dudas más comunes sobre por qué los pilotos de Agentforce no llegan a producción.</p>
+<h2>¿Por qué la mayoría de los pilotos de Agentforce no se convierte en producción?</h2>
+<p>Porque el piloto mide si el agente funciona técnicamente dentro de un alcance controlado — datos curados, herramienta estable, revisión humana de cada salida — y no mide si la empresa rediseñó su proceso de aprobación, nombró un dueño formal y presupuestó el mantenimiento recurrente que exige la operación real. Menos del 10% de los propios clientes de Salesforce escala más allá de esa fase, y el motivo más citado en investigaciones de 2026 es organizacional, no técnico: no existe un camino definido entre &quot;el piloto funcionó&quot; y &quot;esto ahora es parte de la operación diaria&quot;.</p>
+<h2>¿Cuánto tiempo tarda realmente un piloto de Agentforce en llegar a producción?</h2>
+<p>Entre 5 y 11 meses, según análisis independiente de proyectos reales — bastante más allá de las 3 a 6 semanas que suele anunciar la propuesta comercial, y casi siempre con un integrador de sistemas involucrado. El plazo corto cubre la configuración técnica; el tiempo adicional lo consume el rediseño de proceso, la definición de un dueño del agente y la construcción de evaluación continua — etapas que rara vez aparecen en la propuesta inicial.</p>
+<h2>¿Qué cambia entre una empresa que escala el agente y una que se estanca en el piloto?</h2>
+<p>Cuatro prácticas concentran la diferencia: nombrar un dueño del agente antes de aprobar el piloto (no después de un incidente), rediseñar el flujo de aprobación por categoría de decisión en vez de mantener el proceso antiguo con el agente encajado en el medio, medir la tasa de acierto del agente de forma continua en producción, y presupuestar el mantenimiento recurrente desde la fase de piloto. Ninguna de estas prácticas depende de una función nueva de la plataforma — dependen de una decisión organizacional tomada mientras el piloto todavía está corriendo.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="sf" href="/es/pilares/salesforce/">
+              <div class="explore-kind">Pilar · Salesforce</div>
+              <p>Cómo entregamos Salesforce en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=sf">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="sf" href="/blog/es/migrar-salesforce-cpq-revenue-cloud.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">25 nov 2026</span>
+              </div>
+              <h3>Salesforce CPQ en fin de venta: migrar a Revenue Cloud ahora o esperar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/es/seguranca-connected-apps-salesforce.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">17 nov 2026</span>
+              </div>
+              <h3>Connected apps en Salesforce: el token OAuth olvidado es la puerta abierta</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="sf" href="/blog/es/dreamforce-2026-agentforce-ga-beta-piloto.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 01 · Salesforce</span>
+                <span class="post-date">4 nov 2026</span>
+              </div>
+              <h3>Dreamforce 2026: qué es GA, beta y piloto en Agentforce</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

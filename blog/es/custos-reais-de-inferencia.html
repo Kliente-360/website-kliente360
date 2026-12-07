@@ -31,9 +31,9 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/reset.css?v=9fdda3cc01" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=9fdda3cc01" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
 
   <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
   "headline": "Costos reales de inferencia: cómo evitar sorpresa de USD a fin de mes",
   "description": "POC costó USD 200 al mes. La producción llegó a USD 18.000 en el tercer mes. La diferencia rara vez es volumen — es arquitectura que nadie calibró.",
   "datePublished": "2026-03-24",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-07-30",
   "inLanguage": "es-ES",
   "image": "https://kliente360.com/assets/img/og/custos-reais-de-inferencia-es.png",
   "mainEntityOfPage": {
@@ -207,7 +207,7 @@
             <span class="sep">·</span>
             <span>Por Felipe Silva · Kliente 360</span>
             <span class="sep">·</span>
-            <span>Actualizado el <time datetime="2026-07-08">8 jul 2026</time></span>
+            <span>Actualizado el <time datetime="2026-07-30">30 jul 2026</time></span>
           </div>
         </div>
       </header>
@@ -238,7 +238,7 @@
 <p>Los controles que separan proyecto que escala económicamente de proyecto que sangra. No exigen herramienta nueva — exigen disciplina arquitectónica desde el inicio.</p>
 <ol>
 <li><strong>Tamaño del contexto con regla dura.</strong> Cada token de input cuesta. Sistema serio calibra: contexto fijo (system prompt) ≤ 500 tokens, contexto dinámico (RAG, historial) ≤ 2.000 tokens, con truncamiento explícito. Sin truncamiento, el contexto crece hasta el límite del modelo, y la factura también.</li>
-<li><strong>Elección de modelo por caso de uso, no global.</strong> Usar GPT-4o o Claude Sonnet para clasificar intent es desperdicio. Para generación de respuesta compleja, vale. Para summarización corta, modelo medio (Haiku, GPT-4o mini) entrega 90% de la calidad por 10% del precio. Sistema que usa el mismo modelo para todo paga 5–10× más que sistema con routing.</li>
+<li><strong>Elección de modelo por caso de uso, no global.</strong> Usar GPT-4o o Claude Sonnet para clasificar intent es desperdicio. Para generación de respuesta compleja, vale. Para summarización corta, modelo medio (Haiku, GPT-4o mini) entrega 90% de la calidad por 10% del precio. Sistema que usa el mismo modelo para todo paga 5–10× más que sistema con routing. Llevado al extremo, ese routing es <a href="/blog/es/slm-pipeline-de-agentes.html">SLM como default en un pipeline de agentes</a>: reservar el modelo de frontera para la tarea que exige generalización y usar modelo pequeño — 10 a 30x más barato — en todo lo que es repetitivo.</li>
 <li><strong>Caching agresivo donde aplicable.</strong> Prompt cache (Anthropic, OpenAI) reduce costo de input en 90% para contexto repetido. RAG cacheado para preguntas frecuentes elimina la llamada LLM entera. Implementar caching antes de producción es trabajo de 2 semanas que paga 50% de la factura.</li>
 <li><strong>Batching en workflows asíncronos.</strong> Batch API (Anthropic, OpenAI) cobra la mitad del precio. Workflows que no exigen tiempo real (reporte nocturno, clasificación de fila, summarización de logs) deberían usar batch — ahorro automático de 50%. Casi nadie usa porque &quot;se olvida de implementar&quot;.</li>
 <li><strong>Protocolo de retry inteligente.</strong> Retry ciego en falla duplica costo. Retry inteligente (solo en falla transient, con backoff, con límite de intentos) controla. Combinado con <a href="/blog/es/avaliacao-de-agentes.html">eval riguroso de calidad para detectar cuándo retry vale</a>, separa costo controlado de factura explotando en silencio.</li>
@@ -315,28 +315,28 @@
         <div class="container">
           <h2>Próximas lecturas</h2>
           <div class="grid-cards cols-2-3">
-            <a class="card post-card" data-pillar="ai" href="/blog/es/arquitetura-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/extracao-documentos-llm-acuracia.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">8 jul 2026</span>
+                <span class="post-date">2 dic 2026</span>
               </div>
-              <h3>Arquitectura de un servidor MCP: transporte, autenticación y dónde se rompe</h3>
+              <h3>Extracción de documentos con LLM: la precisión media esconde el error caro</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/model-context-protocol-servidor-mcp.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">7 jul 2026</span>
+                <span class="post-date">24 nov 2026</span>
               </div>
-              <h3>Model Context Protocol: qué cambia cuando cada herramienta expone MCP</h3>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
               <div class="read">Leer →</div>
             </a>
-            <a class="card post-card" data-pillar="ai" href="/blog/es/vector-database-ou-search-engine.html">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
               <div class="post-meta">
                 <span class="pill-pillar">Pilar 03 · IA</span>
-                <span class="post-date">17 jun 2026</span>
+                <span class="post-date">11 nov 2026</span>
               </div>
-              <h3>Vector database no es obligatorio en RAG — cuando el índice clásico gana</h3>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
               <div class="read">Leer →</div>
             </a>
           </div>
@@ -395,7 +395,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/i18n.js?v=9fdda3cc01"></script>
-  <script src="/assets/js/main.js?v=9fdda3cc01" type="module"></script>
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
 </body>
 </html>

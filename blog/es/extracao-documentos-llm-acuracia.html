@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Extracción de documentos con LLM: la precisión media esconde el error caro | Kliente 360</title>
+  <meta name="description" content="Extraer datos de PDF con un LLM ya es una función SQL en el warehouse. El proyecto depende de los errores por campo y de quién revisa la excepción." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="canonical" href="https://kliente360.com/blog/es/extracao-documentos-llm-acuracia.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://kliente360.com/blog/extracao-documentos-llm-acuracia.html" />
+  <link rel="alternate" hreflang="en-US" href="https://kliente360.com/blog/en/extracao-documentos-llm-acuracia.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://kliente360.com/blog/es/extracao-documentos-llm-acuracia.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kliente360.com/blog/extracao-documentos-llm-acuracia.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kliente 360" />
+  <meta property="og:title" content="Extracción de documentos con LLM: la precisión media esconde el error caro | Kliente 360" />
+  <meta property="og:description" content="Extraer datos de PDF con un LLM ya es una función SQL en el warehouse. El proyecto depende de los errores por campo y de quién revisa la excepción." />
+  <meta property="og:url" content="https://kliente360.com/blog/es/extracao-documentos-llm-acuracia.html" />
+  <meta property="og:image" content="https://kliente360.com/assets/img/og/extracao-documentos-llm-acuracia-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-02" />
+  <meta property="article:section" content="IA Aplicada" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Extracción de documentos con LLM: la precisión media esconde el error caro | Kliente 360" />
+  <meta name="twitter:description" content="Extraer datos de PDF con un LLM ya es una función SQL en el warehouse. El proyecto depende de los errores por campo y de quién revisa la excepción." />
+
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/reset.css?v=0adda6d83c" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=0adda6d83c" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Extracción de documentos con LLM: la precisión media esconde el error caro",
+  "description": "Extraer datos de PDF con un LLM ya es una función SQL en el warehouse. El proyecto depende de los errores por campo y de quién revisa la excepción.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "es-ES",
+  "image": "https://kliente360.com/assets/img/og/extracao-documentos-llm-acuracia-es.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kliente360.com/blog/es/extracao-documentos-llm-acuracia.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felipe Silva",
+    "url": "https://www.linkedin.com/in/flpgonzaga/",
+    "sameAs": [
+      "https://www.linkedin.com/in/flpgonzaga/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kliente 360"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kliente 360"
+  },
+  "articleSection": "IA Aplicada",
+  "keywords": [
+    "extracción de documentos con LLM",
+    "procesamiento inteligente de documentos",
+    "AI_EXTRACT",
+    "ai_extract Databricks",
+    "OCR con IA",
+    "cola de excepciones"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "https://kliente360.com/blog/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "IA Aplicada",
+      "item": "https://kliente360.com/es/pilares/ia/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Extracción de documentos con LLM: la precisión media esconde el error caro",
+      "item": "https://kliente360.com/blog/es/extracao-documentos-llm-acuracia.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es-ES",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Se puede usar un LLM para extraer datos de PDF con seguridad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, siempre que el resultado pase por validación antes de grabarse en el sistema de destino. En la práctica eso significa medir la precisión por campo en un conjunto de documentos reales, verificar los campos críticos con reglas deterministas y enviar a revisión humana todo lo que queda debajo de un umbral de confianza. Correr la extracción dentro del warehouse, como en Snowflake y Databricks, también evita que el documento viaje a APIs externas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué precisión tiene la extracción de documentos con IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los proveedores publican precisión media de entre 90% y 95% en benchmarks de documentos complejos, como el 94,7% del modo de precisión de Databricks. Esa media es por campo: en documentos con 20 campos, la mayoría todavía sale con al menos un error, concentrado en tablas, manuscritos y digitalizaciones malas. La precisión que vale es la medida en tu propio conjunto de documentos, por campo crítico."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Vale la pena usar un LLM para leer facturas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para la factura electrónica brasileña, no: la NF-e ya existe en XML estructurado, y leer el PDF con un modelo de lenguaje solo agrega costo y riesgo de error. La extracción con LLM compensa en documentos sin versión estructurada y con layouts variados, como contratos, pólizas, informes de laboratorio y comprobantes enviados por terceros."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="/" aria-label="Kliente 360 — início">
+        <svg class="mark-aperture" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="22" r="11"/>
+          <circle cx="58" cy="40" r="11"/>
+          <circle cx="40" cy="58" r="11"/>
+          <circle cx="22" cy="40" r="11"/>
+        </svg>
+        <span>kliente 360</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/#pilares" data-i18n="nav.pillars">Pilares</a>
+        <a href="/es/como-trabalhamos/" data-i18n="nav.howWeWork">Como trabalhamos</a>
+        <a href="/blog/" data-i18n="nav.blog" aria-current="page">Blog</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-current="true">PT</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-menu" id="nav-menu" data-open="false">
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.pillars">Pilares</div>
+        <a href="/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a>
+        <a href="/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a>
+        <a href="/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a>
+      </div>
+      <div class="group">
+        <div class="group-label" data-i18n="nav.mobile.empresa">Empresa</div>
+        <a href="/#trilha" data-i18n="nav.mobile.trilha">Trilha 360</a>
+        <a href="/blog/" data-i18n="nav.mobile.blog">Blog</a>
+        <a href="/como-trabalhamos/">Como trabalhamos</a>
+        <a href="/glossario/">Glossário</a>
+        <a href="/#contato" data-i18n="nav.contact">Contato</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/#contato" data-i18n="nav.cta">Falar com um sócio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post-article" data-pillar="ai" data-pagefind-body data-pagefind-filter="pillar:ai">
+
+      <header class="post-header">
+        <div class="container container-narrow">
+          <div class="post-header-top">
+            <span class="pill-pillar">Pilar 03 · IA</span>
+            <a class="post-back" href="https://kliente360.com/blog/es/">Blog</a>
+          </div>
+          <h1 data-pagefind-meta="title">Extracción de documentos con LLM: la precisión media esconde el error caro</h1>
+          <div class="post-meta-line">
+            <time datetime="2026-12-02">2 dic 2026</time>
+            <span class="sep">·</span>
+            <span>8 min de lectura</span>
+            <span class="sep">·</span>
+            <span>Por Felipe Silva · Kliente 360</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="post-body">
+          <aside class="post-tldr">
+            <div class="label">TL;DR</div>
+            <p>La extracción de documentos con LLM es el uso de modelos de lenguaje para convertir PDF, digitalizaciones e imágenes en campos estructurados, hoy disponible como función SQL dentro de Snowflake y Databricks. La precisión media de 90% a 95% que publican los proveedores no alcanza para decidir: con 20 campos por documento, la mayoría de los documentos sigue saliendo con al menos un error. El proyecto se decide midiendo el error por campo crítico, validando con reglas deterministas y enviando a revisión humana solo lo que queda debajo del umbral.</p>
+          </aside>
+
+          <p class="post-intro"><strong>La extracción de documentos con LLM</strong> dejó de ser un proyecto de integración y se volvió una línea de SQL. En Snowflake, la función <code>AI_EXTRACT</code> está en disponibilidad general desde octubre de 2025 y recibió <a href="https://docs.snowflake.com/release-notes/2026/other/2026-11-02-ai-extract">el 2 de noviembre de 2026 una actualización</a> que, según el propio proveedor, mejora la precisión media en un 12,8% relativo y sube el límite de 125 a 1.000 páginas por documento. En Databricks, <code>ai_extract</code> sumó en agosto un <a href="https://databricks.com/blog/databricks-document-intelligence-pushing-frontier-complex-document-extraction">modo de precisión</a> que llega al 94,7% de precisión media en unos 9.000 documentos de prueba, siete puntos por encima de la mejor alternativa comparada.</p>
+<p>Son buenos números. Y justamente por eso engañan. La pregunta dejó de ser &quot;¿se pueden extraer datos de este contrato?&quot; y pasó a ser &quot;¿cuántos errores acepto, en qué campos y quién atrapa cada uno antes de que llegue al ERP?&quot;. Quien decide el proyecto por la precisión media del benchmark descubre la respuesta en producción, en el cierre del mes.</p>
+<h2>Por qué la precisión media engaña en la extracción de documentos</h2>
+<p>La precisión media es la fracción de campos extraídos correctamente, sumada sobre todos los campos y todos los documentos de la prueba. Es una métrica útil para comparar modelos. Es una métrica mala para prever lo que pasa en la operación, por tres motivos.</p>
+<p><strong>El error se acumula por documento.</strong> Un documento típico de operación, como un contrato, una póliza o un informe de laboratorio, tiene entre 15 y 30 campos de interés. Con 94,7% de acierto por campo y 20 campos, la probabilidad de que un documento salga completo y correcto queda cerca del 34%, en una cuenta simple que supone errores independientes. En la práctica los errores se concentran en algunos documentos, lo que ayuda un poco, pero el orden de magnitud no cambia: la mayoría de los documentos todavía tiene algo que alguien debe revisar.</p>
+<p><strong>El error no cae en un campo al azar.</strong> Se concentra en lo difícil: tablas densas, campos manuscritos, digitalizaciones torcidas, un documento de 80 páginas con la información en el anexo. Casi siempre son los campos que importan, como el importe total, la fecha de vigencia, la cláusula de penalidad. El nombre de la empresa en el encabezado rara vez falla y rara vez cuesta algo.</p>
+<p><strong>El error se parece a un acierto.</strong> Un OCR tradicional falla dejando el campo vacío o con basura visible. Un modelo de lenguaje falla completando un valor plausible: una fecha en el formato correcto, un identificador fiscal con la cantidad justa de dígitos, un total que parece razonable. Sin validación, nadie lo nota hasta que el dato causa daño en otro sistema.</p>
+<blockquote>
+<p>En la extracción con LLM, el error peligroso no es el campo vacío. Es el valor plausible que nadie verifica.</p>
+</blockquote>
+<h2>Qué cambió de verdad y qué sigue igual</h2>
+<p>El cambio es real y grande. Los sistemas de captura anteriores exigían entrenar un modelo por layout: cada proveedor nuevo, cada versión de formulario, más retrabajo. Ahora el esquema se describe en lenguaje natural (&quot;importe total de la factura, fecha de vencimiento, lista de ítems con cantidad y precio&quot;) y el mismo pedido funciona en documentos que el modelo nunca vio. Eso baja el costo de entrada de meses a días.</p>
+<p>La segunda ganancia es que la extracción corre <strong>dentro del warehouse</strong>, junto al dato que la va a recibir. El PDF no necesita salir hacia una API de terceros, y el resultado nace en una tabla gobernada, con control de acceso y linaje. Para quien trata datos personales bajo leyes de privacidad como la LGPD brasileña, un camino menos por donde viaja el documento es una ventaja concreta.</p>
+<p>Lo que no cambió es la disciplina de producción. Sigue siendo necesario tener un conjunto de documentos con respuesta conocida para medir. Sigue siendo necesario validar el resultado antes de grabarlo en el sistema de destino. Y sigue valiendo una regla que muchas empresas olvidan: <strong>si el dato ya existe estructurado, no uses un LLM para leerlo desde una imagen</strong>. La factura electrónica brasileña (NF-e) viene en XML. El boleto bancario trae una línea digitable. El extracto bancario tiene archivo de retorno. Usar un modelo de lenguaje para leer el PDF de algo que tiene versión estructurada es pagar inferencia para introducir errores.</p>
+<h2>Cuándo compensa la extracción de documentos con LLM</h2>
+<p>La tecnología vale más donde la alternativa es la digitación humana de documentos que no tienen versión estructurada. Las señales de que el caso es bueno:</p>
+<ol>
+<li><strong>Layouts variados y fuera de tu control.</strong> Contratos de clientes, pólizas de aseguradoras distintas, informes de laboratorios, comprobantes enviados por terceros. Donde hay decenas de formatos, el LLM reemplaza el entrenamiento por plantilla.</li>
+<li><strong>Volumen que justifique la cola.</strong> Cientos a miles de documentos por mes. Por debajo de eso, la revisión manual directa suele salir más barata que armar un golden set y la validación.</li>
+<li><strong>Campos críticos verificables.</strong> Valores que se pueden contrastar con otra fuente (maestro de clientes, orden de compra, suma de los ítems). Cuanto más verificable, más automatización segura.</li>
+<li><strong>Costo de error que la revisión puede absorber.</strong> Donde un error atrapado en la cola le cuesta minutos a un analista, y no una multa regulatoria sin posibilidad de corrección.</li>
+</ol>
+<p>Y las señales de que no lo es: documento con versión estructurada disponible, volumen de decenas por mes, campo crítico sin ninguna forma de verificación, o exigencia de 100% de acierto sin revisión humana. En esos escenarios, ningún modo de precisión lo resuelve.</p>
+<h2>Cómo llevar la extracción de documentos a producción sin sorpresas</h2>
+<p>La secuencia que aplicamos en los proyectos es corta y casi siempre la misma:</p>
+<ol>
+<li><strong>Clasifica los campos por costo del error.</strong> Separa críticos (importe, fecha, identificador fiscal), importantes (dirección, contacto) y cosméticos. La meta de precisión es por clase, no una sola para el documento.</li>
+<li><strong>Arma un golden set con documentos reales.</strong> Entre 200 y 300 documentos con respuesta verificada por una persona, cubriendo los layouts y la calidad de digitalización que de verdad llegan. Es una estimación nuestra de tamaño mínimo útil, no una regla del proveedor. Un benchmark público no lo reemplaza: tu documento malo es distinto del documento malo de la prueba.</li>
+<li><strong>Mide por campo y por tipo de documento.</strong> Una precisión general de 95% puede esconder un 70% en un campo crítico de un proveedor específico. Si usas otro modelo para comparar respuestas en texto libre, recuerda que <a href="/blog/es/llm-como-juiz-validar-o-avaliador.html">un evaluador consistente no es necesariamente válido</a>: calibra al juez contra la respuesta humana antes de confiar en su nota.</li>
+<li><strong>Valida con reglas deterministas.</strong> Dígito verificador de identificadores fiscales, suma de los ítems igual al total, fecha de vencimiento posterior a la emisión, importe dentro del rango histórico del proveedor, cruce con el maestro de datos. Una regla barata atrapa buena parte del error plausible que produce el modelo.</li>
+<li><strong>Usa umbral de confianza y cola de excepciones.</strong> El <code>AI_EXTRACT</code> de Snowflake puede devolver una puntuación de confianza por campo; donde la plataforma no la ofrece, las reglas del paso anterior cumplen ese papel. El documento que pasa las reglas y queda por encima del umbral sigue directo; el resto va a revisión. El diseño de esa cola sigue la misma lógica del <a href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">humano en el loop que revisa la excepción, no todo</a>: si el revisor aprueba el 98% de lo que ve, el umbral está mal.</li>
+<li><strong>Trata la versión del modelo como una dependencia.</strong> La actualización de Snowflake de noviembre entra automáticamente, sin cambios de SQL, para quien tiene activada la inferencia entre regiones. Mejoró la media, pero puede haber cambiado el comportamiento en alguno de tus campos. Vuelve a correr el golden set en cada cambio, como en cualquier <a href="/blog/es/aposentadoria-modelo-llm-migracao-producao.html">retiro o cambio de modelo de LLM en producción</a>.</li>
+<li><strong>Calcula el costo por documento aceptado.</strong> Suma inferencia, almacenamiento y minutos de revisión humana, y divide por los documentos que llegaron correctos al destino. Ese número, y no el precio por página, es el que se compara con la digitación manual.</li>
+</ol>
+<h2>La métrica que importa es la tasa de intervención humana</h2>
+<p>El indicador que resume el proyecto es la <strong>tasa de procesamiento directo</strong>: la fracción de documentos que llega al sistema de destino sin ninguna intervención humana y sin error detectado después. Junta precisión, calidad de la validación y calibración del umbral en un número que el director financiero entiende.</p>
+<p>Una referencia práctica, estimación nuestra y no benchmark: en documentos de layout variado con buena validación determinista, los proyectos maduros suelen operar con 60% a 80% de procesamiento directo, y el resto en una revisión que toma una fracción del tiempo de la digitación. Es una ganancia grande. Pero es muy distinta del &quot;95% automatizado&quot; que sugiere la precisión media, y el presupuesto del proyecto tiene que reflejar esa diferencia desde el primer día.</p>
+<blockquote>
+<p>El objetivo no es eliminar la revisión humana. Es que cada revisión valga la pena.</p>
+</blockquote>
+<h2>Preguntas que siempre vuelven</h2>
+<p>Dudas comunes de quien evalúa usar IA para extraer datos de documentos.</p>
+<h2>¿Se puede usar un LLM para extraer datos de PDF con seguridad?</h2>
+<p>Sí, siempre que el resultado pase por validación antes de grabarse en el sistema de destino. En la práctica eso significa medir la precisión por campo en un conjunto de documentos reales, verificar los campos críticos con reglas deterministas y enviar a revisión humana todo lo que queda debajo de un umbral de confianza. Correr la extracción dentro del warehouse, como en Snowflake y Databricks, también evita que el documento viaje a APIs externas.</p>
+<h2>¿Qué precisión tiene la extracción de documentos con IA?</h2>
+<p>Los proveedores publican precisión media de entre 90% y 95% en benchmarks de documentos complejos, como el 94,7% del modo de precisión de Databricks. Esa media es por campo: en documentos con 20 campos, la mayoría todavía sale con al menos un error, concentrado en tablas, manuscritos y digitalizaciones malas. La precisión que vale es la medida en tu propio conjunto de documentos, por campo crítico.</p>
+<h2>¿Vale la pena usar un LLM para leer facturas?</h2>
+<p>Para la factura electrónica brasileña, no: la NF-e ya existe en XML estructurado, y leer el PDF con un modelo de lenguaje solo agrega costo y riesgo de error. La extracción con LLM compensa en documentos sin versión estructurada y con layouts variados, como contratos, pólizas, informes de laboratorio y comprobantes enviados por terceros.</p>
+
+        </div>
+      </div>
+
+      <section class="post-end">
+        <div class="container">
+          <div class="post-end-cta">
+            <div class="label">Continuar la conversación</div>
+            <h3>¿Quieres discutir este tema con un socio?</h3>
+            <p>Diagnóstico inicial sin compromiso. Hacemos una primera lectura de tu escenario en una semana y devolvemos un informe.</p>
+            <a class="btn-link" href="/#contato">Hablar con un socio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-explore">
+        <div class="container">
+          <div class="label">Sigue explorando</div>
+          <div class="grid-cards cols-2-3">
+            <a class="card explore-card" data-pillar="ai" href="/es/pilares/ia/">
+              <div class="explore-kind">Pilar · IA Aplicada</div>
+              <p>Cómo entregamos IA Aplicada en la práctica — alcance, riesgos típicos, señales de salud.</p>
+            </a>
+            <a class="card explore-card" href="/es/como-trabalhamos/">
+              <div class="explore-kind">Cómo trabajamos</div>
+              <p>Trilha 360 — los cinco verbos de nuestra práctica: mapear, prototipar, validar, implantar, sostener.</p>
+            </a>
+            <a class="card explore-card" href="/es/glossario/?pilar=ai">
+              <div class="explore-kind">Glosario</div>
+              <p>Vocabulario de CRM con Salesforce, Datos e IA. Directo al grano, con enlace al post canónico.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="post-related">
+        <div class="container">
+          <h2>Próximas lecturas</h2>
+          <div class="grid-cards cols-2-3">
+            <a class="card post-card" data-pillar="ai" href="/blog/es/shadow-ai-empresa-proibir-nao-funciona.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">24 nov 2026</span>
+              </div>
+              <h3>Shadow AI en la empresa: por qué prohibir no funciona y qué poner en su lugar</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/humano-no-loop-agentes-ia-aprovacao.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">11 nov 2026</span>
+              </div>
+              <h3>Humano en el loop en agentes de IA: aprobar todo es no aprobar nada</h3>
+              <div class="read">Leer →</div>
+            </a>
+            <a class="card post-card" data-pillar="ai" href="/blog/es/llm-como-juiz-validar-o-avaliador.html">
+              <div class="post-meta">
+                <span class="pill-pillar">Pilar 03 · IA</span>
+                <span class="post-date">3 nov 2026</span>
+              </div>
+              <h3>LLM como juez: consistencia no es validez — valida al evaluador</h3>
+              <div class="read">Leer →</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="footer-brand" href="/" aria-label="Kliente 360">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="22" r="11" opacity="0.45"/>
+              <circle cx="58" cy="40" r="11" opacity="0.65"/>
+              <circle cx="40" cy="58" r="11" opacity="0.85"/>
+              <circle cx="22" cy="40" r="11"/>
+            </svg>
+            <span>kliente 360</span>
+          </a>
+          <p data-i18n="footer.tagline">Consultoría especializada en CRM con Salesforce, Datos e IA. Conocimiento aplicado, como servicio.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.pillarsTitle">Pilares</h4>
+          <ul>
+            <li><a href="/es/pilares/salesforce/" data-i18n="nav.mobile.salesforce">Salesforce</a></li>
+            <li><a href="/es/pilares/data/" data-i18n="nav.mobile.data">Data &amp; Analytics</a></li>
+            <li><a href="/es/pilares/ia/" data-i18n="nav.mobile.ai">IA Aplicada</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.empresaTitle">Empresa</h4>
+          <ul>
+            <li><a href="/#trilha" data-i18n="nav.trilha">Método 360</a></li>
+            <li><a href="/blog/es/" data-i18n="nav.blog">Blog</a></li>
+            <li><a href="/es/como-trabalhamos/">Cómo trabajamos</a></li>
+            <li><a href="/es/glossario/">Glosario</a></li>
+            <li><a href="/#contato" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contacto</h4>
+          <ul>
+            <li><a href="mailto:contato@kliente360.com">contato@kliente360.com</a></li>
+            <li><a href="https://www.linkedin.com/company/kliente360/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://wa.me/5511930488622" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div data-i18n="footer.rights">© 2026 Kliente 360. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js?v=0adda6d83c"></script>
+  <script src="/assets/js/main.js?v=0adda6d83c" type="module"></script>
+</body>
+</html>

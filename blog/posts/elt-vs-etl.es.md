@@ -41,7 +41,7 @@ La adopción de ELT por cargo-cult, sin entender el porqué, genera tres problem
 
 **Transformar dentro del warehouse sin dbt.** Equipos migran de ETL a ELT pero escriben transformación como `CREATE TABLE AS SELECT` suelto, sin versionado, sin test, sin documentación. Es solo ETL peor, ahora corriendo dentro del warehouse. ELT sin disciplina es ETL con más quilombo.
 
-**Olvidar compliance.** En ETL clásico, dato sensible (CUIT, e-mail, tarjeta) podía filtrarse *antes* de la carga. En ELT, el dato bruto va al warehouse — incluyendo el sensible. Sin masking, encryption-at-rest y tagging desde el día 1, ELT puede crear pasivo de privacidad que ETL evitaba por diseño.
+**Olvidar compliance.** En ETL clásico, dato sensible (CUIT, e-mail, tarjeta) podía filtrarse *antes* de la carga. En ELT, el dato bruto va al warehouse — incluyendo el sensible. Sin masking, encryption-at-rest y tagging desde el día 1, ELT puede crear [pasivo de privacidad que ETL evitaba](/blog/es/eliminacao-dados-lgpd-plataforma-de-dados.html) por diseño.
 
 Esos tres casos no invalidan a ELT. Invalidan ELT *mal hecho*, del mismo modo que ETL bien hecho todavía existe y funciona en algunos nichos.
 

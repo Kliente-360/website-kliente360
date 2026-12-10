@@ -41,7 +41,7 @@ Cargo-culted ELT adoption, without understanding why, creates three common probl
 
 **Transforming inside the warehouse without dbt.** Teams migrate from ETL to ELT but write transformations as loose `CREATE TABLE AS SELECT` statements, no versioning, no tests, no documentation. It's just worse ETL, now running inside the warehouse. ELT without discipline is ETL with more mess.
 
-**Forgetting compliance.** In classic ETL, sensitive data (national IDs, email, card numbers) could be filtered *before* loading. In ELT, the raw data goes to the warehouse — including the sensitive parts. Without masking, encryption-at-rest and tagging from day 1, ELT can create privacy liability that ETL avoided by design.
+**Forgetting compliance.** In classic ETL, sensitive data (national IDs, email, card numbers) could be filtered *before* loading. In ELT, the raw data goes to the warehouse — including the sensitive parts. Without masking, encryption-at-rest and tagging from day 1, ELT can create [privacy liability that ETL avoided](/blog/en/eliminacao-dados-lgpd-plataforma-de-dados.html) by design.
 
 These three cases don't invalidate ELT. They invalidate *bad* ELT, the same way well-done ETL still exists and works in some niches.
 

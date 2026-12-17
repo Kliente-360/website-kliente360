@@ -17,7 +17,7 @@ The market is learning this in practice. A [VentureBeat Intelligence survey](htt
 
 Approving everything looks like the safest design, and it is the one that fails most. Three mechanisms explain it.
 
-**Approval fatigue.** When 98% of requests are correct, the reviewer learns that approving is the right behavior. After a few weeks, they read the title, not the content. The review is still recorded in the log, but attention has left it. It is the same phenomenon as a hospital alarm that rings too often: nobody runs anymore.
+**Approval fatigue.** When 98% of requests are correct, the reviewer learns that approving is the right behavior. After a few weeks, they read the title, not the content, as already happens in [reviewing code written by AI coding agents](/blog/en/agentes-de-codigo-gargalo-revisao.html). The review is still recorded in the log, but attention has left it. It is the same phenomenon as a hospital alarm that rings too often: nobody runs anymore.
 
 **Automation bias.** People tend to accept what an automated system proposes, especially when it sounds confident and well formatted. An agent that writes its justification in an assured tone makes rejection socially more expensive for the reviewer. The [TechTarget piece from June 2026](https://www.techtarget.com/searchcio/feature/Human-in-the-loop-shouldnt-rubber-stamp-decisions) on the topic sums up the analysts it heard: reviewing large volumes of AI output is not cognitively engaging for anyone.
 

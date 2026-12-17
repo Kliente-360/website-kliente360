@@ -17,7 +17,7 @@ O mercado está descobrindo isso na prática. Uma [pesquisa da VentureBeat Intel
 
 Aprovar tudo parece o desenho mais seguro, e é o que mais falha. Três mecanismos explicam.
 
-**Fadiga de aprovação.** Quando 98% das solicitações estão certas, o revisor aprende que aprovar é o comportamento correto. Depois de algumas semanas, ele lê o título, não o conteúdo. A revisão continua registrada no log, mas a atenção saiu dela. É o mesmo fenômeno de alarme de hospital que toca demais: ninguém mais corre.
+**Fadiga de aprovação.** Quando 98% das solicitações estão certas, o revisor aprende que aprovar é o comportamento correto. Depois de algumas semanas, ele lê o título, não o conteúdo, como já acontece na [revisão de código gerado por agentes de IA](/blog/agentes-de-codigo-gargalo-revisao.html). A revisão continua registrada no log, mas a atenção saiu dela. É o mesmo fenômeno de alarme de hospital que toca demais: ninguém mais corre.
 
 **Viés de automação.** Pessoas tendem a aceitar o que um sistema automatizado propõe, sobretudo quando ele soa confiante e bem formatado. Um agente que escreve a justificativa com tom seguro torna a rejeição socialmente mais cara para quem revisa. A [matéria da TechTarget de junho de 2026](https://www.techtarget.com/searchcio/feature/Human-in-the-loop-shouldnt-rubber-stamp-decisions) sobre o tema resume o diagnóstico de analistas ouvidos: revisar grande volume de saída de IA não engaja cognitivamente ninguém.
 

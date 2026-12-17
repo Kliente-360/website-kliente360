@@ -17,7 +17,7 @@ El mercado lo está descubriendo en la práctica. Una [encuesta de VentureBeat I
 
 Aprobar todo parece el diseño más seguro, y es el que más falla. Tres mecanismos lo explican.
 
-**Fatiga de aprobación.** Cuando el 98% de las solicitudes son correctas, el revisor aprende que aprobar es el comportamiento correcto. Tras unas semanas, lee el título, no el contenido. La revisión sigue registrada en el log, pero la atención ya no está ahí. Es el mismo fenómeno de la alarma de hospital que suena demasiado: nadie corre.
+**Fatiga de aprobación.** Cuando el 98% de las solicitudes son correctas, el revisor aprende que aprobar es el comportamiento correcto. Tras unas semanas, lee el título, no el contenido, como ya ocurre en la [revisión de código generado por agentes de IA](/blog/es/agentes-de-codigo-gargalo-revisao.html). La revisión sigue registrada en el log, pero la atención ya no está ahí. Es el mismo fenómeno de la alarma de hospital que suena demasiado: nadie corre.
 
 **Sesgo de automatización.** Las personas tienden a aceptar lo que propone un sistema automatizado, sobre todo cuando suena seguro y bien formateado. Un agente que escribe su justificación con tono confiado vuelve el rechazo socialmente más caro para quien revisa. El [artículo de TechTarget de junio de 2026](https://www.techtarget.com/searchcio/feature/Human-in-the-loop-shouldnt-rubber-stamp-decisions) sobre el tema resume el diagnóstico de los analistas consultados: revisar grandes volúmenes de salida de IA no compromete cognitivamente a nadie.
 

@@ -46,7 +46,7 @@ Consultancies and partners have published similar checklists in recent weeks. Th
 2. **Review who holds Manage AI Agents** and cut the list to people you would accept seeing build an agent in production. If nobody holds that profile today, the answer is one named person, not "the admin team".
 3. **Decide your position in writing:** "we turn it on and control it through the permission" or "we keep it off until a first use case exists". Both are defensible; indecision is not.
 4. **Reopen field-level security** on sensitive fields. An agent inherits the access of whoever builds it and of the context it runs in, so a tax ID or margin field that "nobody looked at" gets an automatic reader.
-5. **Test in the preview sandbox** what changed, including the release's other mandatory updates that have nothing to do with AI, such as the new permission requirement for SOAP authentication on integration users.
+5. **Test in the preview sandbox** what changed, including the [release's other mandatory updates](/blog/en/release-updates-salesforce-retiradas-2027.html) that have nothing to do with AI, such as the new permission requirement for SOAP authentication on integration users.
 6. **Pick the first use case with a named owner** before someone picks one on their own. An agent without an owner is the starting point of what we describe in [agent owner](/blog/en/dono-do-agente-cargo-2026.html).
 
 ## The cost the change doesn't show

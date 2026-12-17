@@ -46,7 +46,7 @@ Consultoras y partners publicaron checklists parecidos en las últimas semanas. 
 2. **Revisa quién tiene Manage AI Agents** y reduce la lista a quienes aceptarías ver construyendo un agente en producción. Si hoy nadie tiene ese perfil, la respuesta es una sola persona nombrada, no "el equipo de admins".
 3. **Define tu posición por escrito:** "lo activamos y lo controlamos con el permiso" o "lo mantenemos apagado hasta que exista un primer caso de uso". Ambas son defendibles; la indefinición no.
 4. **Reabre la seguridad a nivel de campo** de los campos sensibles. Un agente hereda el acceso de quien lo construye y del contexto en que corre, así que un campo de documento de identidad o de margen que "nadie miraba" pasa a tener un lector automático.
-5. **Prueba en el sandbox de preview** lo que cambió, incluidas las otras actualizaciones obligatorias del release que nada tienen que ver con IA, como la nueva exigencia de permiso para la autenticación vía SOAP en usuarios de integración.
+5. **Prueba en el sandbox de preview** lo que cambió, incluidas las [otras actualizaciones obligatorias del release](/blog/es/release-updates-salesforce-retiradas-2027.html) que nada tienen que ver con IA, como la nueva exigencia de permiso para la autenticación vía SOAP en usuarios de integración.
 6. **Elige el primer caso de uso con dueño nombrado** antes de que alguien elija por su cuenta. Un agente sin dueño es el punto de partida de lo que describimos en [dueño del agente](/blog/es/dono-do-agente-cargo-2026.html).
 
 ## El costo que el cambio no muestra

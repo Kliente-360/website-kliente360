@@ -31,7 +31,7 @@ Consolidating Salesforce orgs is a process redesign project with a data migratio
 
 1. **The units sell to the same customer.** If the same account appears in three orgs with three owners, the problem is not technical. It is commercial, and it gets worse with every campaign that hits the same person twice.
 2. **The process is the same under different names.** Opportunity stages, discount rules and service SLAs diverge out of habit, not need. Standardizing costs less than maintaining integration between them.
-3. **The admin bill has doubled.** Each org has its own release cycle, sandboxes, managed packages and team. Two orgs with similar rules mean two change queues and two attack surfaces.
+3. **The admin bill has doubled.** Each org has [its own release cycle](/blog/en/release-updates-salesforce-retiradas-2027.html), sandboxes, managed packages and team. Two orgs with similar rules mean two change queues and two attack surfaces.
 4. **The acquisition is now operations, not a financial asset.** While the acquired company operates independently, keeping it separate is reasonable. When the sales teams merge, the org needs to follow.
 
 The risk is in the sequence. Merging orgs without reconciling the data model first carries over duplicates, same-name fields with different meanings and automations that fire in cascade. It is the same root as [Salesforce technical debt from overlapping automation](/blog/en/divida-tecnica-salesforce-automacao.html), only multiplied by the number of orgs.

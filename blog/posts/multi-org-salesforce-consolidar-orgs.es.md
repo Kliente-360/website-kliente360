@@ -31,7 +31,7 @@ Consolidar orgs de Salesforce es un proyecto de rediseño de procesos con una mi
 
 1. **Las unidades venden al mismo cliente.** Si la misma cuenta aparece en tres orgs con tres dueños, el problema no es técnico. Es comercial, y empeora con cada campaña que impacta dos veces a la misma persona.
 2. **El proceso es el mismo con nombres distintos.** Etapas de oportunidad, reglas de descuento y SLA de atención divergen por costumbre, no por necesidad. Estandarizar cuesta menos que mantener la integración entre ellas.
-3. **La cuenta de administración se duplicó.** Cada org tiene su ciclo de release, sus sandboxes, sus paquetes gestionados y su equipo. Dos orgs con reglas parecidas significan dos filas de cambios y dos superficies de ataque.
+3. **La cuenta de administración se duplicó.** Cada org tiene [su propio ciclo de release](/blog/es/release-updates-salesforce-retiradas-2027.html), sus sandboxes, sus paquetes gestionados y su equipo. Dos orgs con reglas parecidas significan dos filas de cambios y dos superficies de ataque.
 4. **La adquisición ya es operación, no un activo financiero.** Mientras la empresa adquirida opera de forma independiente, mantenerla separada es razonable. Cuando los equipos comerciales se fusionan, la org tiene que acompañar.
 
 El riesgo está en el orden. Fusionar orgs sin reconciliar antes el modelo de datos traslada duplicados, campos homónimos con significados distintos y automatizaciones que se disparan en cascada. Es la misma raíz de la [deuda técnica por automatización superpuesta en Salesforce](/blog/es/divida-tecnica-salesforce-automacao.html), solo que multiplicada por el número de orgs.

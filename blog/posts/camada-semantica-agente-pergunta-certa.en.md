@@ -33,7 +33,7 @@ The wave of Model Context Protocol adoption solved a real problem: [giving an ag
 Gartner put the risk plainly: by 2028, 60% of agentic analytics projects that rely on MCP alone, without a consistent semantic layer behind it, will fail. The prediction isn't about the protocol being flawed — it's about treating "the agent can call the tool" as synonymous with "the agent understands what the tool returns." Those are two different problems, solved by two different layers.
 
 1. **MCP solves discovery and calling.** The agent knows the tool exists, knows the parameters it accepts, gets the result back in a predictable format.
-2. **The semantic layer solves meaning.** The agent knows what "net revenue" means before building the query — it doesn't need to infer it from a column name.
+2. **The semantic layer solves meaning.** The agent knows what "net revenue" means before building the query — it doesn't need to infer it from a column name. And the definition needs upkeep: in 2027, [Brazil's switch from PIS and Cofins to CBS breaks the revenue series](/blog/en/reforma-tributaria-serie-historica-receita.html) of any company that never recorded which revenue it measures.
 3. **Both together is what Gartner classifies as the prerequisite for reliable agentic analytics** — not an optional maturity step, but infrastructure on the same footing as data platform and security.
 
 The scale of adoption confirms the market already treats this as settled: 44% of data and analytics leaders have already implemented a semantic layer, and another 48% plan to by 2027 — meaning most mid-size and large companies will be running some form of semantic layer within 18 months, whether or not a formal agent project is what drives the decision.

@@ -36,7 +36,7 @@ A onda de adoção de Model Context Protocol resolveu um problema real: [dar ao 
 Gartner descreveu o risco de forma direta: até 2028, 60% dos projetos de agentic analytics que dependem só de MCP, sem uma camada semântica consistente por trás, vão falhar. A previsão não é sobre o protocolo ser ruim — é sobre tratar "o agente consegue chamar a ferramenta" como sinônimo de "o agente entende o que a ferramenta devolve". São dois problemas diferentes, resolvidos por camadas diferentes.
 
 1. **MCP resolve descoberta e chamada.** O agente sabe que a ferramenta existe, sabe os parâmetros que ela aceita, recebe o retorno num formato previsível.
-2. **Camada semântica resolve significado.** O agente sabe o que "receita líquida" quer dizer antes de montar a consulta — não precisa inferir a partir do nome de uma coluna.
+2. **Camada semântica resolve significado.** O agente sabe o que "receita líquida" quer dizer antes de montar a consulta — não precisa inferir a partir do nome de uma coluna. E a definição precisa de manutenção: em 2027, [a troca de PIS e Cofins pela CBS quebra a série de receita](/blog/reforma-tributaria-serie-historica-receita.html) de quem não registrou qual receita está medindo.
 3. **As duas juntas é o que Gartner classifica como pré-requisito de agentic analytics confiável** — não uma opcional de maturidade, e sim infraestrutura no mesmo patamar de plataforma de dado e segurança.
 
 O tamanho da adoção reforça que o mercado já tratou isso como decidido: 44% dos líderes de dados e analytics já implementaram camada semântica, e mais 48% planejam implementar até 2027 — ou seja, a maioria das empresas de médio e grande porte vai ter algum tipo de camada semântica rodando dentro de 18 meses, com ou sem projeto formal de agente puxando a decisão.

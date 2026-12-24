@@ -30,7 +30,7 @@ A dashboard isn't just a way to show data: it's a contract. The quarter's revenu
 
 Four situations where swapping the dashboard for chat is a mistake:
 
-1. **Recurring tracking metrics.** Revenue, churn, SLA, pipeline: the value lies in comparing the same yardstick week after week. A yardstick that changes shape with every query destroys the comparison.
+1. **Recurring tracking metrics.** Revenue, churn, SLA, pipeline: the value lies in comparing the same yardstick week after week. A yardstick that changes shape with every query destroys the comparison. Even a fixed yardstick needs care when an outside rule changes, as with [the revenue series break caused by Brazil's tax reform](/blog/en/reforma-tributaria-serie-historica-receita.html) in January 2027.
 2. **Numbers going to the board or the auditor.** A wrong answer is expensive, and you need to know exactly how the number was calculated and by whom.
 3. **Decisions many people make looking at the same data.** The dashboard acts as a shared reference. Five people asking chat the same thing and getting five slightly different answers is the scenario [self-service BI already produced with each department's "final draft"](/blog/en/self-service-bi.html), only now faster.
 4. **Executive glance-reading.** [A well-designed panel communicates in seconds what otherwise takes careful reading](/blog/en/tableau-linguagem-executiva.html); a chat answer has to be read, questioned and redone.

@@ -33,7 +33,7 @@ Dashboard não é só uma forma de mostrar dado: é um contrato. A receita do tr
 
 Quatro situações em que trocar o dashboard pelo chat é erro:
 
-1. **Métrica recorrente de acompanhamento.** Receita, churn, SLA, pipeline: o valor está em comparar a mesma régua semana após semana. Uma régua que muda de forma a cada consulta destrói a comparação.
+1. **Métrica recorrente de acompanhamento.** Receita, churn, SLA, pipeline: o valor está em comparar a mesma régua semana após semana. Uma régua que muda de forma a cada consulta destrói a comparação. Até a régua fixa pede cuidado quando a regra de fora muda, como na [quebra da série de receita com a reforma tributária](/blog/reforma-tributaria-serie-historica-receita.html) em janeiro de 2027.
 2. **Número que vai para o board ou para o auditor.** O custo de uma resposta errada é alto, e é preciso saber exatamente como o número foi calculado e por quem.
 3. **Decisão que muitas pessoas tomam olhando o mesmo dado.** O dashboard funciona como referência comum. Cinco pessoas perguntando a mesma coisa ao chat e recebendo cinco respostas levemente diferentes é o cenário que [o self-service BI já produzia com o "rascunho final" de cada departamento](/blog/self-service-bi.html), só que agora mais rápido.
 4. **Leitura executiva de relance.** [Um painel bem desenhado comunica em segundos o que exige leitura atenta](/blog/tableau-linguagem-executiva.html); uma resposta de chat precisa ser lida, questionada e refeita.

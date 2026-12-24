@@ -30,7 +30,7 @@ El dashboard no es solo una forma de mostrar datos: es un contrato. Los ingresos
 
 Cuatro situaciones en que cambiar el dashboard por el chat es un error:
 
-1. **Métrica recurrente de seguimiento.** Ingresos, churn, SLA, pipeline: el valor está en comparar la misma regla semana tras semana. Una regla que cambia de forma en cada consulta destruye la comparación.
+1. **Métrica recurrente de seguimiento.** Ingresos, churn, SLA, pipeline: el valor está en comparar la misma regla semana tras semana. Una regla que cambia de forma en cada consulta destruye la comparación. Incluso la regla fija pide cuidado cuando cambia una norma externa, como en [la ruptura de la serie de ingresos por la reforma tributaria de Brasil](/blog/es/reforma-tributaria-serie-historica-receita.html) en enero de 2027.
 2. **Número que va al board o al auditor.** Una respuesta errónea cuesta caro, y es necesario saber exactamente cómo se calculó el número y quién lo hizo.
 3. **Decisión que muchas personas toman mirando el mismo dato.** El dashboard funciona como referencia común. Cinco personas preguntándole lo mismo al chat y recibiendo cinco respuestas apenas distintas es el escenario que [el self-service BI ya producía con el "borrador final" de cada departamento](/blog/es/self-service-bi.html), solo que ahora más rápido.
 4. **Lectura ejecutiva de un vistazo.** [Un panel bien diseñado comunica en segundos lo que exige lectura atenta](/blog/es/tableau-linguagem-executiva.html); una respuesta de chat hay que leerla, cuestionarla y rehacerla.

@@ -57,7 +57,7 @@ La cuota vale para agentes personales, que entran con la identidad de un emplead
 
 ## Siete pasos para preparar la renovación
 
-Empezamos la preparación seis meses antes del vencimiento. Es nuestra referencia de trabajo: con menos tiempo, el plazo de aviso llega antes que el análisis.
+Recomendamos empezar la preparación seis meses antes del vencimiento. El plazo es una estimación nuestra, y la razón es simple: con poco tiempo, el plazo de aviso llega antes que el análisis.
 
 1. **Reúne los documentos.** Todos los order forms activos, con fecha de término, precio unitario y cláusulas especiales. Las empresas con más de una org suelen tener vencimientos desalineados, y esa es una de las cuentas de la [decisión de consolidar o separar orgs](/blog/es/multi-org-salesforce-consolidar-orgs.html).
 2. **Marca la fecha del aviso.** Un contrato que vence el 31 de enero exige aviso hasta el 1 de enero, que es feriado. Trabaja con una fecha interna 60 días antes del vencimiento.
@@ -91,4 +91,4 @@ Por eso el recorte debe negociarse junto con el precio. Divide el gasto anual ac
 
 El contrato estándar exige aviso por escrito al menos 30 días antes del fin de la suscripción, y acepta correo electrónico. Sin él, la renovación vale por un año más.
 
-Verifica el plazo en tu order form, que puede ser diferente, y usa una fecha interna de 60 días. La preparación completa requiere unos seis meses, según nuestra referencia.
+Verifica el plazo en tu order form, que puede ser diferente, y usa una fecha interna de 60 días. Para la preparación completa recomendamos unos seis meses, una estimación nuestra.

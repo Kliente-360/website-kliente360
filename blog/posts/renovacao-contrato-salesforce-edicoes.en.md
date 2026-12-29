@@ -57,7 +57,7 @@ The allowance applies to personal agents, which sign in with an employee's ident
 
 ## Seven steps to prepare the renewal
 
-We start preparing six months before expiry. That is our working reference: with less time, the notice deadline arrives before the analysis does.
+We recommend starting six months before expiry. The figure is our estimate, and the reason is simple: with little time, the notice deadline arrives before the analysis does.
 
 1. **Gather the documents.** Every active order form, with end date, unit price and special clauses. Companies with more than one org often have misaligned expiry dates, one of the costs to weigh in the [decision to consolidate or separate orgs](/blog/en/multi-org-salesforce-consolidar-orgs.html).
 2. **Mark the notice date.** A contract that expires on January 31 requires notice by January 1, a holiday. Work with an internal date 60 days before expiry.
@@ -91,4 +91,4 @@ That is why the cut should be negotiated together with the price. Divide current
 
 The standard agreement requires written notice at least 30 days before the subscription ends, and accepts email. Without it, the renewal runs for another year.
 
-Check the deadline in your order form, which may differ, and use an internal date of 60 days. Full preparation takes about six months, by our own reference.
+Check the deadline in your order form, which may differ, and use an internal date of 60 days. For full preparation we recommend about six months, which is our own estimate.

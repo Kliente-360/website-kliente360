@@ -57,7 +57,7 @@ A franquia vale para agentes pessoais, que entram com a identidade de um funcion
 
 ## Sete passos para preparar a renovação
 
-Começamos a preparação seis meses antes do vencimento. É a nossa referência de trabalho: menos do que isso, o prazo de aviso chega antes da análise.
+Recomendamos começar a preparação seis meses antes do vencimento. O prazo é estimativa nossa, e a razão é simples: com pouco tempo, o prazo de aviso chega antes da análise.
 
 1. **Reúna os documentos.** Todos os order forms ativos, com data de término, preço unitário e cláusulas especiais. Empresas com mais de uma org costumam ter vencimentos desalinhados, e essa é uma das contas da [decisão de consolidar ou separar orgs](/blog/multi-org-salesforce-consolidar-orgs.html).
 2. **Marque a data do aviso.** Um contrato que vence em 31 de janeiro exige aviso até 1º de janeiro, que é feriado. Trabalhe com uma data interna 60 dias antes do vencimento.
@@ -91,4 +91,4 @@ Por isso o corte deve ser negociado junto com o preço. Divida o gasto anual atu
 
 O contrato padrão exige aviso por escrito pelo menos 30 dias antes do fim da assinatura, e aceita e-mail. Sem ele, a renovação vale por mais um ano.
 
-Confira o prazo no seu order form, que pode ser diferente, e use uma data interna de 60 dias. A preparação completa pede cerca de seis meses, na nossa referência.
+Confira o prazo no seu order form, que pode ser diferente, e use uma data interna de 60 dias. Para a preparação completa, recomendamos cerca de seis meses, uma estimativa nossa.

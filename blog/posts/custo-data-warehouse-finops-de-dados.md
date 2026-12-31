@@ -29,7 +29,7 @@ A primeira alavanca não reduz um centavo e mesmo assim vem antes das outras. Se
 
 A prática mínima de atribuição tem quatro passos:
 
-1. **Um warehouse (ou projeto) por carga de trabalho.** Separar ingestão, transformação, BI e exploração ad hoc permite ver quanto cada um custa e dimensionar cada um do jeito certo.
+1. **Um warehouse (ou projeto) por carga de trabalho.** Separar ingestão, transformação, BI e exploração ad hoc permite ver quanto cada um custa e dimensionar cada um do jeito certo. Na ingestão, some a fatura do conector, que segue outra lógica: [linha alterada, volume ou tempo de máquina](/blog/custo-ingestao-de-dados-conectores.html).
 2. **Tag de custo por dono e por domínio.** Todo warehouse, schema e job precisa de um responsável nomeado. Objeto sem tag é objeto sem dono.
 3. **Showback antes de chargeback.** Mostrar ao time quanto ele gasta, sem cobrar, já muda comportamento. A cobrança interna só entra quando a atribuição está estável; a mesma lógica vale para [a cobrança de inferência de IA, que discutimos em FinOps de IA](/blog/finops-de-ia.html).
 4. **Revisão mensal de 30 minutos.** Os dez modelos ou consultas mais caros do mês, com o dono presente. Quase sempre a lista repete de um mês para o outro, o que é boa notícia: o alvo é pequeno.

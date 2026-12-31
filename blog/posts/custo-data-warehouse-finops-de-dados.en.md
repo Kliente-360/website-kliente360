@@ -29,7 +29,7 @@ The first lever does not save a cent, yet it comes before the others. Without kn
 
 The minimum attribution practice has four steps:
 
-1. **One warehouse (or project) per workload.** Separating ingestion, transformation, BI and ad hoc exploration shows how much each costs and lets you size each one properly.
+1. **One warehouse (or project) per workload.** Separating ingestion, transformation, BI and ad hoc exploration shows how much each costs and lets you size each one properly. For ingestion, add the connector bill, which follows a different logic: [changed rows, volume or compute time](/blog/en/custo-ingestao-de-dados-conectores.html).
 2. **Cost tags by owner and domain.** Every warehouse, schema and job needs a named owner. An object without a tag is an object without an owner.
 3. **Showback before chargeback.** Showing a team what it spends, without billing it, already changes behavior. Internal billing only comes in once attribution is stable; the same logic applies to [charging back AI inference, which we covered in AI FinOps](/blog/en/finops-de-ia.html).
 4. **A 30-minute monthly review.** The ten most expensive models or queries of the month, with the owner in the room. The list almost always repeats from one month to the next, which is good news: the target is small.

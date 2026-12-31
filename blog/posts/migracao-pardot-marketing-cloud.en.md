@@ -51,7 +51,7 @@ Even with a solid diagnostic, some difficulties surface in real use:
 
 **Reports do not migrate.** MCAE campaign reports (open rate, click rate, generated pipeline) have no automatic equivalent in MCE. Intelligence Reports uses a different model, and the history of older campaigns rarely migrates faithfully to the new system.
 
-**License cost increases.** MCE is an enterprise product priced differently from MCAE. Projects that treat migration as an "upgrade" frequently discover at the final contract that annual costs increased 40 to 100% — with a valid justification, but one that should have been in the business case from day one, not as a renewal surprise.
+**License cost increases.** MCE is an enterprise product priced differently from MCAE. Projects that treat migration as an "upgrade" frequently discover at the final contract that annual costs increased 40 to 100% — with a valid justification, but one that should have been in the business case from day one, not as a renewal surprise. Before signing, it helps to understand [how the Salesforce contract handles price and volume at renewal](/blog/en/renovacao-contrato-salesforce-edicoes.html).
 
 ## When Migration Does Not Pay Off
 
